@@ -85,6 +85,8 @@ h2.sub{font-size:19px;margin:30px 0 12px}
 .empty b{color:var(--ink);display:block;font:600 16px var(--hd);margin-bottom:4px}
 .banner{background:rgba(242,181,68,.1);border:1px solid rgba(242,181,68,.3);color:#F6CF85;border-radius:12px;padding:10px 14px;margin-bottom:18px;font-size:14px}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+#dl{margin-bottom:20px}#dl header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}#dl h2{margin:0}#dl .note{margin:4px 0 0}#dl .btns{display:flex;gap:8px;flex:none}#dl>.ghost{margin-top:12px}
+.dlr{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--n6);margin-top:10px;padding-top:10px}.dlr>div:first-child{min-width:0}.dlr b{display:block;overflow-wrap:anywhere}.dlr small{color:var(--mut)}
 .card{background:var(--pan);border:1px solid var(--n6);border-radius:var(--r);padding:20px;box-shadow:0 10px 30px -18px rgba(0,0,0,.7)}
 .ch{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
 .ch h3{font-size:16px}
@@ -304,6 +306,7 @@ document.querySelectorAll('[data-logo]').forEach(el=>el.innerHTML=PrintHubLogo({
 </script>
 
 <main>
+  <div class="card" id="dl" aria-live="polite" hidden></div>
   <div class="topbar"><h1 id="vt">Tableau de bord</h1><div class="tr"><span id="today"></span><button class="ghost gear" type="button" id="cog" aria-label="Paramètres" title="Paramètres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.8 1.17V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-2.8-1.17l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.1 14H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.17-2.8l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 2.8-1.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.8 1.17l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0 1.17 2.8H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div></div>
   <div class="banner" id="banner" hidden></div>
 
@@ -311,7 +314,7 @@ document.querySelectorAll('[data-logo]').forEach(el=>el.innerHTML=PrintHubLogo({
     <div class="card guide" id="guide" hidden></div>
     <div class="kpis" id="kpis"></div>
     <div class="dash">
-      <div><div class="plist" id="printers"></div><p class="note" style="margin:10px 4px 0">L'impression en cours avance selon l'heure de lancement et la durée estimée. Indiquez « Terminée » ou « Échouée » à la fin : tout part dans l'historique.</p></div>
+      <div><div id="live" aria-live="off"></div><div class="plist" id="printers"></div><p class="note" style="margin:10px 4px 0">L'impression en cours avance selon l'heure de lancement et la durée estimée. Indiquez « Terminée » ou « Échouée » à la fin : tout part dans l'historique.</p></div>
       <div class="card" id="stock"></div>
     </div>
     <div class="dash2">
@@ -328,9 +331,9 @@ document.querySelectorAll('[data-logo]').forEach(el=>el.innerHTML=PrintHubLogo({
 
   <section id="fichiers" hidden>
     <div class="top">
-      <div><h2>Vos modèles</h2><p>Importez un STL ou un OBJ pour l'aperçu 3D, puis le G-code exporté d'Elegoo Slicer pour le poids exact : il est associé au modèle du même nom. Réimporter un fichier du même nom crée une nouvelle version.</p></div>
+      <div><h2>Vos modèles</h2><p>Importez un STL, un OBJ ou un 3MF pour l'aperçu 3D, puis le G-code exporté d'Elegoo Slicer pour le poids exact : il est associé au modèle du même nom. Réimporter un fichier du même nom crée une nouvelle version.</p></div>
       <div class="btns" style="margin:0"><button class="ghost" id="sumb" type="button">Résumé des impressions</button>
-      <label class="act pri">+ Ajouter un fichier<input type="file" id="up" accept=".stl,.obj,.gcode,.gco,.g" multiple hidden></label></div>
+      <label class="act pri">+ Ajouter un fichier<input type="file" id="up" accept=".stl,.obj,.3mf,.gcode,.gco,.g" multiple hidden></label></div>
     </div>
     <input id="q" type="search" placeholder="Rechercher un fichier ou un tag…" style="margin-bottom:12px">
     <div class="files" id="files"></div>
@@ -759,6 +762,26 @@ $('#addpr').addEventListener('submit',e=>{e.preventDefault();if(!canWrite())retu
   put('printers',{id:nid(),name:$('#prn').value.trim(),noz:+$('#prz').value,maint:null,spool:null,job:null});e.target.reset();drawAll();toast('Imprimante ajoutée')});
 setInterval(()=>{if(!$('#tableau').hidden)drawPrinters()},20000);
 
+/* ---------- État réel de l'imprimante, par le relais du Mac (dossier relais/), en lecture seule ---------- */
+const RELAIS=location.port==='8770'&&['127.0.0.1','localhost'].includes(location.hostname);
+let liveHtml='';
+function drawLive(d){
+  const m=d&&d.machine,ok=m&&d.liaison==='connectee',t=a=>Array.isArray(a)&&a[0]!=null?`${num(a[0])} °C${a[1]?` / ${num(a[1])}`:''}`:'—',mn=x=>x==null?'—':fmt(x/60);
+  const pct=ok&&m.impression?Math.min(100,Math.max(0,+m.pct||0)):0;
+  const st=!ok?['idle','Non connectée']:m.impression?(m.finie?['done','Terminée']:['run',m.libelle]):[m.etat===14?'fail':'idle',m.libelle];
+  const body=!ok?`<p class="note" style="margin:12px 0 0">${esc(d?d.message:'Le relais ne répond plus : relancez « Lancer PrintHub » sur ce Mac.')}</p>`:
+    `${m.impression?`<div class="run">${ring(pct,'en direct')}<div><div class="now">${pic(null,m.fichier)}<div><small>Fichier sur l'imprimante</small><b>${esc(m.fichier||'Sans nom')}</b>${m.couches?`<small>couche ${num(m.couche)} / ${num(m.couches)}</small>`:''}</div></div>
+      <div class="fin">${m.finie?'Impression terminée':m.reste!=null?'Fin prévue '+clock(m.reste/60):'Fin inconnue'}<small>Selon l'imprimante</small></div></div></div>
+    <div class="bar"><b style="width:${pct}%"></b></div>`:''}
+    <div class="kv" style="grid-template-columns:repeat(2,minmax(0,1fr))">${m.impression?`<div><span>Écoulé</span><strong>${mn(m.ecoule)}</strong></div><div><span>Restant</span><strong>${mn(m.reste)}</strong></div>`:''}
+      <div><span>Buse</span><strong>${t(m.buse)}</strong></div><div><span>Plateau</span><strong>${t(m.plateau)}</strong></div></div>`;
+  const h=`<article class="card pr" style="margin-bottom:16px"><header><div><h3>En direct</h3><div class="spec">${esc(ok&&d.modele||'Imprimante')} · lecture seule</div></div><span class="st ${st[0]}">${esc(st[1])}</span></header>${body}</article>`;
+  if(h!==liveHtml)$('#live').innerHTML=liveHtml=h;
+}
+if(RELAIS){const tick=async()=>{let d=null;try{const x=await fetch('/api/imprimante',{signal:AbortSignal.timeout(4000)});if(x.ok)d=await x.json()}catch(e){}drawLive(d);setTimeout(tick,3000)};tick();
+  let busy=false;const look=async()=>{if(busy||document.hidden)return;busy=true;try{const x=await fetch('/api/telechargements');if(x.ok){dlList=(await x.json()).fichiers;if(!dlBusy)drawDl()}}catch(e){}busy=false};
+  look();setInterval(look,5000);document.addEventListener('visibilitychange',look)}
+
 /* ---------- Bibliothèque ---------- */
 const statsOf=id=>{const h=S.history.filter(x=>x.f===id).sort((a,b)=>b.at-a.at);return{n:h.length,ok:h.filter(x=>x.ok).length,last:h[0]}};
 const spoolFor=f=>S.spools.find(s=>(f.tags||[]).includes(s.mat))||S.spools.find(s=>(f.tags||[]).includes(famOf(s.mat)))||S.spools[0]||DEF;
@@ -768,7 +791,7 @@ function confirmX(b,id,redraw){ // premier clic : « Sûr ? », second clic dans
 }
 function drawFiles(){
   const q=$('#q').value.toLowerCase().trim();
-  if(!S.files.length){$('#files').innerHTML=`<div class="empty"><b>Bibliothèque vide</b>Importez un STL, un OBJ ou un G-code d'Elegoo Slicer avec « Ajouter un fichier ».</div>`;return}
+  if(!S.files.length){$('#files').innerHTML=`<div class="empty"><b>Bibliothèque vide</b>Importez un STL, un OBJ, un 3MF ou un G-code d'Elegoo Slicer avec « Ajouter un fichier ».</div>`;return}
   const list=S.files.filter(f=>!q||f.name.toLowerCase().includes(q)||(f.tags||[]).some(t=>t.toLowerCase().includes(q))).sort((a,b)=>(b.added||0)-(a.added||0));
   $('#files').innerHTML=list.length?list.map(f=>{const e=estimate(f,spoolFor(f),20,3),st=statsOf(f.id);
     return `<div class="file"><button class="thumb" data-view="${esc(f.id)}" aria-label="Aperçu de ${esc(f.name)}">${pic(f)}</button>
@@ -786,36 +809,119 @@ $('#files').addEventListener('click',e=>{
   if(b.dataset.delf&&canWrite()){const f=by('files',b.dataset.delf);if(!confirmX(b,f.id,drawFiles))return;
     del('files',f.id);drawAll();toast(`${f.name} supprimé (l'historique est conservé)`)}
 });
+async function addFile(file){
+  const ext=file.name.split('.').pop().toLowerCase();
+  try{
+    if(ext==='3mf'){const z=await read3mf(file);if(z.gcode)return addFile(z.gcode);var m3=z.obj}
+    if(['gcode','gco','g'].includes(ext)){
+      const g=parseGcode(await file.text());
+      if(!g.len&&!g.g){toast(`Aucun poids trouvé dans ${file.name}`);return false}
+      const img=g.img?await imgSmall(g.img):null;
+      const mdl=S.files.find(f=>!/\.g(code|co)?$/i.test(f.name)&&base(file.name).startsWith(base(f.name)));
+      const same=S.files.find(f=>f.name===file.name);
+      const row=mdl?{...mdl}:same?{...same,ver:(same.ver||1)+1}:{id:nid(),name:file.name,ver:1,tags:[],added:Date.now()};
+      Object.assign(row,{len:g.len||null,g:g.g||null,min:g.min||null,L:g.L||row.L||null,gfile:file.name});
+      if(!row.img&&img)row.img=img;
+      put('files',row);
+      toast(mdl?`G-code associé à ${mdl.name} : poids exact`:`G-code importé : ${g.g?num(g.g,1)+' g':num(g.len/1000,2)+' m de fil'}`);
+      return true;
+    }
+    let obj=null;
+    if(T&&ext==='stl'&&T.STLLoader){obj=new T.Mesh(new T.STLLoader().parse(await file.arrayBuffer()));obj.rotation.x=-Math.PI/2}
+    else if(m3)obj=m3;
+    else if(T&&ext==='obj'&&T.OBJLoader)obj=new T.OBJLoader().parse(await file.text());
+    const old=S.files.find(f=>f.name===file.name);
+    const row=old?{...old,ver:(old.ver||1)+1,len:null,g:null,min:null,gfile:null}:{id:nid(),name:file.name,ver:1,tags:[],added:Date.now()};
+    if(obj){fixNormals(obj);paint(obj,hueOf(file.name));row.img=snap(obj);const m=measure(obj);Object.assign(row,m,{L:Math.max(1,Math.round(m.hgt/.2))});objs[row.id]=obj}
+    else if(!(row.tags||[]).includes('sans aperçu'))row.tags=[...(row.tags||[]),'sans aperçu'];
+    put('files',row);toast(old?`${file.name} : version ${row.ver} enregistrée`:'Modèle ajouté à la bibliothèque');
+    return true;
+  }catch(err){toast(`Impossible de lire ${file.name}`);return false}
+}
+const isG=n=>/\.(g|gco|gcode|gcode\.3mf)$/i.test(n),modelsFirst=(a,b)=>isG(a.name)-isG(b.name); // le modèle avant son G-code, pour les associer
 $('#up').addEventListener('change',async e=>{
   if(!canWrite()){e.target.value='';return}
-  for(const file of [...e.target.files]){
-    const ext=file.name.split('.').pop().toLowerCase();
-    try{
-      if(['gcode','gco','g'].includes(ext)){
-        const g=parseGcode(await file.text());
-        if(!g.len&&!g.g){toast(`Aucun poids trouvé dans ${file.name}`);continue}
-        const img=g.img?await imgSmall(g.img):null;
-        const mdl=S.files.find(f=>!/\.g(code|co)?$/i.test(f.name)&&base(file.name).startsWith(base(f.name)));
-        const same=S.files.find(f=>f.name===file.name);
-        const row=mdl?{...mdl}:same?{...same,ver:(same.ver||1)+1}:{id:nid(),name:file.name,ver:1,tags:[],added:Date.now()};
-        Object.assign(row,{len:g.len||null,g:g.g||null,min:g.min||null,L:g.L||row.L||null,gfile:file.name});
-        if(!row.img&&img)row.img=img;
-        put('files',row);
-        toast(mdl?`G-code associé à ${mdl.name} : poids exact`:`G-code importé : ${g.g?num(g.g,1)+' g':num(g.len/1000,2)+' m de fil'}`);
-        continue;
-      }
-      let obj=null;
-      if(T&&ext==='stl'&&T.STLLoader){obj=new T.Mesh(new T.STLLoader().parse(await file.arrayBuffer()));obj.rotation.x=-Math.PI/2}
-      else if(T&&ext==='obj'&&T.OBJLoader)obj=new T.OBJLoader().parse(await file.text());
-      const old=S.files.find(f=>f.name===file.name);
-      const row=old?{...old,ver:(old.ver||1)+1,len:null,g:null,min:null,gfile:null}:{id:nid(),name:file.name,ver:1,tags:[],added:Date.now()};
-      if(obj){fixNormals(obj);paint(obj,hueOf(file.name));row.img=snap(obj);const m=measure(obj);Object.assign(row,m,{L:Math.max(1,Math.round(m.hgt/.2))});objs[row.id]=obj}
-      else if(!(row.tags||[]).includes('sans aperçu'))row.tags=[...(row.tags||[]),'sans aperçu'];
-      put('files',row);toast(old?`${file.name} : version ${row.ver} enregistrée`:'Modèle ajouté à la bibliothèque');
-    }catch(err){toast(`Impossible de lire ${file.name}`)}
-  }
-  e.target.value='';drawAll();
+  for(const file of [...e.target.files].sort(modelsFirst))if(await addFile(file))dlMark(dlKey(file.name,file.size,file.lastModified));
+  e.target.value='';drawAll();drawDl();
 });
+
+/* ---------- Dossier Téléchargements (version Mac, par le relais) ---------- */
+const dlKey=(n,s,t)=>`${n}|${s}|${Math.floor(t)}`;
+let dlDone=[],dlList=[],dlAll=false,dlHtml='',dlBusy=false;
+try{dlDone=JSON.parse(localStorage.getItem('ph-dl'))||[]}catch(e){}
+function dlMark(k){if(!RELAIS||dlDone.includes(k))return;dlDone=[...dlDone,k].slice(-1000);try{localStorage.setItem('ph-dl',JSON.stringify(dlDone))}catch(e){}}
+const dlHave=d=>S.files.find(f=>f.name===d.nom||f.gfile===d.nom);
+const dlNew=()=>dlList.filter(d=>{const f=dlHave(d);return !dlDone.includes(dlKey(d.nom,d.taille,d.modifie))&&!(f&&f.added>=d.arrive)});
+function drawDl(){
+  const l=ready?dlNew():[],v=dlAll?l:l.slice(0,3),el=$('#dl');
+  const h=!l.length?'':`<header><div><h2>${l.length>1?`${l.length} nouveaux fichiers`:'Nouveau fichier'} dans Téléchargements</h2><p class="note">Rien n'est ajouté sans votre clic. Les fichiers d'origine ne sont ni modifiés ni supprimés.</p></div>
+    <div class="btns">${l.length>1?`<button class="act pri" data-dl="all">Tout ajouter</button>`:''}<button class="ghost" data-dl="none">${l.length>1?'Tout ignorer':'Ignorer'}</button></div></header>
+    ${v.map(d=>`<div class="dlr"><div><b>${esc(d.nom)}</b><small>${isG(d.nom)?'G-code':'Modèle 3D'} · ${d.taille<1e6?num(Math.max(1,d.taille/1e3))+' Ko':num(d.taille/1e6,1)+' Mo'} · ${new Date(d.arrive).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})} à ${hm(d.arrive)}${dlHave(d)?' · déjà dans la bibliothèque, sera mis à jour':''}</small></div>
+      <div class="btns">${l.length>1?`<button class="ghost" data-dl="no" data-id="${esc(d.id)}" aria-label="Ignorer ${esc(d.nom)}">Ignorer</button>`:''}<button class="act${l.length>1?'':' pri'}" data-dl="add" data-id="${esc(d.id)}" aria-label="Ajouter ${esc(d.nom)}">Ajouter</button></div></div>`).join('')}
+    ${l.length>v.length?`<button class="ghost" data-dl="more">Voir les ${l.length-v.length} autres</button>`:''}`;
+  el.hidden=!h;if(h!==dlHtml)el.innerHTML=dlHtml=h;
+}
+$('#dl').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b||dlBusy)return;const l=dlNew(),k=b.dataset.dl,one=l.filter(d=>d.id===b.dataset.id),done=d=>dlMark(dlKey(d.nom,d.taille,d.modifie));
+  if(k==='more')dlAll=true;
+  if(k==='none')l.forEach(done);
+  if(k==='no')one.forEach(done);
+  if((k==='add'||k==='all')&&canWrite()){
+    dlBusy=true;let ok=0;const todo=(k==='all'?l:one).map(d=>({d,name:d.nom})).sort(modelsFirst);b.textContent='Ajout…';
+    for(const{d}of todo)try{
+      const r=await fetch('/api/telechargements/'+d.id);if(!r.ok)throw 0;
+      if(await addFile(new File([await r.blob()],d.nom,{lastModified:d.modifie})))ok++;done(d);
+    }catch(x){toast(`${d.nom} n'est plus dans Téléchargements`)}
+    dlBusy=false;dlHtml='';drawAll();if(ok>1)toast(`${ok} fichiers ajoutés à la bibliothèque`);
+  }
+  drawDl();
+});
+
+/* ---------- Fichiers 3MF : une archive ZIP qui contient les maillages en XML ---------- */
+function unzip(buf){
+  const d=new DataView(buf),u16=o=>d.getUint16(o,true),u32=o=>d.getUint32(o,true),u64=o=>Number(d.getBigUint64(o,true)),z={};
+  let e=buf.byteLength-22;while(e>=0&&u32(e)!==0x06054b50)e--;if(e<0)throw Error('zip');
+  for(let i=u16(e+10),p=u32(e+16);i--;){
+    if(u32(p)!==0x02014b50)throw Error('zip');
+    const nl=u16(p+28),xl=u16(p+30);let len=u32(p+24),cs=u32(p+20),off=u32(p+42);
+    for(let x=p+46+nl,end=x+xl;x+4<=end;x+=4+u16(x+2))if(u16(x)===1){let y=x+4;if(len===0xffffffff){len=u64(y);y+=8}if(cs===0xffffffff){cs=u64(y);y+=8}if(off===0xffffffff)off=u64(y)}
+    const how=u16(p+10),o=off,c=cs,n=len;
+    z[new TextDecoder().decode(new Uint8Array(buf,p+46,nl))]=async()=>{
+      if(n>5e8)throw Error('trop gros');
+      const s=o+30+u16(o+26)+u16(o+28),b=new Blob([new Uint8Array(buf,s,c)]);
+      return how?new Response(b.stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob():b};
+    p+=46+nl+xl+u16(p+32);
+  }
+  return z;
+}
+function mesh3mf(x){
+  const v=[],t=[],R6={};for(const k of['x','y','z','v1','v2','v3'])R6[k]=new RegExp(`\\s${k}\\s*=\\s*["']([^"']*)`);
+  const nb=(s,k)=>{const m=s.match(R6[k]);return m?+m[1]:NaN};let m;
+  for(const r=/<(?:[\w-]+:)?vertex(\s[^>]*)>/g;m=r.exec(x);)v.push(nb(m[1],'x'),nb(m[1],'y'),nb(m[1],'z'));
+  for(const r=/<(?:[\w-]+:)?triangle(\s[^>]*)>/g;m=r.exec(x);)for(const k of['v1','v2','v3']){const i=nb(m[1],k)*3;t.push(v[i],v[i+1],v[i+2])}
+  if(t.some(n=>!Number.isFinite(n)))throw Error('3mf');
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(t,3));return g;
+}
+async function read3mf(file){
+  const z=unzip(await file.arrayBuffer()),names=Object.keys(z),gc=names.filter(n=>/^Metadata\/plate_\d+\.gcode$/i.test(n)).sort()[0];
+  if(gc)return{gcode:new File([await z[gc]()],file.name.replace(/(\.gcode)?\.3mf$/i,'.gcode'))};
+  if(!T)return{obj:null};
+  const parts={},group=new T.Group(),kids=(el,n)=>[...el.getElementsByTagNameNS('*',n)],path=el=>([...el.attributes].find(a=>a.localName==='path')||{}).value;
+  const mat=s=>{const m=new T.Matrix4(),a=(s||'').trim().split(/\s+/).map(Number);if(a.length===12)m.set(a[0],a[3],a[6],a[9],a[1],a[4],a[7],a[10],a[2],a[5],a[8],a[11],0,0,0,1);return m};
+  const load=async p=>{p=p.replace(/^\//,'');if(parts[p])return parts[p];if(!z[p])throw Error('3mf');
+    const meshes=[],txt=(await(await z[p]()).text()).replace(/<((?:[\w-]+:)?mesh)(?:\s[^>]*)?>[\s\S]*?<\/\1>/g,m=>`<phmesh n="${meshes.push(m)-1}"/>`);
+    const doc=new DOMParser().parseFromString(txt,'text/xml');if(doc.getElementsByTagName('parsererror').length)throw Error('3mf');
+    return parts[p]={doc,meshes}};
+  const add=async(p,id,m,deep)=>{if(deep>8)throw Error('3mf');
+    const{doc,meshes}=await load(p),o=kids(doc,'object').find(x=>x.getAttribute('id')===id);if(!o||!['','model'].includes(o.getAttribute('type')||''))return;
+    for(const k of kids(o,'phmesh')){const g=mesh3mf(meshes[+k.getAttribute('n')]);if(g.attributes.position.count)group.add(new T.Mesh(g.applyMatrix4(m)))}
+    for(const c of kids(o,'component'))await add(path(c)||p,c.getAttribute('objectid'),m.clone().multiply(mat(c.getAttribute('transform'))),deep+1)};
+  const root=names.find(n=>/^3D\/3dmodel\.model$/i.test(n))||names.find(n=>/^3D\/[^/]+\.model$/i.test(n)),{doc}=await load(root||'');
+  const k={micron:.001,centimeter:10,inch:25.4,foot:304.8,meter:1000}[doc.documentElement.getAttribute('unit')]||1;
+  for(const it of kids(doc,'item'))if(it.getAttribute('printable')!=='0')await add(path(it)||root,it.getAttribute('objectid'),new T.Matrix4().makeScale(k,k,k).multiply(mat(it.getAttribute('transform'))),0);
+  if(!group.children.length)throw Error('3mf');
+  group.rotation.x=-Math.PI/2;return{obj:group};
+}
 
 /* ---------- Visionneuse ---------- */
 let V=null;
@@ -1010,7 +1116,7 @@ $('#tableau').addEventListener('click',e=>{const b=e.target.closest('[data-go]')
 function drawGuide(){
   const st=[[S.printers.length,'Votre imprimante','Son nom et la taille de sa buse.','Ajouter une imprimante','printer'],
     [S.spools.length,'Vos bobines','Matière, poids et prix, pour suivre le stock et les coûts.','Ajouter une bobine','spool'],
-    [S.files.length,'Un premier modèle','Un G-code pour le poids exact, ou un STL pour une estimation.','Importer un modèle','file']];
+    [S.files.length,'Un premier modèle','Un G-code pour le poids exact, ou un STL ou 3MF pour une estimation.','Importer un modèle','file']];
   const next=st.findIndex(x=>!x[0]),el=$('#guide');el.hidden=!ready||next<0;if(el.hidden){el.innerHTML='';return}
   const n=st.filter(x=>!x[0]).length;
   el.innerHTML=`<div><h2>${n===3?'Bienvenue dans PrintHub':n===1?'Plus qu\'une étape':'Encore deux étapes'}</h2><p>${n===3?'Trois étapes suffisent pour suivre votre première impression.':'Ensuite, lancez votre première impression depuis l\'onglet Impressions.'}</p></div>
