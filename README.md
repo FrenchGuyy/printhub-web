@@ -1,0 +1,42 @@
+<p align="center"><img src="assets/banner.svg" alt="PrintHub, gestion d'impressions 3D" width="100%"></p>
+
+<p align="center">Un tableau de bord pour suivre vos impressions 3D, vos bobines et vos coûts.<br>Sans compte, sans installation.</p>
+
+<p align="center"><a href="https://frenchguyy.github.io/printhub-web/"><img src="assets/ouvrir.svg" alt="Ouvrir PrintHub" height="48"></a></p>
+
+<p align="center"><img src="assets/tableau-de-bord.png" alt="Tableau de bord : impression en cours à 64 %, statistiques du mois et stock de filament" width="100%"></p>
+
+## Ce que fait PrintHub
+
+| Section | Contenu |
+| --- | --- |
+| **Tableau de bord** | Avancement estimé, heure de fin, filament, coût et temps machine du mois |
+| **Bibliothèque** | Import STL, OBJ et G-code, avec poids et durée lus dans le G-code |
+| **Impressions** | Estimation du filament et du coût, électricité comprise, file d'attente, historique des réussites et des échecs |
+| **Filament** | Stock par bobine, pesée sur balance, alerte quand il reste peu de fil |
+
+## Quatre ambiances
+
+Les **Paramètres** (icône crantée) changent les couleurs, et votre choix est mémorisé. La police se choisit à part, parmi quatre.
+
+| Cyan | Néon |
+| --- | --- |
+| <img src="assets/ambiance-cyan.png" alt="Ambiance Cyan"> | <img src="assets/ambiance-neon.png" alt="Ambiance Néon"> |
+| **Night City** | **Synthwave** |
+| <img src="assets/ambiance-night-city.png" alt="Ambiance Night City"> | <img src="assets/ambiance-synthwave.png" alt="Ambiance Synthwave"> |
+
+## Aperçu
+
+| Bibliothèque | Filament |
+| --- | --- |
+| <img src="assets/bibliotheque.png" alt="Bibliothèque de modèles"> | <img src="assets/filament.png" alt="Stock de bobines"> |
+
+<sub>Captures réalisées avec des données d'exemple.</sub>
+
+## Vos données restent chez vous
+
+PrintHub enregistre tout dans votre navigateur, sur votre appareil. Vos données ne sont envoyées nulle part. La page charge seulement ses polices depuis Google Fonts et l'affichage 3D depuis cdnjs et jsDelivr, qui voient votre adresse IP, comme tout site visité. Dans les Paramètres, **Sauvegarde** exporte vos données dans un fichier et permet de les reprendre ailleurs : pensez à l'utiliser de temps en temps, car effacer les données du navigateur efface aussi celles de PrintHub.
+
+## Compatibilité
+
+Fonctionne sur ordinateur (Mac, Windows, Linux), dans un navigateur récent. Conçu pour l'**Elegoo Centauri 2**, utilisable avec d'autres imprimantes. Lit les G-codes d'Elegoo Slicer, OrcaSlicer, PrusaSlicer et Cura. PrintHub ne se connecte pas à l'imprimante : l'avancement est calculé à partir de l'heure de lancement et de la durée prévue.

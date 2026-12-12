@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1180">
+<title>PrintHub</title>
+<meta name="claude:search" content="Application de gestion d'impressions 3D qui sauvegarde ses données : tableau de bord de l'imprimante avec l'impression en cours suivie à l'horloge, bibliothèque de modèles STL/OBJ/G-code avec aperçus 3D et versions, historique des impressions réussies ou échouées avec résumé par période, et stock de filament précis par pesée des bobines. Le poids est calculé depuis le G-code ou depuis le volume, les parois et le remplissage. Interface sombre de type tableau de bord SaaS, avec barre latérale, cartes arrondies, anneaux de progression et accents cyan.">
+<meta name="description" content="Suivi d'impressions 3D : impression en cours, modèles, coûts et stock de filament. Dans le navigateur, sans compte.">
+<meta property="og:title" content="PrintHub"><meta property="og:description" content="Vos impressions 3D, bien suivies : filament, coûts, modèles et historique.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://frenchguyy.github.io/printhub-web/"><meta property="og:image" content="https://frenchguyy.github.io/printhub-web/assets/partage.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>try{const t=localStorage.getItem('ph-theme');if(['neon','nuit','synth'].includes(t))document.documentElement.dataset.theme=t}catch(e){}
+/* Polices au choix : chargées seulement si elles servent */
+const FONTCSS={futur:'Chakra+Petch:wght@400;500;600;700',tech:'Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700'};
+function loadFont(f){if(!FONTCSS[f]||document.getElementById('font-'+f))return;const l=document.createElement('link');l.id='font-'+f;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+FONTCSS[f]+'&display=swap';document.head.append(l)}
+try{const f=localStorage.getItem('ph-police');if(['futur','tech','sys'].includes(f)){document.documentElement.dataset.font=f;loadFont(f)}}catch(e){}
+/* Taille de l'interface : calculée à l'ouverture, et quand la fenêtre change. Agrandit sur les écrans 2K et 4K, jamais sous 1.
+   Si seul le zoom du navigateur change, on garde la taille pour ne pas annuler le choix de l'utilisateur. */
+{let dpr=devicePixelRatio,z=1;
+const fit=()=>{const e=document.documentElement.style;if(devicePixelRatio===dpr)z=Math.max(1,Math.min(2.2,innerWidth/1920,innerHeight/900));dpr=devicePixelRatio;
+  e.setProperty('--z',z);e.setProperty('--vh',innerHeight/z/100+'px');e.setProperty('--vw',innerWidth/z/100+'px')}; // vh et vw ne suivent pas le zoom de la même façon selon les navigateurs
+fit();addEventListener('resize',fit)}</script><style>
+/* Couleurs : thème cyan par défaut, puis les thèmes au choix (bouton Ambiance) */
+:root{color-scheme:dark;--bd:Manrope,system-ui,sans-serif;--bg:#090D12;--pan:#141A22;--pan2:#1B2430;--well:#0F151C;--line:#283442;--ink:#E8F0F5;--mut:#94A3B3;--cy:#00D9E8;--cy2:#00B3C7;--cyt:rgba(var(--ca),.12);--ok:#3FBF7F;--okt:rgba(63,191,127,.14);--warn:#F2B544;--err:#F0616D;--errt:rgba(240,97,109,.13);--trk:#222C38;--r:16px;--hd:Sora,Manrope,system-ui,sans-serif;--n1:#1A222C;--n2:#141B24;--n3:#122029;--n4:#10161D;--n5:#6B7886;--n6:#1F2834;--n7:#1C2530;--n8:#3A4858;--n9:#212C3A;--oncy:#04161A;--cy3:#3BE6F2;--n10:#18202A;--n11:#64727F;--n12:#2C3948;--n13:#16222C;--ca:0,217,232;--cb:0,150,170;--cc:0,90,110;--cd:0,179,199;--cw:12,17,23}
+:root[data-theme=neon]{--bg:#0D0813;--pan:#1A1125;--pan2:#251734;--well:#150D1E;--line:#342149;--mut:#A294B3;--trk:#2C1C3E;--cy:#FF2E93;--cy2:#00E5FF;--n1:#221630;--n2:#1B1127;--n3:#1D1229;--n4:#160E1F;--n5:#77648D;--n6:#281A39;--n7:#251834;--n8:#472D65;--n9:#2C1C3F;--oncy:#0B0610;--cy3:#FF54A6;--n10:#20142E;--n11:#705E85;--n12:#392450;--n13:#20142E;--ca:255,46,147;--cb:0,229,255;--cc:0,229,255;--cd:0,229,255;--cw:21,13,30}
+:root[data-theme=nuit]{--bg:#0F0E0C;--pan:#1E1D18;--pan2:#292822;--well:#181713;--line:#3A3830;--mut:#A8A69F;--trk:#323028;--cy:#FCEE0A;--cy2:#FF3B5F;--n1:#272520;--n2:#1F1E19;--n3:#201F1B;--n4:#191814;--n5:#7E7C73;--n6:#2E2C25;--n7:#2A2822;--n8:#504D42;--n9:#323029;--oncy:#0B0610;--cy3:#FDF136;--n10:#24231E;--n11:#77756C;--n12:#403D34;--n13:#24231E;--ca:252,238,10;--cb:255,59,95;--cc:255,59,95;--cd:255,59,95;--cw:24,23,19;--warn:#FF8A1F}
+:root[data-theme=synth]{--bg:#090813;--pan:#111026;--pan2:#181635;--well:#0E0C1F;--line:#221F4B;--mut:#9592B5;--trk:#1D1A40;--cy:#B877FF;--cy2:#FF7A4D;--n1:#161432;--n2:#121028;--n3:#13112A;--n4:#0E0D20;--n5:#65628F;--n6:#1A183B;--n7:#181636;--n8:#2E2A68;--n9:#1D1A41;--oncy:#0B0610;--cy3:#C58FFF;--n10:#15132F;--n11:#5F5C87;--n12:#252252;--n13:#15132F;--ca:184,119,255;--cb:255,122,77;--cc:255,122,77;--cd:255,122,77;--cw:14,12,31}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+:root[data-font=futur]{--hd:'Chakra Petch',system-ui,sans-serif;--bd:'Chakra Petch',system-ui,sans-serif}
+:root[data-font=tech]{--hd:'Space Grotesk',system-ui,sans-serif;--bd:'IBM Plex Sans',system-ui,sans-serif}
+:root[data-font=sys]{--hd:system-ui,sans-serif;--bd:system-ui,sans-serif}
+body{margin:0;min-width:640px;color:var(--ink);font:16px/1.55 var(--bd);overflow-x:clip;min-height:100vh;background:radial-gradient(1000px 520px at 88% -12%,rgba(var(--cb),.13),transparent 62%),radial-gradient(700px 480px at -10% 110%,rgba(var(--cc),.10),transparent 60%),var(--bg);background-attachment:fixed}
+h1,h2,h3{font-family:var(--hd);margin:0;line-height:1.1;font-weight:600;letter-spacing:-.01em}
+img{max-width:100%}
+:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+section[hidden],[hidden]{display:none!important}
+
+/* ---- Structure : sidebar + contenu ---- */
+.app,dialog,.toast{zoom:var(--z,1)}dialog .toast{zoom:1}
+.app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:calc(100 * var(--vh,1vh))}
+.side{position:sticky;top:0;height:calc(100 * var(--vh,1vh));display:flex;flex-direction:column;gap:22px;padding:22px 14px 18px;background:rgba(var(--cw),.82);border-right:1px solid var(--n1);backdrop-filter:blur(8px)}
+.brand{display:block;padding:2px 10px 6px;color:var(--ink)}
+.brand svg{display:block;height:34px;width:auto}
+nav{display:grid;gap:4px}
+nav button{display:flex;align-items:center;gap:12px;background:none;border:1px solid transparent;color:var(--mut);font:600 15px var(--bd);padding:0 12px;min-height:44px;border-radius:12px;cursor:pointer;text-align:start;transition:background .15s,color .15s}
+nav button svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button:hover{color:var(--ink);background:var(--n2)}
+nav button[aria-selected=true]{color:var(--cy);background:var(--cyt);border-color:rgba(var(--ca),.22)}
+.sidef{margin-top:auto;display:grid;gap:10px;padding:14px 12px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(160deg,var(--n3),var(--n4))}
+.sidef small{color:var(--mut);font-size:13px;line-height:1.4}
+#sync{font-size:13px;color:var(--ink);display:flex;align-items:center;gap:8px;font-weight:600}
+#sync i{width:8px;height:8px;border-radius:50%;background:var(--n5);flex:none}
+#sync.ok i{background:var(--ok);box-shadow:0 0 0 3px var(--okt)}#sync.warn i{background:var(--warn);box-shadow:0 0 0 3px rgba(242,181,68,.15)}
+main{padding:22px clamp(16px,3vw,36px) 48px;max-width:2200px;width:100%}
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin-bottom:22px}
+.topbar h1{font-size:clamp(26px,3vw,34px)}
+.topbar span{color:var(--mut);font-size:14px}
+.tr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.tr .ghost{min-height:38px}
+.st.run{display:inline-flex;gap:6px;margin:0}
+.gear{width:44px;min-height:44px!important;padding:0!important;display:grid;place-items:center}.gear svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sumd.set{width:min(600px,calc(94 * var(--vw,1vw)));overflow:auto}.set .dh{position:sticky;top:0;background:var(--pan);z-index:1}.set .in{gap:0;padding-block:4px 20px}
+.set section{display:grid;gap:12px;padding-block:18px}.set section+section{border-top:1px solid var(--n6)}
+.set h3,.set h4{display:flex;align-items:center;gap:4px}.set h4{margin:0;font:600 15.5px var(--hd)}
+.set p{margin:0;padding:0;color:var(--mut);font-size:14px;line-height:1.5}.set p.imp{color:var(--ink);overflow-wrap:anywhere}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.inf{width:36px;height:36px;margin-block:-8px;border:0;background:none;color:var(--cy);font:700 13px/1 Georgia,serif;font-style:italic;cursor:pointer;display:grid;place-items:center;position:relative}
+.inf::before{content:"";position:absolute;inset:8px;border:1.5px solid currentColor;border-radius:50%}.inf:hover::before,.inf[aria-expanded=true]::before{background:var(--cyt)}.inf:focus-visible{outline:2px solid var(--cy);outline-offset:-3px;border-radius:50%}
+.bub{background:var(--pan2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:10px}.bub[hidden]{display:none}.bub p,.bub ol{color:var(--ink)}.bub ol{margin:0;padding-inline-start:20px;font-size:14px;line-height:1.5;display:grid;gap:4px}#i-set{margin-top:14px}
+
+@media(max-width:899px){
+  .app{display:block}
+  .side{position:sticky;z-index:5;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 16px;border-right:0;border-bottom:1px solid var(--n1)}
+  .brand{padding:0}.brand svg{height:28px}
+  nav{order:3;flex:1 0 100%;display:flex;overflow-x:auto;scrollbar-width:none;margin-inline:-4px}
+  nav button{flex:none;padding:0 12px}
+  .sidef{margin:0 0 0 auto;padding:0;border:0;background:none}.sidef small{display:none}
+}
+
+/* ---- Blocs communs ---- */
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:16px}
+.top h2{font-size:22px}
+.top p{margin:6px 0 0;color:var(--mut);max-width:72ch;font-size:15px}
+h2.sub{font-size:19px;margin:30px 0 12px}
+.note{font-size:13px;color:var(--mut)}
+.empty{background:var(--pan);border:1px dashed var(--line);border-radius:var(--r);padding:22px;color:var(--mut)}
+.empty b{color:var(--ink);display:block;font:600 16px var(--hd);margin-bottom:4px}
+.banner{background:rgba(242,181,68,.1);border:1px solid rgba(242,181,68,.3);color:#F6CF85;border-radius:12px;padding:10px 14px;margin-bottom:18px;font-size:14px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.card{background:var(--pan);border:1px solid var(--n6);border-radius:var(--r);padding:20px;box-shadow:0 10px 30px -18px rgba(0,0,0,.7)}
+.ch{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.ch h3{font-size:16px}
+.ch span{font-size:13px;color:var(--mut)}
+.link{background:none;border:0;color:var(--cy);font:600 14px var(--bd);cursor:pointer;padding:0 4px;min-height:36px;border-radius:8px}
+.link:hover{text-decoration:underline}
+
+/* ---- Tableau de bord ---- */
+.kpis{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}@media(max-width:1180px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--pan);border:1px solid var(--n6);border-radius:var(--r);padding:16px 18px;display:grid;gap:6px}
+.kpi span{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:8px}
+.kpi span i{width:26px;height:26px;border-radius:8px;background:var(--cyt);display:grid;place-items:center}
+.kpi span svg{width:15px;height:15px;fill:none;stroke:var(--cy);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.kpi strong{font:600 28px/1.1 var(--hd)}
+.kpi strong em{display:inline;font:500 14px var(--bd);color:var(--mut);margin-inline-start:6px}
+.kpi small{font-size:12px;color:var(--mut)}
+.dash,.dash2{display:grid;gap:16px;margin-bottom:16px}
+@media(min-width:1100px){.dash{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}}
+@media(min-width:1240px){.dash2{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+.plist{display:grid;gap:16px}
+.pr{position:relative;overflow:hidden}
+.pr::before{content:"";position:absolute;width:340px;height:340px;right:-120px;top:-170px;border-radius:50%;background:radial-gradient(closest-side,rgba(var(--ca),.16),transparent);pointer-events:none}
+.pr>*{position:relative}
+.pr header{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.pr h3{font-size:20px}
+.spec{font-size:13px;color:var(--mut);margin-top:4px}
+.st{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap;border:1px solid transparent}
+.st::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.st.run{background:var(--cyt);color:var(--cy);border-color:rgba(var(--ca),.25)}
+.st.idle{background:var(--pan2);color:var(--mut)}
+.st.done{background:var(--okt);color:var(--ok)}
+.st.fail{background:var(--errt);color:var(--err)}
+.run{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;margin-top:18px}
+.ring{position:relative;width:132px;height:132px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9}
+.ring .t{stroke:var(--trk)}.ring .v{stroke:url(#gcy);stroke-linecap:round;transition:stroke-dashoffset .6s}
+.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring b{font:600 30px/1 var(--hd)}
+.ring small{font-size:12px;color:var(--mut);margin-top:4px}
+.now{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center;margin-top:16px;background:var(--well);border:1px solid var(--n7);border-radius:12px;padding:10px}
+.run .now{margin:0}
+.now img,.now svg,.now .ph{width:76px;height:76px;border-radius:10px;background:var(--pan2);display:block;object-fit:contain}
+.now b{display:block;font-size:15px;overflow-wrap:anywhere}
+.now small{color:var(--mut);font-size:13px;display:block}
+.fin{font:600 22px/1.2 var(--hd);margin-top:10px}
+.fin small{display:block;font:500 13px var(--bd);color:var(--mut)}
+.bar{height:8px;background:var(--trk);border-radius:99px;overflow:hidden}
+.bar b{display:block;height:100%;background:linear-gradient(90deg,var(--cy2),var(--cy));border-radius:99px;transition:width .6s}
+.bar.g b{background:var(--ok)}.bar.lo b{background:var(--warn)}
+.pr .bar{margin-top:18px}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.kv div{background:var(--well);border:1px solid var(--n7);border-radius:12px;padding:10px 12px}
+.kv span{color:var(--mut);display:block;font-size:12.5px}
+.kv strong{font:600 16px var(--hd)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);margin-top:18px;padding-top:14px;font-size:13px;color:var(--mut)}
+.foot .btns{margin:0}
+.gauge{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin-bottom:16px}
+.gauge .ring{width:104px;height:104px}.gauge .ring b{font-size:22px}
+.gauge strong{font:600 24px/1.1 var(--hd);display:block}
+.gauge strong em{display:block;font:500 13px var(--bd);color:var(--mut)}
+.mini{display:grid;gap:12px}
+.mini>div{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.mini i{width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 1px var(--n8)}
+.mini b{font-weight:600;overflow-wrap:anywhere}
+.mini span{color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}
+.mini .bar{grid-column:2/-1;height:5px}
+.cols{display:flex;align-items:end;gap:10px;height:190px;padding-top:22px}
+.cols div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:6px;font-size:12px;color:var(--mut)}
+.cols i{display:block;width:min(100%,44px);border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--cy),rgba(var(--cd),.25));min-height:3px}
+.cols div.z i{background:var(--trk)}
+.cols b{font-weight:600;color:var(--ink);font-size:12px;white-space:nowrap}
+.rec{display:grid;gap:4px}
+.rec>div:not(.empty){display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px;border-radius:12px}
+.rec>div:hover{background:var(--well)}
+.rec img,.rec svg{width:40px;height:40px;border-radius:9px;background:var(--pan2);object-fit:contain;display:block}
+.rec b{display:block;font-size:14px;overflow-wrap:anywhere}
+.rec small{font-size:12.5px;color:var(--mut)}
+
+/* ---- Boutons et champs ---- */
+button.act,label.act{background:var(--pan2);color:var(--ink);border:1px solid var(--line);border-radius:12px;font:700 14.5px var(--bd);padding:0 18px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background .15s,border-color .15s,box-shadow .15s}
+button.act:hover,label.act:hover{border-color:var(--n8);background:var(--n9)}
+.act.pri{background:var(--cy);color:var(--oncy);border-color:var(--cy)}
+.act.pri:hover{background:var(--cy3);border-color:var(--cy3);box-shadow:0 0 0 4px rgba(var(--ca),.14)}
+.act.okb{background:var(--ok);color:#06180F;border-color:var(--ok)}
+.act.okb:hover{background:#5ACF93;border-color:#5ACF93}
+label.act:focus-within{outline:2px solid var(--cy);outline-offset:2px}
+button:disabled,button:disabled:hover{opacity:.4;cursor:not-allowed;box-shadow:none}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:12px;font:600 14px var(--bd);padding:0 14px;min-height:44px;cursor:pointer;transition:border-color .15s,background .15s}
+button.ghost:hover{border-color:var(--n8);background:var(--n10)}
+button.x{background:none;border:0;color:var(--mut);font-size:20px;line-height:1;min-width:44px;height:44px;border-radius:10px;cursor:pointer}
+button.x:hover{color:var(--err);background:var(--errt)}
+input,select{font:16px var(--bd);padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--well);color:var(--ink);min-height:44px;width:100%;transition:border-color .15s,box-shadow .15s}
+select{appearance:none;-webkit-appearance:none;padding-inline-end:38px;text-overflow:ellipsis;background:var(--well) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394A3B3' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 11px center/18px}
+input:hover,select:hover{border-color:var(--n8)}
+input:focus,select:focus{outline:0;border-color:var(--cy);box-shadow:0 0 0 3px rgba(var(--ca),.15)}
+input::placeholder{color:var(--n11)}
+form label,.lbl{font-size:13px;font-weight:600;color:var(--mut);display:grid;gap:6px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+
+/* ---- Bibliothèque ---- */
+.files{display:grid;gap:10px}
+.file{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--pan);border:1px solid var(--n6);border-radius:var(--r);padding:10px 8px 10px 10px;transition:border-color .15s}
+.file:hover{border-color:var(--n12)}
+.thumb{width:84px;height:84px;padding:0;border:1px solid var(--n7);border-radius:12px;background:var(--well);cursor:zoom-in;overflow:hidden}
+.thumb img,.thumb svg{width:100%;height:100%;display:block;object-fit:contain}
+.file h3{font-size:16px;overflow-wrap:anywhere}
+.file p{margin:3px 0 6px;font-size:14px;color:var(--mut)}
+.file .hist{font-size:13px;color:var(--mut);margin-top:6px}
+.file .hist b{color:var(--ink)}
+.file .btns{margin:0;align-items:center}
+.tag{display:inline-block;font-size:12px;font-weight:600;background:var(--pan2);color:var(--mut);border-radius:99px;padding:2px 9px;margin-right:4px}
+.tag.ex{background:var(--cyt);color:var(--cy)}
+
+/* ---- Impressions ---- */
+form.plan{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));align-items:end}
+.est{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px}
+.est div{background:var(--well);border:1px solid var(--n7);border-radius:12px;padding:12px 14px}
+.est span{display:block;font-size:13px;color:var(--mut)}
+.est strong{font:600 23px/1.15 var(--hd)}
+.est em,.stats em,td em{display:block;font-style:normal;font-size:12px;font-weight:500;color:var(--mut);margin-top:2px}
+.chk{margin-top:12px;font-weight:600;font-size:15px}
+.chk.warn{color:var(--warn)}.chk.ok{color:var(--ok)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:12px}
+.stats div{background:var(--pan);border:1px solid var(--n6);border-radius:14px;padding:12px 16px}
+.stats span{display:block;font-size:13px;color:var(--mut)}
+.stats strong{font:600 26px/1.15 var(--hd)}
+.hrow{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:12px}
+.hrow label{flex:1 1 240px}
+.hl{display:grid;gap:8px}
+.he{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--pan);border:1px solid var(--n6);border-radius:14px;padding:8px 8px 8px 8px}
+.he img,.he svg{width:56px;height:56px;border-radius:10px;background:var(--well);display:block;object-fit:contain}
+.he b{display:block;overflow-wrap:anywhere}
+.he small{color:var(--mut);font-size:13px;display:block}
+.he .r{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:end}
+.he .r button.ghost{min-height:36px;font-size:13px}
+
+/* ---- Filament ---- */
+.sp{display:grid;gap:14px}
+.sp .hd{display:grid;grid-template-columns:34px minmax(0,1fr) auto auto;gap:12px;align-items:center}
+.sp i{width:34px;height:34px;border-radius:50%;border:3px solid var(--pan2);box-shadow:0 0 0 1px var(--line)}
+.sp h3{font-size:16px}
+.sp .rem{font:600 30px/1 var(--hd)}
+.sp .rem small{font:500 14px var(--bd);color:var(--mut)}
+.sp .src{font-size:13px;color:var(--mut)}
+.sp form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end;background:var(--well);border:1px solid var(--n7);border-radius:12px;padding:10px}
+.low{color:var(--warn)}
+form.add{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));align-items:end}
+
+/* ---- Fenêtres ---- */
+dialog{border:1px solid var(--line);border-radius:18px;padding:0;background:var(--pan);color:var(--ink);width:min(560px,calc(94 * var(--vw,1vw)));box-shadow:0 30px 80px -20px rgba(0,0,0,.8)}
+dialog::backdrop{background:rgba(3,6,9,.7);backdrop-filter:blur(4px)}
+dialog .dh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 12px 12px 20px;border-bottom:1px solid var(--n6)}
+dialog h3{font-size:17px;overflow-wrap:anywhere}
+#view{display:block;width:100%;aspect-ratio:1;background:radial-gradient(circle at 50% 40%,var(--n13),var(--well));touch-action:none;cursor:grab}
+#vimg{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:var(--well)}
+dialog p{margin:0;padding:12px 20px 18px;font-size:14px;color:var(--mut)}
+.sumd{width:min(920px,calc(96 * var(--vw,1vw)));max-height:calc(92 * var(--vh,1vh))}
+.sumd .in{padding:16px 20px 20px;display:grid;gap:16px}
+.sumd .hrow{margin:0}
+.sumd .stats div{background:var(--well)}
+.mb{display:grid;gap:8px}
+.mb div{display:grid;grid-template-columns:52px minmax(0,1fr) 128px;gap:10px;align-items:center;font-size:13px}
+.mb i{display:block;height:10px;background:linear-gradient(90deg,var(--cy2),var(--cy));border-radius:99px;min-width:2px}
+.mb span:last-child{text-align:end;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--n6);vertical-align:middle}
+th{font-size:12.5px;color:var(--mut);font-weight:600}
+td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
+td .o{display:flex;align-items:center;gap:8px;font-weight:600;overflow-wrap:anywhere}
+td .o img,td .o svg{width:36px;height:36px;border-radius:8px;background:var(--well);flex:none;object-fit:contain}
+tfoot td{font-weight:700;border-bottom:0;color:var(--cy)}
+.scroll{overflow-x:auto}
+.more{margin-top:10px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,8px);background:var(--pan2);border:1px solid var(--line);color:var(--ink);padding:12px 18px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;max-width:calc(90 * var(--vw,1vw));z-index:9;box-shadow:0 16px 40px -12px rgba(0,0,0,.7)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.guide{margin-bottom:16px;display:grid;gap:16px}.guide[hidden]{display:none}.guide h2{font-size:20px}.guide p{margin:6px 0 0;color:var(--mut);font-size:14.5px}
+.guide ol{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.guide li{background:var(--well);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:12px;align-content:space-between;justify-items:start}
+.guide li b{display:flex;align-items:center;gap:10px;font:600 15.5px var(--hd)}.guide li i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:600 13px var(--hd);background:var(--cyt);color:var(--cy)}
+.guide li.ok i{background:var(--okt);color:var(--ok)}.guide li.ok span{color:var(--ok);font-size:14px;font-weight:600;min-height:44px;display:flex;align-items:center}
+[data-theme] .act.pri{box-shadow:0 0 22px -6px var(--cy)}[data-theme] .brand svg{filter:drop-shadow(0 0 7px rgba(var(--ca),.35))}
+.ths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ths button{font:inherit;color:var(--ink);background:var(--well);border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;text-align:start;display:grid;gap:10px}
+.ths button:hover{border-color:var(--mut)}.ths button[aria-checked=true]{border-color:var(--cy);box-shadow:0 0 0 1px var(--cy)}.ths button:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+.ths b{font:600 15px var(--hd);display:flex;justify-content:space-between;gap:8px}.ths button[aria-checked=true] b::after{content:"✓";color:var(--cy)}
+.ths i{display:block;height:44px;border-radius:9px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.ths .fs{display:block;font-size:24px;line-height:1.2;font-weight:600}.ths small{color:var(--mut);font-size:13.5px;line-height:1.4}.ths.fts button{gap:6px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gcy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--cy2)"/><stop offset="1" style="stop-color:var(--cy3)"/></linearGradient></defs></svg>
+<div class="app">
+<aside class="side">
+  <div class="brand" data-logo role="img" aria-label="PrintHub"></div>
+  <nav role="tablist" aria-label="Sections">
+    <button role="tab" data-v="tableau" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Tableau de bord</button>
+    <button role="tab" data-v="fichiers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 7.5v9L12 21 4 16.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>Bibliothèque</button>
+    <button role="tab" data-v="impressions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M7 9V5h10v4M9 9v4l3 3 3-3V9M5 20h14"/></svg>Impressions</button>
+    <button role="tab" data-v="filament"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v5.5"/></svg>Filament</button>
+  </nav>
+  <div class="sidef"><span id="sync"><i></i><span>Connexion à la sauvegarde…</span></span><small id="where">Données enregistrées dans votre espace Claude</small></div>
+</aside>
+<script>
+/* Composant logo PrintHub : buse dans un cadre géométrique, « Print » clair et « Hub » cyan */
+function PrintHubLogo({word=true,mono=false}={}){
+  const a=mono?'currentColor':'#E8F0F5',c=mono?'currentColor':'var(--cy)';
+  const icon=`<g fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30V19L32 7l22 12v11" stroke="${a}"/><path d="M10 36v7l7 6M54 36v7l-7 6" style="stroke:${c}"/><path d="M17 21h30" stroke="${a}" stroke-width="3"/><rect x="26" y="15" width="12" height="10" rx="2" fill="${a}" stroke="none"/><path d="M28.5 25h7l-2 5h-3z" fill="${a}" stroke="none"/><path d="M32 31.5c0 3-4 2.6-4 5.2 0 1.6 2.2 2 4.3 2" style="stroke:${c}" stroke-width="2"/><rect x="23" y="41" width="18" height="3" rx="1.5" style="fill:${c};stroke:none"/><rect x="19" y="46.5" width="26" height="3.5" rx="1.75" style="fill:${c};stroke:none"/></g>`;
+  const txt=`<g transform="translate(76 12)" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path stroke="${a}" d="M2.5 35V7.5H12a8 8 0 0 1 0 16H2.5M30.5 35V23a7.5 7.5 0 0 1 7.5-7.5H42M50.5 35V15.5M50.5 7.5v.01M59.5 35V15.5M59.5 23a7.5 7.5 0 0 1 15 0V35M88.5 7.5V29a6 6 0 0 0 6 6H97M84 15.5h12"/><g style="stroke:${c}"><path d="M106.5 7.5V35M128.5 7.5V35M106.5 21h22M138.5 15.5v12a7.5 7.5 0 0 0 15 0M153.5 15.5V35M163.5 7.5V35"/><circle cx="173.25" cy="25.25" r="9.75"/></g></g>`;
+  return `<svg viewBox="0 0 ${word?268:64} 64" aria-hidden="true">${icon}${word?txt:''}</svg>`;
+}
+document.querySelectorAll('[data-logo]').forEach(el=>el.innerHTML=PrintHubLogo({word:el.dataset.logo!=='icon'}));
+</script>
+
+<main>
+  <div class="topbar"><h1 id="vt">Tableau de bord</h1><div class="tr"><span id="today"></span><button class="ghost gear" type="button" id="cog" aria-label="Paramètres" title="Paramètres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.8 1.17V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-2.8-1.17l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.1 14H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.17-2.8l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 2.8-1.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.8 1.17l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0 1.17 2.8H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div></div>
+  <div class="banner" id="banner" hidden></div>
+
+  <section id="tableau">
+    <div class="card guide" id="guide" hidden></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="dash">
+      <div><div class="plist" id="printers"></div><p class="note" style="margin:10px 4px 0">L'impression en cours avance selon l'heure de lancement et la durée estimée. Indiquez « Terminée » ou « Échouée » à la fin : tout part dans l'historique.</p></div>
+      <div class="card" id="stock"></div>
+    </div>
+    <div class="dash2">
+      <div class="card"><div class="ch"><h3>Filament consommé par mois</h3><span>6 derniers mois</span></div><div class="cols" id="cols"></div></div>
+      <div class="card"><div class="ch"><h3>Dernières impressions</h3><button class="link" type="button" data-go="histo">Tout l'historique</button></div><div class="rec" id="recent"></div></div>
+    </div>
+    <h2 class="sub">Ajouter une imprimante</h2>
+    <form class="add card" id="addpr">
+      <label>Nom<input id="prn" required placeholder="Elegoo Centauri 2"></label>
+      <label>Buse (mm)<select id="prz"><option>0.2</option><option selected>0.4</option><option>0.6</option><option>0.8</option></select></label>
+      <button class="act">Ajouter</button>
+    </form>
+  </section>
+
+  <section id="fichiers" hidden>
+    <div class="top">
+      <div><h2>Vos modèles</h2><p>Importez un STL ou un OBJ pour l'aperçu 3D, puis le G-code exporté d'Elegoo Slicer pour le poids exact : il est associé au modèle du même nom. Réimporter un fichier du même nom crée une nouvelle version.</p></div>
+      <div class="btns" style="margin:0"><button class="ghost" id="sumb" type="button">Résumé des impressions</button>
+      <label class="act pri">+ Ajouter un fichier<input type="file" id="up" accept=".stl,.obj,.gcode,.gco,.g" multiple hidden></label></div>
+    </div>
+    <input id="q" type="search" placeholder="Rechercher un fichier ou un tag…" style="margin-bottom:12px">
+    <div class="files" id="files"></div>
+  </section>
+
+  <section id="impressions" hidden>
+    <div class="top"><div><h2>Nouvelle impression</h2><p>Choisissez le modèle, la machine et la bobine : le poids, le coût et l'heure de fin sont calculés avant de lancer.</p></div></div>
+    <div class="card">
+      <form class="plan" id="plan">
+        <label>Fichier<select id="pf"></select></label>
+        <label>Imprimante<select id="pp"></select></label>
+        <label>Bobine<select id="ps"></select></label>
+        <label id="lin">Remplissage %<select id="pi"><option>10</option><option>15</option><option selected>20</option><option>30</option><option>40</option><option>60</option><option>100</option></select></label>
+        <label id="lwa">Parois<select id="pw"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+      </form>
+      <div class="est" id="est"></div>
+      <div class="chk" id="chk"></div>
+      <div class="btns">
+        <button class="act pri" type="button" id="go">Lancer maintenant</button>
+        <button class="act" type="button" id="queue">Ajouter à la file</button>
+      </div>
+    </div>
+    <div id="qwrap"><h2 class="sub">File d'attente</h2><div class="hl" id="qlist"></div></div>
+
+    <h2 class="sub" id="histo">Historique</h2>
+    <div class="hrow">
+      <label>Modèle<select id="hf"></select></label>
+      <label>Résultat<select id="hr"><option value="">Tous</option><option value="1">Réussies</option><option value="0">Échouées</option></select></label>
+    </div>
+    <div class="stats" id="hstats"></div>
+    <div class="hl" id="hlist"></div>
+  </section>
+
+  <section id="filament" hidden>
+    <div class="top"><div><h2>Vos bobines</h2><p>Posez la bobine sur une balance et saisissez le poids : la tare de la bobine vide est retirée. Entre deux pesées, chaque impression déduit le poids réellement consommé.</p></div></div>
+    <div class="grid" id="spools"></div>
+    <h2 class="sub">Ajouter une bobine</h2>
+    <form class="add card" id="addsp">
+      <label>Nom<input id="an" required placeholder="PLA noir Elegoo"></label>
+      <label>Matière<select id="am"></select></label>
+      <label>Filament neuf (g)<input id="ag" type="number" inputmode="numeric" value="1000" min="1"></label>
+      <label>Bobine vide (g)<input id="at" type="number" inputmode="numeric" value="200" min="0"></label>
+      <label>Prix (€)<input id="ae" type="number" inputmode="decimal" step="0.01" value="20" min="0"></label>
+      <label>Couleur<input id="ac" type="color" value="#2e8b57" style="padding:4px"></label>
+      <button class="act">Ajouter</button>
+    </form>
+  </section>
+</main>
+</div>
+
+<dialog id="dlg">
+  <div class="dh"><h3 id="dt"></h3><button class="ghost" id="dx">Fermer</button></div>
+  <canvas id="view"></canvas><img id="vimg" alt="">
+  <p id="dinfo"></p>
+</dialog>
+<dialog id="sum" class="sumd">
+  <div class="dh"><h3>Résumé des impressions</h3><button class="ghost" id="sx">Fermer</button></div>
+  <div class="in">
+    <div class="hrow">
+      <label>Période<select id="sper"><option value="1">Dernier mois</option><option value="3">3 derniers mois</option><option value="6" selected>6 derniers mois</option><option value="12">12 derniers mois</option></select></label>
+      <button class="ghost" id="scopy" type="button">Copier le résumé</button>
+    </div>
+    <div class="stats" id="sstats" style="margin:0"></div>
+    <div><div class="lbl" style="margin-bottom:8px">Filament consommé par mois</div><div class="mb" id="smonths"></div></div>
+    <div class="scroll"><table class="stack" id="stable"></table></div>
+  </div>
+</dialog>
+<dialog id="set" class="sumd set" aria-labelledby="sett">
+  <div class="dh"><h3 id="sett">Paramètres <button class="inf" type="button" aria-label="Aide : Paramètres" aria-expanded="false" aria-controls="i-set">i</button></h3><button class="ghost" id="setx" type="button">Fermer</button></div>
+  <div class="in">
+    <div class="bub" id="i-set" hidden><p>Réglez ici l'apparence, le calcul des coûts et vos sauvegardes. Chaque changement est enregistré tout de suite, il n'y a rien à valider. Touchez un <b>i</b> pour savoir à quoi sert une partie.</p></div>
+    <section><h4 id="tht">Ambiance <button class="inf" type="button" aria-label="Aide : Ambiance" aria-expanded="false" aria-controls="i-amb">i</button></h4>
+      <div class="bub" id="i-amb" hidden><p>Choisissez les couleurs de PrintHub. Cela ne change que l'apparence, jamais vos données.</p></div>
+      <div class="ths" id="ths" role="radiogroup" aria-labelledby="tht"></div></section>
+    <section><h4 id="pot">Police <button class="inf" type="button" aria-label="Aide : Police" aria-expanded="false" aria-controls="i-pol">i</button></h4>
+      <div class="bub" id="i-pol" hidden><p>Choisissez l'écriture de PrintHub. Elle est indépendante de l'ambiance : toutes les combinaisons sont possibles.</p></div>
+      <div class="ths fts" id="pol" role="radiogroup" aria-labelledby="pot"></div></section>
+    <section><h4>Coût de l'électricité <button class="inf" type="button" aria-label="Aide : Coût de l'électricité" aria-expanded="false" aria-controls="i-cou">i</button></h4>
+      <div class="bub" id="i-cou" hidden>
+        <p>PrintHub ajoute l'électricité au prix du filament pour calculer le coût d'une impression.</p>
+        <p><b>Prix du kWh.</b> Il est écrit sur votre facture ou dans votre espace client. Prenez le prix TTC.</p>
+        <p><b>Consommation de l'imprimante.</b> Pour la mesurer, il faut un wattmètre ou une prise connectée qui affiche les kWh :</p>
+        <ol><li>Branchez l'imprimante dessus et remettez le compteur à zéro.</li><li>Lancez une impression de 2 heures ou plus.</li><li>À la fin, notez les kWh affichés.</li><li>Divisez par la durée en heures, puis multipliez par 1000.</li></ol>
+        <p>Exemple : 0,48 kWh en 4 heures, soit 0,48 ÷ 4 × 1000 = <b>120 W</b>.</p>
+        <p>Pas d'appareil ? Gardez 150 W, l'écart ne sera que de quelques centimes. N'utilisez pas la puissance maximale de l'étiquette : elle est bien plus haute que la consommation moyenne.</p>
+      </div>
+      <div class="two"><label>Prix du kWh (€)<input id="ckwh" type="number" inputmode="decimal" step="any" min="0" max="5"></label><label>Consommation moyenne (W)<input id="cwatt" type="number" inputmode="numeric" step="any" min="0" max="3000"></label></div>
+      <p id="cex"></p></section>
+    <section><h4>Sauvegarde <button class="inf" type="button" aria-label="Aide : Sauvegarde" aria-expanded="false" aria-controls="i-bk">i</button></h4>
+      <div class="bub" id="i-bk" hidden>
+        <p><b>Exporter</b> crée un fichier avec vos imprimantes, modèles, bobines, historique, file d'attente et coût de l'électricité. Rangez-le dans un endroit sûr. Les fichiers STL et G-code eux-mêmes n'y sont pas.</p>
+        <p><b>Importer</b> reprend ce fichier, par exemple sur un autre ordinateur. PrintHub vous montre son contenu avant de continuer. Les éléments déjà présents sont remplacés, les autres sont conservés.</p>
+      </div>
+      <div class="hrow"><button class="act" type="button" id="bexp">Exporter</button><label class="act" style="flex:0 0 auto">Importer<input type="file" id="bimp" accept=".json,application/json" hidden></label></div>
+      <div id="bask" hidden><p class="imp" id="binfo"></p><div class="hrow" style="margin-top:12px"><button class="act pri" type="button" id="bok">Importer ces données</button><button class="ghost" type="button" id="bno">Annuler</button></div></div></section>
+  </div>
+</dialog>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/OBJLoader.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let KWH=0.25,WATT=0.15; // €/kWh et kW moyen, modifiables dans Paramètres
+const LINE=0.45,GPH=15; // largeur de ligne (mm), débit moyen (g/h) pour les estimations sans G-code
+const T=typeof THREE!=='undefined'?THREE:null;
+const MATS={PLA:{d:1.24,t:[210,60]},'PLA+':{d:1.24,t:[215,60]},PETG:{d:1.27,t:[240,80]},ABS:{d:1.04,t:[250,100]},ASA:{d:1.07,t:[255,100]},TPU:{d:1.21,t:[225,50]},'PLA-CF':{d:1.29,t:[220,60]}};
+const C=['printers','files','spools','history','queue'];
+const S={printers:[],files:[],spools:[],history:[],queue:[]};
+const hueOf=n=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return h};
+const pad=n=>String(Math.floor(n)).padStart(2,'0');
+const fmt=m=>m<=0?'—':`${Math.floor(m/60)} h ${pad(Math.round(m%60)%60)}`;
+const hm=t=>{const d=new Date(t);return `${pad(d.getHours())}:${pad(d.getMinutes())}`}; // format 24 h
+const clock=m=>hm(Date.now()+m*60000);
+const num=(n,d=0)=>(+n||0).toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const eur=n=>num(n,2)+' €';
+const kg=g=>num(g/1000,g<10000?2:1)+' kg';
+const wt=g=>`${num(g)} g · ${kg(g)}`;
+const wtH=g=>`${num(g)} g<em>${kg(g)}</em>`;
+const dateFr=t=>new Date(t).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})+' à '+hm(t);
+const toast=m=>{const t=$('#toast');(document.querySelector('dialog[open]')||document.body).append(t);t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),3000)};
+const base=n=>n.replace(/\.[^.]+$/,'').toLowerCase();
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const by=(c,id)=>S[c].find(x=>x.id===id);
+let hMax=15,pendingDel=null; // liste d'historique affichée, suppression en attente de confirmation
+const ICO={n:'<path d="M12 3 21 8l-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',g:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',c:'<path d="M17 6.5A6.5 6.5 0 1 0 17 17.5M4.5 10.5h8M4.5 13.5h8"/>',t:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'};
+
+/* ---------- Sauvegarde ---------- */
+let db=null,ready=false,local=false;const loaded=new Set();
+/* Hors de Claude : une clé localStorage par collection */
+const LK='printhub-';
+function store(c){try{localStorage.setItem(LK+c,JSON.stringify(S[c]));return true}catch(e){fail({code:e&&/quota/i.test(e.name)?'quota_exceeded':''});return false}}
+function readLocal(c){
+  const raw=localStorage.getItem(LK+c);if(!raw)return[];
+  try{const a=JSON.parse(raw);if(Array.isArray(a))return a}catch(e){}
+  localStorage.setItem(LK+c+'-illisible',raw);toast('Une partie des données était illisible et a été mise de côté');return[];
+}
+function openLocal(){
+  try{localStorage.setItem(LK+'test','1');localStorage.removeItem(LK+'test');for(const c of C)S[c]=readLocal(c)}catch(e){return false}
+  local=ready=true;try{const c=JSON.parse(localStorage.getItem('ph-couts'));if(c)setCosts(c.kwh,c.watt)}catch(e){}
+  sync('ok','Sauvegardé ici');banner('');
+  $('#where').textContent='Données enregistrées dans ce navigateur, sur cet appareil. Pensez à exporter une sauvegarde.';
+  addEventListener('storage',e=>{const c=C.find(x=>LK+x===e.key);if(c||e.key===null){for(const k of c?[c]:C)S[k]=readLocal(k);drawAll()}}); // autre onglet
+  return true;
+}
+function sync(kind,text){const el=$('#sync');el.className=kind;el.lastElementChild.textContent=text}
+function banner(t){$('#banner').hidden=!t;$('#banner').textContent=t||''}
+function fail(e){const c=e&&e.code;toast(c==='quota_exceeded'?'Sauvegarde pleine : supprimez d\'anciennes données':c==='invalid_argument'?'Ce changement n\'a pas pu être enregistré':'Échec de la sauvegarde, réessayez');sync('warn','Erreur de sauvegarde')}
+const canWrite=()=>{if(!ready){toast('Vos données sont en cours de chargement…');return false}return true};
+function put(c,row){ // écrit le document entier
+  const i=S[c].findIndex(x=>x.id===row.id);if(i<0)S[c].push(row);else S[c][i]=row;
+  if(local)return store(c);
+  if(db){const{id,...body}=row;db.collection(c).doc(id).set(JSON.parse(JSON.stringify(body))).catch(fail)}
+}
+function del(c,id){S[c]=S[c].filter(x=>x.id!==id);if(local)return store(c);if(db)db.collection(c).doc(id).delete().catch(fail)}
+(async()=>{
+  await null; // laisse le script se charger en entier avant le premier affichage
+  if(typeof claude==='undefined'&&!/(^|\.)(claude\.ai|claudeusercontent\.com)$/.test(location.hostname)&&openLocal()){drawAll();return}
+  const timer=setTimeout(()=>{if(!ready){sync('warn','Sauvegarde injoignable');banner('La sauvegarde ne répond pas encore : les données affichées peuvent être incomplètes. Les modifications sont bloquées jusqu\'au chargement.')}},10000);
+  let d=null;try{if(typeof claude!=='undefined'&&claude.use)d=await claude.use('db')}catch(e){}
+  if(!d){clearTimeout(timer);ready=true;sync('warn','Non sauvegardé');banner('Sauvegarde indisponible ici (page ouverte hors de Claude ou sans connexion) : vos changements seront perdus en rechargeant.');drawAll();return}
+  db=d;
+  db.collection('prefs').onSnapshot(s=>{const g=k=>{const x=s.docs.find(x=>x.id===k);return x&&x.data()},t=g('theme'),c=g('couts'),p=g('police');if(t)setTheme(t.t);if(p)setFont(p.f);if(c&&setCosts(c.kwh,c.watt))drawAll()},()=>{});
+  for(const c of C)db.collection(c).onSnapshot(snap=>{
+    S[c]=snap.docs.map(x=>({...x.data(),id:x.id}));
+    if(!snap.metadata.fromCache&&!loaded.has(c)){loaded.add(c);if(loaded.size===C.length){ready=true;clearTimeout(timer);banner('');sync('ok','Sauvegardé')}}
+    drawAll();
+  },e=>{clearTimeout(timer);ready=true;sync('warn','Sauvegarde interrompue');banner('La connexion à la sauvegarde a été perdue : rechargez la page plus tard pour retrouver vos données.')});
+})();
+
+/* ---------- Ambiance ---------- */
+const THEMES=[['','Cyan','#090D12','#00B3C7','#3BE6F2'],['neon','Néon','#0D0813','#00E5FF','#FF2E93'],['nuit','Night City','#0F0E0C','#FF3B5F','#FCEE0A'],['synth','Synthwave','#090813','#FF7A4D','#B877FF']];
+function setTheme(t,save){
+  if(!THEMES.some(x=>x[0]===t))t='';
+  const el=document.documentElement;if(t)el.dataset.theme=t;else delete el.dataset.theme;
+  document.querySelectorAll('#ths button').forEach(b=>{const on=b.dataset.t===t;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1});
+  try{localStorage.setItem('ph-theme',t)}catch(e){}
+  if(save&&db)db.collection('prefs').doc('theme').set({t}).catch(fail); // suit le compte d'un appareil à l'autre
+}
+$('#ths').innerHTML=THEMES.map(([t,n,bg,a,b])=>`<button type="button" role="radio" data-t="${t}"><i style="background:linear-gradient(90deg,${bg} 45%,${a},${b})"></i><b>${n}</b></button>`).join('');
+function pick(el,set){ // clic et flèches du clavier
+  el.addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(b.dataset.t,true)});
+  el.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!d)return;e.preventDefault();
+    const l=[...el.children],b=l[(l.indexOf(document.activeElement)+d+l.length)%l.length];set(b.dataset.t,true);b.focus()});
+}
+pick($('#ths'),setTheme);
+setTheme(document.documentElement.dataset.theme||'');
+/* ---------- Police ---------- */
+const FONTS=[['','Origine','Ronde et moderne','Sora,sans-serif'],['futur','Futuriste','Anguleuse, esprit cyberpunk',"'Chakra Petch',sans-serif"],['tech','Technique','Nette, pour lire les chiffres',"'Space Grotesk',sans-serif"],['sys','Système','Celle de votre ordinateur','system-ui,sans-serif']];
+function setFont(f,save){
+  if(!FONTS.some(x=>x[0]===f))f='';
+  loadFont(f);if(f)document.documentElement.dataset.font=f;else delete document.documentElement.dataset.font;
+  document.querySelectorAll('#pol button').forEach(b=>{const on=b.dataset.t===f;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1});
+  try{localStorage.setItem('ph-police',f)}catch(e){}
+  if(save&&db)db.collection('prefs').doc('police').set({f}).catch(fail);
+}
+$('#pol').innerHTML=FONTS.map(([t,n,d,ff])=>`<button type="button" role="radio" data-t="${t}"><span class="fs" style="font-family:${ff}" aria-hidden="true">Benchy 24 g</span><b>${n}</b><small>${d}</small></button>`).join('');
+pick($('#pol'),setFont);setFont(document.documentElement.dataset.font||'');
+$('#cog').addEventListener('click',()=>Object.keys(FONTCSS).forEach(loadFont)); // pour les exemples
+
+/* ---------- Paramètres ---------- */
+function setCosts(kwh,watt,save){ // kwh en €, watt en W ; renvoie false si une valeur est absurde
+  if(!(typeof kwh==='number'&&kwh>=0&&kwh<=5&&typeof watt==='number'&&watt>=0&&watt<=3000))return false;
+  KWH=kwh;WATT=watt/1000;
+  for(const[i,v]of[['#ckwh',kwh],['#cwatt',watt]])if(document.activeElement!==$(i))$(i).value=v;
+  $('#cex').textContent=`Pour 4 h d'impression : ${num(4*WATT,2)} kWh, soit ${eur(4*WATT*KWH)} d'électricité. Les impressions déjà dans l'historique gardent leur coût.`;
+  if(save){if(db)db.collection('prefs').doc('couts').set({kwh,watt}).catch(fail);else if(local)try{localStorage.setItem('ph-couts',JSON.stringify({kwh,watt}))}catch(e){fail(e)}}
+  return true;
+}
+for(const i of['#ckwh','#cwatt'])$(i).addEventListener('change',()=>{
+  const a=$('#ckwh').value,b=$('#cwatt').value;if(!canWrite())return;
+  if(a===''||b===''||!setCosts(+a,+b,true)){$('#ckwh').value=KWH;$('#cwatt').value=Math.round(WATT*1e4)/10;toast('Valeur impossible : entre 0 et 5 € par kWh, et entre 0 et 3000 W');return}
+  drawAll();toast('Coût de l\'électricité enregistré');
+});
+setCosts(KWH,WATT*1000);
+$('#cog').addEventListener('click',()=>{bkReset();$('#set').showModal()});
+$('#setx').addEventListener('click',()=>$('#set').close());
+$('#set').addEventListener('click',e=>{const b=e.target.closest('.inf');if(!b)return;const on=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',on);$('#'+b.getAttribute('aria-controls')).hidden=!on});
+
+/* ---------- Export et import ---------- */
+const NUMK=new Set(['g','min','len','L','ver','vol','area','hgt','added','at','pct','cost','eur','net','tare','dia','since','weighed','noz','maint','infill','walls','start']);
+function clean(o){ // ne garde que des valeurs simples, nombres forcés là où la page en attend
+  const out={};
+  for(const[k,v]of Object.entries(o)){
+    if(!/^[a-z]\w*$/i.test(k))continue;
+    if(NUMK.has(k)){const n=v===null||v===''?null:Number(v);out[k]=Number.isFinite(n)?n:null}
+    else if(v===null||typeof v==='boolean'||typeof v==='string')out[k]=v;
+    else if(typeof v==='number')out[k]=String(v);
+    else if(Array.isArray(v))out[k]=v.filter(x=>typeof x==='string');
+    else if(k==='job')out[k]=clean(v);
+  }
+  return out;
+}
+function parseBackup(txt){
+  const j=JSON.parse(txt);if(!j||j.app!=='PrintHub'||!j.data)throw 0;
+  const d={};for(const c of C)d[c]=(Array.isArray(j.data[c])?j.data[c]:[]).filter(x=>x&&typeof x==='object'&&/^[\w-]{1,64}$/.test(x.id)).map(clean);
+  return{at:Number(j.at)||null,d,couts:j.couts&&typeof j.couts==='object'?j.couts:null};
+}
+let pend=null;
+const bkReset=()=>{pend=null;$('#bask').hidden=true;$('#bimp').value=''};
+$('#bno').addEventListener('click',bkReset);
+$('#bexp').addEventListener('click',async()=>{
+  if(!canWrite())return;
+  const n=new Date(),filename=`printhub-${n.getFullYear()}-${pad(n.getMonth()+1)}-${pad(n.getDate())}.json`;
+  const data=new Blob([JSON.stringify({app:'PrintHub',v:1,at:Date.now(),couts:{kwh:KWH,watt:Math.round(WATT*1e4)/10},data:S})],{type:'application/json'});
+  if(typeof claude!=='undefined'&&claude.use){
+    try{const dl=await claude.use('downloads');if(!dl){toast('Export indisponible dans cette vue');return}
+      await dl.save({filename,data});toast('Sauvegarde exportée')}catch(e){toast('Export annulé ou refusé')}
+    return;
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);toast('Sauvegarde exportée');
+});
+$('#bimp').addEventListener('change',async e=>{
+  const file=e.target.files[0];if(!file)return;
+  if(!canWrite()){bkReset();return}
+  try{pend=parseBackup(await file.text())}catch(err){bkReset();toast('Ce fichier n\'est pas une sauvegarde PrintHub');return}
+  const all=C.flatMap(c=>pend.d[c].map(x=>!!by(c,x.id))),rep=all.filter(Boolean).length,n=k=>pend.d[k].length;
+  if(!all.length){bkReset();toast('Cette sauvegarde est vide');return}
+  $('#binfo').textContent=`Sauvegarde${pend.at?` du ${dateFr(pend.at)}`:''} : imprimantes ${n('printers')}, modèles ${n('files')}, bobines ${n('spools')}, impressions ${n('history')}, en attente ${n('queue')}. `+(rep?`${rep} élément${rep>1?'s':''} déjà présent${rep>1?'s':''} ici ${rep>1?'seront remplacés':'sera remplacé'} par la version du fichier. `:'')+(pend.couts?'Le coût de l\'électricité sera repris aussi. ':'')+'Rien n\'est supprimé.';
+  $('#bask').hidden=false;
+});
+$('#bok').addEventListener('click',async()=>{
+  if(!pend||!canWrite())return;
+  const d=pend.d,btn=$('#bok');btn.disabled=true;
+  try{
+    if(local){
+      const old={};for(const c of C){old[c]=S[c];const ids=new Set(d[c].map(x=>x.id));S[c]=[...S[c].filter(x=>!ids.has(x.id)),...d[c]]}
+      if(!C.every(store)){for(const c of C)S[c]=old[c];C.forEach(store);drawAll();return}
+    }else for(const c of C)for(const row of d[c]){
+      if(db){const{id,...body}=row;await db.collection(c).doc(id).set(body)}
+      else put(c,row);
+    }
+    if(pend.couts)setCosts(pend.couts.kwh,pend.couts.watt,true);
+    drawAll();$('#set').close();bkReset();toast('Données importées');
+  }catch(e){fail(e);toast('Import interrompu : relancez-le pour terminer')}
+  finally{btn.disabled=false}
+});
+
+/* ---------- 3D ---------- */
+const objs={}; // maillages chargés pendant cette visite (non sauvegardés)
+function fixNormals(obj){ // certains fichiers n'indiquent pas l'orientation des faces : le modèle serait tout noir
+  obj.traverse(m=>{if(!m.isMesh)return;const g=m.geometry,n=g.attributes.normal;let bad=!n;
+    for(let i=0;n&&!bad&&i<n.count;i++)bad=!(Math.abs(n.getX(i))+Math.abs(n.getY(i))+Math.abs(n.getZ(i))>1e-6);
+    if(bad){g.deleteAttribute('normal');g.computeVertexNormals()}});
+}
+function paint(obj,hue){const m=new T.MeshStandardMaterial({color:new T.Color(`hsl(${hue},45%,52%)`),roughness:.55,metalness:.05});obj.traverse(x=>{if(x.isMesh)x.material=m});return obj}
+function stage(src){
+  const obj=src.clone(true),scene=new T.Scene();
+  scene.add(new T.HemisphereLight(0xffffff,0x4a5560,.95));
+  const d=new T.DirectionalLight(0xffffff,.75);d.position.set(1,2.2,1.4);scene.add(d);
+  const box=new T.Box3().setFromObject(obj),c=box.getCenter(new T.Vector3()),s=box.getSize(new T.Vector3()).length();
+  obj.position.sub(c);const pivot=new T.Group();pivot.add(obj);scene.add(pivot);
+  const cam=new T.PerspectiveCamera(32,1,s/100,s*10);cam.position.set(s*.95,s*.75,s*1.15);cam.lookAt(0,0,0);
+  return{scene,cam,pivot};
+}
+let R=null;
+function small(src){const c=document.createElement('canvas');c.width=c.height=160;c.getContext('2d').drawImage(src,0,0,160,160);return c.toDataURL('image/webp',.85)}
+function snap(obj){
+  if(!R){R=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R.setPixelRatio(1);R.setSize(320,320)}
+  const{scene,cam}=stage(obj);R.render(scene,cam);return small(R.domElement);
+}
+const imgSmall=url=>new Promise(r=>{const i=new Image();i.onload=()=>r(small(i));i.onerror=()=>r(null);i.src=url});
+function measure(obj){
+  let vol=0,area=0;const a=new T.Vector3(),b=new T.Vector3(),c=new T.Vector3(),u=new T.Vector3(),w=new T.Vector3();
+  obj.traverse(m=>{if(!m.isMesh)return;const g=m.geometry.index?m.geometry.toNonIndexed():m.geometry,p=g.attributes.position;let v=0;
+    for(let i=0;i<p.count;i+=3){a.fromBufferAttribute(p,i);b.fromBufferAttribute(p,i+1);c.fromBufferAttribute(p,i+2);
+      v+=a.dot(u.copy(b).cross(c))/6;area+=u.subVectors(b,a).cross(w.subVectors(c,a)).length()/2}
+    vol+=Math.abs(v)});
+  obj.updateMatrixWorld(true);
+  return{vol,area,hgt:new T.Box3().setFromObject(obj).getSize(new T.Vector3()).y};
+}
+const fallback=n=>{const h=hueOf(n||'?');return `<svg viewBox="0 0 56 56"><path d="M28 12 44 21v14L28 44 12 35V21z" fill="hsl(${h} 30% 45%)"/><path d="M28 12 44 21 28 30 12 21z" fill="hsl(${h} 30% 62%)"/></svg>`};
+const safeImg=u=>typeof u==='string'&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(u);
+const pic=(f,name)=>f&&safeImg(f.img)?`<img src="${f.img}" alt="Aperçu de ${esc(f.name)}">`:fallback(f?f.name:name);
+
+/* ---------- G-code (Elegoo Slicer, Orca, Prusa, Cura) ---------- */
+const sumList=s=>s.split(/[,;]/).reduce((a,x)=>a+(parseFloat(x)||0),0);
+function dur(s){let m=0,x;if(x=s.match(/(\d+)\s*d/))m+=x[1]*1440;if(x=s.match(/(\d+)\s*h/))m+=+x[1]*60;if(x=s.match(/(\d+)\s*m(?!m)/))m+=+x[1];if(x=s.match(/(\d+)\s*s/))m+=x[1]/60;return m}
+function parseGcode(txt){
+  const r={};let x;
+  if(x=txt.match(/filament used \[mm\]\s*[:=]\s*([^\n]+)/i))r.len=sumList(x[1]);
+  else if(x=txt.match(/total filament length \[mm\]\s*[:=]\s*([^\n]+)/i))r.len=sumList(x[1]);
+  else if(x=txt.match(/;\s*filament used:\s*([\d.]+)\s*m/i))r.len=x[1]*1000;
+  if(x=txt.match(/total filament weight \[g\]\s*[:=]\s*([^\n]+)/i)||txt.match(/filament used \[g\]\s*[:=]\s*([^\n]+)/i))r.g=sumList(x[1]);
+  if(x=txt.match(/estimated printing time[^=\n]*=\s*([^\n]+)/i)||txt.match(/total estimated time:\s*([^\n;]+)/i))r.min=dur(x[1]);
+  else if(x=txt.match(/;TIME:(\d+)/))r.min=x[1]/60;
+  if(x=txt.match(/;LAYER_COUNT:(\d+)/)||txt.match(/total layers? count\s*[:=]\s*(\d+)/i))r.L=+x[1];
+  else{const n=(txt.match(/;LAYER_CHANGE/g)||[]).length;if(n)r.L=n}
+  if(!r.len&&!r.g){ // pas de commentaire du trancheur : on additionne les extrusions
+    let rel=false,last=0,sum=0;
+    for(const line of txt.split('\n')){
+      if(line.startsWith('M83'))rel=true;else if(line.startsWith('M82'))rel=false;
+      else if(line.startsWith('G92')){const e=line.match(/E(-?[\d.]+)/);if(e)last=+e[1]}
+      else if(/^G[01]\s/.test(line)){const e=line.match(/E(-?[\d.]+)/);if(!e)continue;const v=+e[1];
+        if(rel){if(v>0)sum+=v}else{if(v>last)sum+=v-last;last=v}}
+    }
+    if(sum)r.len=sum;
+  }
+  let best=null;const re=/; thumbnail(?:_PNG|_JPG)? begin (\d+)x(\d+)[^\n]*\n([\s\S]*?); thumbnail(?:_PNG|_JPG)? end/g;
+  while(x=re.exec(txt)){if(!best||+x[1]>best.w)best={w:+x[1],b:x[3].replace(/^;\s?/gm,'').replace(/\s/g,''),jpg:x[0].includes('_JPG')}}
+  if(best)r.img=`data:image/${best.jpg?'jpeg':'png'};base64,${best.b}`;
+  return r;
+}
+
+/* ---------- Calculs ---------- */
+const DEF={mat:'PLA',dia:1.75,eur:20,net:1000};
+const dens=s=>(MATS[s.mat]||MATS.PLA).d;
+const gPerM=s=>Math.PI*(s.dia/2)**2*dens(s); // grammes par mètre de fil
+const cost=(g,min,s)=>g*((s&&s.eur||20)/(s&&s.net||1000))+min/60*WATT*KWH;
+function estimate(f,s,infill,walls){
+  s=s||DEF;
+  if(f.len){const g=f.len/1000*gPerM(s);return{g,min:f.min||g/GPH*60,how:'précis, G-code'}}
+  if(f.g&&!f.vol)return{g:f.g,min:f.min||f.g/GPH*60,how:'G-code'};
+  if(f.vol){const shell=Math.min(f.vol,f.area*walls*LINE),g=(shell+(f.vol-shell)*infill/100)/1000*dens(s)*1.02;
+    return{g,min:g/GPH*60+(f.hgt||0)/0.2*0.1,how:'± 8 %, depuis le modèle'}}
+  return{g:0,min:0,how:'inconnu'};
+}
+const ring=(pct,label)=>{const c=2*Math.PI*52;return `<div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="t" cx="60" cy="60" r="52"/><circle class="v" cx="60" cy="60" r="52" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c*(1-pct/100)).toFixed(1)}"/></svg><div><b>${Math.floor(pct)} %</b><small>${label}</small></div></div>`};
+const pctOf=j=>j?Math.min(100,Math.max(0,(Date.now()-j.start)/(j.min*6e4)*100)):0;
+
+/* ---------- Tableau de bord ---------- */
+function drawPrinters(){
+  if(!S.printers.length){$('#printers').innerHTML=`<div class="empty"><b>Aucune imprimante</b>Ajoutez votre imprimante avec le formulaire ci-dessous.</div>`;return}
+  $('#printers').innerHTML=S.printers.map(p=>{
+    const j=p.job,sp=by('spools',j?j.spool:p.spool),f=j&&by('files',j.f),q=S.queue.filter(x=>x.p===p.id).sort((a,b)=>a.at-b.at);
+    const pct=pctOf(j),done=j&&pct>=100;
+    const st=!j?['idle','Libre']:done?['done','Durée écoulée']:['run','En impression'];
+    const [tn,tb]=j&&!done&&sp?(MATS[sp.mat]||MATS.PLA).t:['—','—'];
+    const spec=`Buse ${num(p.noz,1)} mm · ${sp?`${esc(sp.name)} (${num(sp.g)} g)`:'aucune bobine'} · non connectée`;
+    let body,btn='';
+    if(j){
+      const el=j.min*pct/100,left=j.min-el;
+      body=`<div class="run">${ring(pct,done?'durée écoulée':'progression')}<div><div class="now">${pic(f,j.name)}<div><small>${done?'Durée estimée écoulée':'Impression en cours'}</small><b>${esc(j.name)}</b>
+        <small>Lancée à ${hm(j.start)}${f&&f.L?` · couche ≈ ${Math.round(f.L*pct/100)} / ${f.L}`:''}</small></div></div>
+        <div class="fin">${done?'Vérifiez la pièce':'Fin prévue '+clock(left)}<small>${done?'La durée estimée est atteinte':'Heure de fin estimée (24 h)'}</small></div></div></div>
+      <div class="bar ${done?'g':''}"><b style="width:${pct}%"></b></div>
+      <div class="kv">
+        <div><span>Écoulé</span><strong>${fmt(el)}</strong></div>
+        <div><span>Restant</span><strong>${fmt(left)}</strong></div>
+        <div><span>Filament</span><strong>${num(j.g*pct/100,1)} / ${num(j.g,1)} g</strong></div>
+        <div><span>Buse (consigne)</span><strong>${tn}${tn==='—'?'':' °C'}</strong></div>
+        <div><span>Plateau (consigne)</span><strong>${tb}${tb==='—'?'':' °C'}</strong></div>
+        <div><span>Coût</span><strong>${eur(cost(j.g,j.min,sp))}</strong></div>
+      </div>`;
+      btn=`<div class="btns"><button class="act okb" data-end="${esc(p.id)}" data-ok="1">Terminée</button><button class="ghost" data-end="${esc(p.id)}" data-ok="0">Échouée</button></div>`;
+    }else{
+      const nx=q[0],nf=nx&&by('files',nx.f);
+      body=`<div class="now">${nx?pic(nf,nx.name):'<span class="ph"></span>'}<div><small>${nx?'Prochaine dans la file':'Aucune impression'}</small><b>${nx?esc(nx.name):'Machine disponible'}</b>
+        <small>${nx?esc((by('spools',nx.spool)||{}).name||''):'File d\'attente vide'}</small></div></div>`;
+      btn=nx?`<button class="act pri" data-next="${esc(nx.id)}">Lancer</button>`:`<button class="ghost" data-start="${esc(p.id)}">Nouvelle impression</button>`;
+    }
+    const prints=S.history.filter(h=>h.p===p.id),hrs=prints.reduce((a,h)=>a+h.min,0)/60;
+    const mt=p.maint?`entretien le ${new Date(p.maint).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}`:'entretien non noté';
+    return `<article class="card pr"><header><div><h3>${esc(p.name)}</h3><div class="spec">${spec}</div></div><span class="st ${st[0]}">${st[1]}</span></header>
+    ${body}
+    <div class="foot"><span>${prints.length} impression${prints.length>1?'s':''} · ${num(hrs)} h · ${mt} <button class="ghost" style="min-height:32px;font-size:12px;margin-inline-start:4px" data-maint="${esc(p.id)}">Entretien fait</button></span>${btn}</div></article>`}).join('');
+}
+function endJob(p,ok){
+  if(!canWrite())return;
+  const j=p.job,s=by('spools',j.spool),pct=ok?100:Math.floor(pctOf(j)),used=j.g*pct/100;
+  if(s)put('spools',{...s,g:Math.max(0,s.g+(j.g-used)),since:(s.since||0)+(j.g-used)}); // tout le poids avait été réservé au lancement
+  put('history',{id:nid(),at:Date.now(),f:j.f,name:j.name,p:p.id,pname:p.name,spool:j.spool,sname:s?s.name:'',ok,pct,g:used,min:Math.min(j.min,(Date.now()-j.start)/6e4),cost:cost(used,j.min*pct/100,s)});
+  put('printers',{...p,job:null});
+  drawAll();toast(ok?'Réussite enregistrée dans l\'historique':`Échec enregistré à ${pct} % (${num(used,1)} g consommés)`);
+}
+$('#printers').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.end){const p=by('printers',b.dataset.end);if(p&&p.job)endJob(p,b.dataset.ok==='1')}
+  if(b.dataset.next){const q=by('queue',b.dataset.next),f=q&&by('files',q.f),p=q&&by('printers',q.p);if(!f||!p){toast('Fichier ou imprimante introuvable');return}
+    if(launch(p,f,q.spool,q.infill,q.walls)){del('queue',q.id);drawAll()}}
+  if(b.dataset.start){show('impressions');$('#pp').value=b.dataset.start;update()}
+  if(b.dataset.maint&&canWrite()){const p=by('printers',b.dataset.maint);put('printers',{...p,maint:Date.now()});drawAll();toast('Entretien noté')}
+});
+$('#addpr').addEventListener('submit',e=>{e.preventDefault();if(!canWrite())return;
+  put('printers',{id:nid(),name:$('#prn').value.trim(),noz:+$('#prz').value,maint:null,spool:null,job:null});e.target.reset();drawAll();toast('Imprimante ajoutée')});
+setInterval(()=>{if(!$('#tableau').hidden)drawPrinters()},20000);
+
+/* ---------- Bibliothèque ---------- */
+const statsOf=id=>{const h=S.history.filter(x=>x.f===id).sort((a,b)=>b.at-a.at);return{n:h.length,ok:h.filter(x=>x.ok).length,last:h[0]}};
+const spoolFor=f=>S.spools.find(s=>(f.tags||[]).includes(s.mat))||S.spools[0]||DEF;
+function confirmX(b,id,redraw){ // premier clic : « Sûr ? », second clic dans les 3 s : supprime
+  if(pendingDel!==id){pendingDel=id;b.textContent='Sûr ?';setTimeout(()=>{if(pendingDel===id){pendingDel=null;redraw()}},3000);return false}
+  pendingDel=null;return true;
+}
+function drawFiles(){
+  const q=$('#q').value.toLowerCase().trim();
+  if(!S.files.length){$('#files').innerHTML=`<div class="empty"><b>Bibliothèque vide</b>Importez un STL, un OBJ ou un G-code d'Elegoo Slicer avec « Ajouter un fichier ».</div>`;return}
+  const list=S.files.filter(f=>!q||f.name.toLowerCase().includes(q)||(f.tags||[]).some(t=>t.toLowerCase().includes(q))).sort((a,b)=>(b.added||0)-(a.added||0));
+  $('#files').innerHTML=list.length?list.map(f=>{const e=estimate(f,spoolFor(f),20,3),st=statsOf(f.id);
+    return `<div class="file"><button class="thumb" data-view="${esc(f.id)}" aria-label="Aperçu de ${esc(f.name)}">${pic(f)}</button>
+    <div><h3>${esc(f.name)}</h3><p>v${f.ver||1} · ${fmt(e.min)} · ${num(e.g,1)} g (${e.how})${f.L?` · ${f.L} couches`:''}</p>
+    <div>${f.len||f.g?'<span class="tag ex">G-code</span>':''}${(f.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
+    <div class="hist">${st.n?`Imprimé <b>${st.n} fois</b> · <b>${st.ok}</b> réussie${st.ok>1?'s':''} · dernière le ${dateFr(st.last.at)}`:'Jamais imprimé'}</div></div>
+    <div class="btns"><button class="act pri" data-plan="${esc(f.id)}">Imprimer</button>${st.n?`<button class="ghost" data-hist="${esc(f.id)}">Historique</button>`:''}<button class="x" data-delf="${esc(f.id)}" aria-label="Supprimer ${esc(f.name)}">×</button></div></div>`}).join(''):'<p class="note">Aucun fichier ne correspond.</p>';
+}
+$('#q').addEventListener('input',drawFiles);
+$('#files').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.plan){show('impressions');$('#pf').value=b.dataset.plan;update();window.scrollTo(0,0)}
+  if(b.dataset.view)openView(by('files',b.dataset.view));
+  if(b.dataset.hist){show('impressions');hMax=15;drawHistory();$('#hf').value=b.dataset.hist;drawHistory();$('#histo').scrollIntoView()}
+  if(b.dataset.delf&&canWrite()){const f=by('files',b.dataset.delf);if(!confirmX(b,f.id,drawFiles))return;
+    del('files',f.id);drawAll();toast(`${f.name} supprimé (l'historique est conservé)`)}
+});
+$('#up').addEventListener('change',async e=>{
+  if(!canWrite()){e.target.value='';return}
+  for(const file of [...e.target.files]){
+    const ext=file.name.split('.').pop().toLowerCase();
+    try{
+      if(['gcode','gco','g'].includes(ext)){
+        const g=parseGcode(await file.text());
+        if(!g.len&&!g.g){toast(`Aucun poids trouvé dans ${file.name}`);continue}
+        const img=g.img?await imgSmall(g.img):null;
+        const mdl=S.files.find(f=>!/\.g(code|co)?$/i.test(f.name)&&base(file.name).startsWith(base(f.name)));
+        const same=S.files.find(f=>f.name===file.name);
+        const row=mdl?{...mdl}:same?{...same,ver:(same.ver||1)+1}:{id:nid(),name:file.name,ver:1,tags:[],added:Date.now()};
+        Object.assign(row,{len:g.len||null,g:g.g||null,min:g.min||null,L:g.L||row.L||null,gfile:file.name});
+        if(!row.img&&img)row.img=img;
+        put('files',row);
+        toast(mdl?`G-code associé à ${mdl.name} : poids exact`:`G-code importé : ${g.g?num(g.g,1)+' g':num(g.len/1000,2)+' m de fil'}`);
+        continue;
+      }
+      let obj=null;
+      if(T&&ext==='stl'&&T.STLLoader){obj=new T.Mesh(new T.STLLoader().parse(await file.arrayBuffer()));obj.rotation.x=-Math.PI/2}
+      else if(T&&ext==='obj'&&T.OBJLoader)obj=new T.OBJLoader().parse(await file.text());
+      const old=S.files.find(f=>f.name===file.name);
+      const row=old?{...old,ver:(old.ver||1)+1,len:null,g:null,min:null,gfile:null}:{id:nid(),name:file.name,ver:1,tags:[],added:Date.now()};
+      if(obj){fixNormals(obj);paint(obj,hueOf(file.name));row.img=snap(obj);const m=measure(obj);Object.assign(row,m,{L:Math.max(1,Math.round(m.hgt/.2))});objs[row.id]=obj}
+      else if(!(row.tags||[]).includes('sans aperçu'))row.tags=[...(row.tags||[]),'sans aperçu'];
+      put('files',row);toast(old?`${file.name} : version ${row.ver} enregistrée`:'Modèle ajouté à la bibliothèque');
+    }catch(err){toast(`Impossible de lire ${file.name}`)}
+  }
+  e.target.value='';drawAll();
+});
+
+/* ---------- Visionneuse ---------- */
+let V=null;
+function openView(f){
+  if(!f)return;
+  const e=estimate(f,spoolFor(f),20,3),st=statsOf(f.id),obj=objs[f.id];
+  $('#dt').textContent=f.name;
+  $('#dinfo').textContent=`v${f.ver||1} · ${fmt(e.min)} · ${num(e.g,1)} g · ${st.n?`imprimé ${st.n} fois, ${st.ok} réussie(s)`:'jamais imprimé'}${f.gfile?` · G-code : ${f.gfile}`:''}${!obj&&T?' · La vue 3D rotative est disponible juste après l\'import ; ensuite, l\'aperçu enregistré s\'affiche.':''}`;
+  const has3d=!!(T&&obj);$('#view').hidden=!has3d;$('#vimg').hidden=has3d||!safeImg(f.img);if(!has3d&&safeImg(f.img))$('#vimg').src=f.img;
+  $('#dlg').showModal();
+  if(!has3d)return;
+  const cv=$('#view'),r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  r.setPixelRatio(Math.min(2,devicePixelRatio));r.setSize(cv.clientWidth,cv.clientWidth,false);
+  const s=stage(obj);let drag=null,run=true;
+  const loop=()=>{if(!run)return;if(!drag&&!matchMedia('(prefers-reduced-motion:reduce)').matches)s.pivot.rotation.y+=.008;r.render(s.scene,s.cam);requestAnimationFrame(loop)};
+  cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};
+  cv.onpointermove=e=>{if(!drag)return;s.pivot.rotation.y+=(e.clientX-drag[0])*.01;s.pivot.rotation.x=Math.max(-1.2,Math.min(1.2,s.pivot.rotation.x+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY]};
+  cv.onpointerup=()=>drag=null;
+  V={stop(){run=false;r.dispose()}};loop();
+}
+$('#dlg').addEventListener('close',()=>{if(V){V.stop();V=null}});
+$('#dx').addEventListener('click',()=>$('#dlg').close());
+
+/* ---------- Nouvelle impression ---------- */
+const busy=p=>{const j=p.job;let m=j?Math.max(0,j.min-(Date.now()-j.start)/6e4):0;
+  for(const q of S.queue.filter(x=>x.p===p.id)){const f=by('files',q.f);if(f)m+=estimate(f,by('spools',q.spool),q.infill,q.walls).min}return m};
+function opts(sel,list,label){const keep=sel.value;sel.innerHTML=list.map(x=>`<option value="${esc(x.id)}">${esc(label(x))}</option>`).join('');if(list.some(x=>x.id===keep))sel.value=keep}
+function fillForm(){
+  opts($('#pf'),[...S.files].sort((a,b)=>(b.added||0)-(a.added||0)),f=>f.name);
+  opts($('#pp'),S.printers,p=>p.name+(p.job?' (occupée)':''));
+  opts($('#ps'),S.spools,s=>`${s.name} (${num(s.g)} g)`);
+  update();
+}
+function update(){
+  const f=by('files',$('#pf').value),s=by('spools',$('#ps').value),p=by('printers',$('#pp').value);
+  const miss=!S.files.length?'Importez d\'abord un modèle dans la Bibliothèque.':!S.printers.length?'Ajoutez votre imprimante sur le Tableau de bord.':!S.spools.length?'Ajoutez une bobine dans l\'onglet Filament.':'';
+  $('#go').disabled=$('#queue').disabled=!!miss;
+  if(miss||!f||!s||!p){$('#est').innerHTML='';$('#chk').className='chk warn';$('#chk').textContent=miss;return false}
+  const e=estimate(f,s,+$('#pi').value,+$('#pw').value);
+  $('#lin').hidden=$('#lwa').hidden=!!(f.len||(f.g&&!f.vol));
+  const wait=busy(p);
+  $('#est').innerHTML=[['Durée',fmt(e.min),''],['Filament',num(e.g,1)+' g',`${e.how} · ${num(e.g/gPerM(s),2)} m`],['Coût estimé',eur(cost(e.g,e.min,s)),`dont filament ${eur(e.g*(s.eur||0)/(s.net||1000))}`],
+    ['Fin vers',clock(wait+e.min),wait?`après ${fmt(wait)} d'attente`:'si lancée maintenant']]
+    .map(([k,v,n])=>`<div><span>${k}</span><strong>${v}</strong>${n?`<em>${n}</em>`:''}</div>`).join('');
+  const ok=s.g>=e.g;
+  $('#chk').className='chk '+(ok?'ok':'warn');
+  $('#chk').textContent=ok?`✓ Filament suffisant : il restera ${num(s.g-e.g)} g sur ${s.name}`:`⚠ Il reste ${num(s.g)} g sur ${s.name} : choisissez une autre bobine`;
+  return ok;
+}
+['#pf','#ps','#pp','#pi','#pw'].forEach(id=>$(id).addEventListener('input',update));
+function launch(p,f,sid,infill,walls){
+  if(!canWrite())return false;
+  const s=by('spools',sid);if(!s){toast('Bobine introuvable');return false}
+  if(p.job){toast(`${p.name} est occupée : terminez d'abord l'impression en cours`);return false}
+  const e=estimate(f,s,infill,walls);
+  if(s.g<e.g){toast(`Pas assez de filament sur ${s.name}`);return false}
+  put('spools',{...s,g:s.g-e.g,since:(s.since||0)-e.g});
+  put('printers',{...p,spool:s.id,job:{f:f.id,name:f.name,g:e.g,min:e.min,spool:s.id,start:Date.now()}});
+  drawAll();show('tableau');toast(`Impression lancée sur ${p.name}`);return true;
+}
+$('#go').addEventListener('click',()=>{
+  if(!update()){toast('Vérifiez le message sous les estimations');return}
+  launch(by('printers',$('#pp').value),by('files',$('#pf').value),$('#ps').value,+$('#pi').value,+$('#pw').value);
+});
+$('#queue').addEventListener('click',()=>{
+  if(!canWrite()||!update())return;
+  const f=by('files',$('#pf').value);
+  put('queue',{id:nid(),at:Date.now(),f:f.id,name:f.name,p:$('#pp').value,spool:$('#ps').value,infill:+$('#pi').value,walls:+$('#pw').value});
+  drawAll();toast('Ajoutée à la file d\'attente');
+});
+function drawQueue(){
+  const q=[...S.queue].sort((a,b)=>a.at-b.at);$('#qwrap').hidden=!q.length;
+  $('#qlist').innerHTML=q.map(x=>`<div class="he">${pic(by('files',x.f),x.name)}<div><b>${esc(x.name)}</b><small>${esc((by('printers',x.p)||{}).name||'?')} · ${esc((by('spools',x.spool)||{}).name||'?')} · ajoutée le ${dateFr(x.at)}</small></div>
+    <div class="r"><button class="x" data-delq="${esc(x.id)}" aria-label="Retirer de la file">×</button></div></div>`).join('');
+}
+$('#qlist').addEventListener('click',e=>{const b=e.target.closest('[data-delq]');if(b&&canWrite()){del('queue',b.dataset.delq);drawAll()}});
+
+/* ---------- Historique ---------- */
+function drawHistory(){
+  const keep=$('#hf').value,seen=new Map();
+  for(const h of S.history)if(!seen.has(h.f))seen.set(h.f,h.name);
+  $('#hf').innerHTML='<option value="">Tous les modèles</option>'+[...seen].map(([id,n])=>`<option value="${esc(id)}">${esc(n)}</option>`).join('');
+  $('#hf').value=seen.has(keep)?keep:'';
+  const fv=$('#hf').value,rv=$('#hr').value;
+  const list=S.history.filter(h=>(!fv||h.f===fv)&&(!rv||h.ok===(rv==='1'))).sort((a,b)=>b.at-a.at);
+  const ok=list.filter(h=>h.ok).length,g=list.reduce((a,h)=>a+h.g,0),c=list.reduce((a,h)=>a+(h.cost||0),0);
+  $('#hstats').innerHTML=[['Impressions',list.length],['Taux de réussite',list.length?Math.round(ok/list.length*100)+' %':'—'],['Filament utilisé',wtH(g)],['Coût total',eur(c)]]
+    .map(([k,v])=>`<div><span>${k}</span><strong>${v}</strong></div>`).join('');
+  $('#hlist').innerHTML=list.length?list.slice(0,hMax).map(h=>`<div class="he">${pic(by('files',h.f),h.name)}<div><b>${esc(h.name)}</b>
+    <small>${esc(h.pname)} · ${dateFr(h.at)} · ${fmt(h.min)} · ${num(h.g,1)} g ${esc(h.sname)} · ${eur(h.cost||0)}</small></div>
+    <div class="r"><span class="st ${h.ok?'done':'fail'}">${h.ok?'Réussie':`Échouée à ${h.pct} %`}</span>${by('files',h.f)?`<button class="ghost" data-re="${esc(h.f)}" data-s="${esc(h.spool)}" data-p="${esc(h.p)}">Réimprimer</button>`:''}<button class="x" data-delh="${esc(h.id)}" aria-label="Supprimer de l'historique">×</button></div></div>`).join('')
+    :`<div class="empty"><b>Aucune impression ${S.history.length?'pour ce filtre':'pour l\'instant'}</b>${S.history.length?'':'Elles apparaîtront ici quand vous indiquerez « Terminée » ou « Échouée » sur le tableau de bord.'}</div>`;
+  if(list.length>hMax)$('#hlist').insertAdjacentHTML('beforeend',`<button class="ghost more" id="hmore">Afficher ${Math.min(15,list.length-hMax)} de plus (${list.length-hMax} restantes)</button>`);
+}
+['#hf','#hr'].forEach(id=>$(id).addEventListener('input',()=>{hMax=15;drawHistory()}));
+$('#hlist').addEventListener('click',e=>{
+  if(e.target.id==='hmore'){hMax+=15;drawHistory();return}
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.re){$('#pf').value=b.dataset.re;if(by('spools',b.dataset.s))$('#ps').value=b.dataset.s;if(by('printers',b.dataset.p))$('#pp').value=b.dataset.p;update();window.scrollTo({top:0,behavior:'smooth'})}
+  if(b.dataset.delh&&canWrite()){if(!confirmX(b,b.dataset.delh,drawHistory))return;del('history',b.dataset.delh);drawAll();toast('Entrée supprimée de l\'historique')}
+});
+
+/* ---------- Résumé par période ---------- */
+let sumText='';
+function drawSummary(){
+  const mo=+$('#sper').value,from=new Date();from.setMonth(from.getMonth()-mo);
+  const list=S.history.filter(h=>h.at>=from.getTime()),grp={};
+  for(const h of list){const o=grp[h.f]||(grp[h.f]={f:h.f,name:h.name,n:0,ok:0,g:0,min:0,c:0,last:0});
+    o.n++;o.ok+=h.ok?1:0;o.g+=h.g;o.min+=h.min;o.c+=h.cost||0;o.last=Math.max(o.last,h.at)}
+  const rows=Object.values(grp).sort((a,b)=>b.n-a.n||b.g-a.g);
+  const tot=rows.reduce((t,o)=>({n:t.n+o.n,ok:t.ok+o.ok,g:t.g+o.g,min:t.min+o.min,c:t.c+o.c}),{n:0,ok:0,g:0,min:0,c:0});
+  const rate=tot.n?Math.round(tot.ok/tot.n*100)+' %':'—';
+  $('#sstats').innerHTML=[['Impressions',tot.n],['Réussite',rate],['Filament',wtH(tot.g)],['Temps machine',Math.round(tot.min/60)+' h'],['Coût',eur(tot.c)]]
+    .map(([k,v])=>`<div><span>${k}</span><strong>${v}</strong></div>`).join('');
+  const months=[];for(let i=mo-1;i>=0;i--){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);months.push({k:d.getFullYear()*12+d.getMonth(),l:d.toLocaleDateString('fr-FR',{month:'short'}),g:0})}
+  for(const h of list){const d=new Date(h.at),m=months.find(x=>x.k===d.getFullYear()*12+d.getMonth());if(m)m.g+=h.g}
+  const mx=Math.max(1,...months.map(m=>m.g));
+  $('#smonths').innerHTML=months.map(m=>`<div><span>${m.l}</span><span><i style="width:${m.g/mx*100}%"></i></span><span>${wt(m.g)}</span></div>`).join('');
+  $('#stable').innerHTML=`<thead><tr><th>Objet</th><th class="n">Impressions</th><th class="n">Réussies</th><th class="n">Filament</th><th class="n">Temps</th><th class="n">Coût</th><th>Dernière</th></tr></thead>
+  <tbody>${rows.map(o=>`<tr><td><span class="o">${pic(by('files',o.f),o.name)}${esc(o.name)}</span></td><td class="n">${o.n}</td><td class="n">${o.ok} (${Math.round(o.ok/o.n*100)} %)</td><td class="n">${num(o.g)} g<em>${kg(o.g)}</em></td><td class="n">${fmt(o.min)}</td><td class="n">${eur(o.c)}</td><td>${new Date(o.last).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}</td></tr>`).join('')||'<tr><td colspan="7">Aucune impression sur cette période.</td></tr>'}</tbody>
+  ${rows.length?`<tfoot><tr><td>Total</td><td class="n">${tot.n}</td><td class="n">${tot.ok} (${rate})</td><td class="n">${num(tot.g)} g<em>${kg(tot.g)}</em></td><td class="n">${fmt(tot.min)}</td><td class="n">${eur(tot.c)}</td><td></td></tr></tfoot>`:''}`;
+  sumText=`Résumé des impressions : ${$('#sper').selectedOptions[0].text.toLowerCase()}\n${tot.n} impressions · ${rate} de réussite · ${wt(tot.g)} de filament · ${Math.round(tot.min/60)} h · ${eur(tot.c)}\n\n`+
+    rows.map(o=>`${o.name} : ${o.n} impressions, ${o.ok} réussies, ${wt(o.g)}, ${fmt(o.min)}, ${eur(o.c)}`).join('\n');
+}
+$('#sumb').addEventListener('click',()=>{drawSummary();$('#sum').showModal()});
+$('#sper').addEventListener('input',drawSummary);
+$('#sx').addEventListener('click',()=>$('#sum').close());
+$('#scopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(sumText);toast('Résumé copié')}catch(e){toast('Copie refusée par le navigateur')}});
+
+/* ---------- Filament ---------- */
+function drawSpools(){
+  if(!S.spools.length){$('#spools').innerHTML=`<div class="empty"><b>Aucune bobine</b>Ajoutez vos bobines ci-dessous, puis pesez-les pour connaître le poids exact restant.</div>`;return}
+  $('#spools').innerHTML=S.spools.map(s=>{const low=s.g<150,col=/^#[0-9a-f]{6}$/i.test(s.col)?s.col:'#888888';
+    const src=s.weighed?`Pesée le ${dateFr(s.weighed)}${s.since?` · ${num(-s.since)} g consommés depuis`:''}`:'Jamais pesée : calculé depuis une bobine neuve';
+    return `<div class="card sp"><div class="hd"><i style="background:${col}"></i><div><h3>${esc(s.name)}</h3>
+      <div class="spec">${esc(s.mat)} · ${num(dens(s),2)} g/cm³ · ${num(s.dia,2)} mm · ${eur(s.eur)} la bobine</div></div>
+      <div class="rem ${low?'low':''}">${num(s.g)} g<small> / ${num(s.net)}</small></div><button class="x" data-dels="${esc(s.id)}" aria-label="Supprimer ${esc(s.name)}">×</button></div>
+      <div class="bar ${low?'':'g'}"><b style="width:${Math.min(100,s.g/s.net*100)}%"></b></div>
+      <div class="src">Reste ${wt(s.g)} · ≈ ${num(s.g/gPerM(s),1)} m de fil · ${src}${low?' · <b class="low">stock bas</b>':''}</div>
+      <form data-w="${esc(s.id)}"><label>Poids sur la balance (g)<input type="number" inputmode="decimal" step="0.1" min="0" placeholder="${num(s.g+s.tare)}" required></label>
+      <label>Bobine vide (g)<input type="number" inputmode="decimal" step="1" min="0" value="${+s.tare||0}"></label><button class="act">Peser</button></form></div>`}).join('');
+}
+$('#spools').addEventListener('submit',e=>{
+  e.preventDefault();if(!canWrite())return;
+  const s=by('spools',e.target.dataset.w),[gross,tare]=[...e.target.querySelectorAll('input')].map(x=>+x.value.replace(',','.'));
+  if(!(gross>tare)){toast('Le poids doit dépasser la tare de la bobine vide');return}
+  const g=Math.round((gross-tare)*10)/10;
+  put('spools',{...s,tare,g,weighed:Date.now(),since:0});drawAll();
+  toast(`${s.name} : ${num(g,1)} g (écart de ${num(g-s.g,1)} g avec le calcul)`);
+});
+$('#spools').addEventListener('click',e=>{const b=e.target.closest('[data-dels]');if(!b||!canWrite())return;
+  if(!confirmX(b,b.dataset.dels,drawSpools))return;del('spools',b.dataset.dels);drawAll();toast('Bobine supprimée')});
+$('#am').innerHTML=Object.keys(MATS).map(m=>`<option>${m}</option>`).join('');
+$('#addsp').addEventListener('submit',e=>{
+  e.preventDefault();if(!canWrite())return;
+  const net=+$('#ag').value;
+  put('spools',{id:nid(),name:$('#an').value.trim(),mat:$('#am').value,col:$('#ac').value,dia:1.75,net,tare:+$('#at').value,eur:+$('#ae').value||0,g:net,weighed:null,since:0});
+  e.target.reset();drawAll();toast('Bobine ajoutée');
+});
+
+/* ---------- Vue d'ensemble (calculée sur l'historique et le stock réels) ---------- */
+function drawOverview(){
+  const now=new Date(),m0=new Date(now.getFullYear(),now.getMonth(),1).getTime(),m1=new Date(now.getFullYear(),now.getMonth()-1,1).getTime();
+  const cur=S.history.filter(h=>h.at>=m0),prev=S.history.filter(h=>h.at>=m1&&h.at<m0);
+  const sum=(l,k)=>l.reduce((a,h)=>a+(h[k]||0),0),hrs=m=>m>0?fmt(m):'0 h',ok=cur.filter(h=>h.ok).length;
+  const mon=now.toLocaleDateString('fr-FR',{month:'long'}),g=sum(cur,'g');
+  $('#kpis').innerHTML=[['n','Impressions ce mois',cur.length,`${ok} réussie${ok>1?'s':''} en ${mon}`,prev.length],
+    ['g','Filament consommé',`${num(g)} g<em>${kg(g)}</em>`,`en ${mon}`,wt(sum(prev,'g'))],
+    ['c','Coût des impressions',eur(sum(cur,'cost')),`filament et électricité, ${mon}`,eur(sum(prev,'cost'))],
+    ['t','Temps machine',hrs(sum(cur,'min')),`en ${mon}`,hrs(sum(prev,'min'))]]
+    .map(([i,k,v,n,p])=>`<div class="kpi"><span><i><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[i]}</svg></i>${k}</span><strong>${v}</strong><small>${n} · mois précédent : ${p}</small></div>`).join('');
+  const tot=S.spools.reduce((a,s)=>a+(s.g||0),0),cap=S.spools.reduce((a,s)=>a+(s.net||0),0),n=S.spools.length;
+  $('#stock').innerHTML=`<div class="ch"><h3>Stock de filament</h3><button class="link" type="button" data-go="filament">Gérer</button></div>`+(n?`<div class="gauge">${ring(cap?Math.min(100,tot/cap*100):0,'restant')}<div><strong>${num(tot)} g<em>${kg(tot)} sur ${n} bobine${n>1?'s':''}</em></strong></div></div>
+    <div class="mini">${S.spools.map(s=>{const low=s.g<150,col=/^#[0-9a-f]{6}$/i.test(s.col)?s.col:'#888888';
+      return `<div><i style="background:${col}"></i><b>${esc(s.name)}</b><span class="${low?'low':''}">${num(s.g)} g</span><div class="bar ${low?'lo':''}"><b style="width:${Math.min(100,s.g/(s.net||1000)*100)}%"></b></div></div>`}).join('')}</div>`
+    :`<div class="empty"><b>Aucune bobine</b>Ajoutez vos bobines dans l'onglet Filament pour suivre le stock.</div>`);
+  const months=[];for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push({k:d.getFullYear()*12+d.getMonth(),l:d.toLocaleDateString('fr-FR',{month:'short'}),g:0})}
+  for(const h of S.history){const d=new Date(h.at),m=months.find(x=>x.k===d.getFullYear()*12+d.getMonth());if(m)m.g+=h.g}
+  const mx=Math.max(1,...months.map(m=>m.g));
+  $('#cols').innerHTML=months.map(m=>`<div class="${m.g?'':'z'}" title="${m.l} : ${wt(m.g)}"><b>${m.g?(m.g>=1000?kg(m.g):num(m.g)+' g'):''}</b><i style="height:${m.g/mx*74}%"></i><span>${m.l}</span></div>`).join('');
+  const r=[...S.history].sort((a,b)=>b.at-a.at).slice(0,5);
+  $('#recent').innerHTML=r.length?r.map(h=>`<div>${pic(by('files',h.f),h.name)}<div><b>${esc(h.name)}</b><small>${dateFr(h.at)} · ${num(h.g,1)} g · ${eur(h.cost||0)}</small></div><span class="st ${h.ok?'done':'fail'}">${h.ok?'Réussie':`Échouée ${h.pct} %`}</span></div>`).join('')
+    :`<div class="empty"><b>Aucune impression pour l'instant</b>Elles apparaîtront ici à la fin de chaque impression.</div>`;
+}
+$('#tableau').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;if(b.dataset.go==='histo'){show('impressions');$('#histo').scrollIntoView()}else show(b.dataset.go)});
+{const t=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});$('#today').textContent=t[0].toUpperCase()+t.slice(1)}
+
+/* ---------- Guide de démarrage : visible tant qu'il manque une imprimante, une bobine ou un modèle ---------- */
+function drawGuide(){
+  const st=[[S.printers.length,'Votre imprimante','Son nom et la taille de sa buse.','Ajouter une imprimante','printer'],
+    [S.spools.length,'Vos bobines','Matière, poids et prix, pour suivre le stock et les coûts.','Ajouter une bobine','spool'],
+    [S.files.length,'Un premier modèle','Un G-code pour le poids exact, ou un STL pour une estimation.','Importer un modèle','file']];
+  const next=st.findIndex(x=>!x[0]),el=$('#guide');el.hidden=!ready||next<0;if(el.hidden){el.innerHTML='';return}
+  const n=st.filter(x=>!x[0]).length;
+  el.innerHTML=`<div><h2>${n===3?'Bienvenue dans PrintHub':n===1?'Plus qu\'une étape':'Encore deux étapes'}</h2><p>${n===3?'Trois étapes suffisent pour suivre votre première impression.':'Ensuite, lancez votre première impression depuis l\'onglet Impressions.'}</p></div>
+    <ol>${st.map(([ok,t,d,b,k],i)=>`<li class="${ok?'ok':''}"><div><b><i>${ok?'✓':i+1}</i>${t}</b><p>${d}</p></div>${ok?'<span>C\'est fait</span>':`<button class="act ${i===next?'pri':''}" type="button" data-step="${k}">${b}</button>`}</li>`).join('')}</ol>`;
+}
+$('#guide').addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(!b)return;const k=b.dataset.step;
+  if(k==='file'){show('fichiers');window.scrollTo(0,0);$('#up').click();return}
+  if(k==='spool')show('filament');const i=$(k==='spool'?'#an':'#prn');i.scrollIntoView({block:'center'});i.focus()});
+function drawAll(){drawGuide();drawOverview();drawPrinters();drawFiles();fillForm();drawQueue();drawHistory();drawSpools()}
+function show(v){
+  document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==v);
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
+  $('#vt').textContent=document.querySelector(`nav button[data-v="${v}"]`).textContent.trim();
+  if(v==='tableau')drawPrinters();
+  try{localStorage.setItem('ph-view',v)}catch(e){}
+}
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});
+
+drawAll();
+let start='tableau';try{start=localStorage.getItem('ph-view')||start}catch(e){}
+show(document.getElementById(start)?start:'tableau');
+}
+</script>
+</body>
+</html>
