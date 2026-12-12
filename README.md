@@ -48,3 +48,7 @@ PrintHub contient une copie de ces projets libres, dans le dossier `lib/`, avec 
 
 - [three.js](https://threejs.org) r128 pour l'affichage 3D (licence MIT)
 - Les polices Sora, Manrope, Chakra Petch, Space Grotesk et IBM Plex Sans (SIL Open Font License)
+
+## Licence
+
+PrintHub est distribué sous [licence MIT](LICENSE) : vous pouvez l'utiliser, le modifier et le partager librement, en gardant la mention de l'auteur. Il est fourni sans garantie. Les composants du dossier `lib/` gardent leur propre licence.
