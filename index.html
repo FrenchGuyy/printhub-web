@@ -145,7 +145,7 @@ h2.sub{font-size:19px;margin:30px 0 12px}
 .kv span{color:var(--mut);display:block;font-size:14px}
 .kv strong{font:600 16px var(--hd)}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);margin-top:18px;padding-top:14px;font-size:14px;color:var(--mut)}
-.foot .btns{margin:0}
+.foot .btns{margin:0}.foot .ft{flex:1 0 100%}.foot .ghost.sm{min-height:36px;margin-inline:0 4px}
 .gauge{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin-bottom:16px}
 .gauge .ring{width:104px;height:104px}.gauge .ring b{font-size:22px}
 .gauge strong{font:600 24px/1.1 var(--hd);display:block}
@@ -228,7 +228,7 @@ form.plan{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min
 .stats span{display:block;font-size:14px;color:var(--mut)}
 .stats strong{font:600 26px/1.15 var(--hd)}
 .hrow{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:12px}
-.hrow label{flex:1 1 240px}
+.hrow label{flex:1 1 240px;display:grid;gap:6px}.two label,.hrow label:not(.act){font-size:14px;font-weight:600;color:var(--mut)}
 .hl{display:grid;gap:8px}
 .he{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--pan);border:1px solid var(--n6);border-radius:14px;padding:8px 8px 8px 8px}
 .he img,.he svg{width:56px;height:56px;border-radius:10px;background:var(--well);display:block;object-fit:contain}
@@ -935,7 +935,7 @@ function drawPrinters(){
     const mt=p.maint?`entretien le ${new Date(p.maint).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}`:'entretien non noté';
     return `<article class="card pr"><header><div><h2>${esc(p.name)}</h2><div class="spec">${spec}</div></div><span class="st ${st[0]}">${esc(st[1])}</span></header>
     ${alertsOf(m)}${isL&&!m&&live!==null?`<p class="lk">${esc(live?live.message:'Le programme du Mac ne répond plus : relancez « Lancer PrintHub ».')}</p>`:''}${body}
-    <div class="foot"><span>${prints.length} impression${prints.length>1?'s':''} · ${num(hrs)} h · ${mt} <button class="ghost sm" data-maint="${esc(p.id)}">Entretien fait</button> <button class="ghost sm" data-edit="${esc(p.id)}">Modifier</button></span>${btn}</div></article>`}).join(''));
+    <div class="foot"><span class="ft">${prints.length} impression${prints.length>1?'s':''} · ${num(hrs)} h · ${mt}</span><span><button class="ghost sm" data-maint="${esc(p.id)}">Entretien fait</button> <button class="ghost sm" data-edit="${esc(p.id)}">Modifier</button></span>${btn}</div></article>`}).join(''));
 }
 function endJob(p,ok,pf,why){
   if(!canWrite())return;
@@ -1293,12 +1293,12 @@ function drawOverview(){
   const now=new Date(),m0=new Date(now.getFullYear(),now.getMonth(),1).getTime(),m1=new Date(now.getFullYear(),now.getMonth()-1,1).getTime();
   const cur=S.history.filter(h=>h.at>=m0),prev=S.history.filter(h=>h.at>=m1&&h.at<m0);
   const sum=(l,k)=>l.reduce((a,h)=>a+(h[k]||0),0),hrs=m=>m>0?fmt(m):'0 h',ok=cur.filter(h=>h.ok).length;
-  const mon=now.toLocaleDateString('fr-FR',{month:'long'}),g=sum(cur,'g');
+  const g=sum(cur,'g');
   const pm=new Date(m1).toLocaleDateString('fr-FR',{month:'long'});
-  $('#kpis').innerHTML=[['n','Impressions en '+mon,cur.length,`${ok} réussie${ok>1?'s':''} · ${prev.length} en ${pm}`],
-    ['g','Filament en '+mon,`${num(g)} g<em>${kg(g)}</em>`,`${num(sum(prev,'g'))} g en ${pm}`],
-    ['c','Coût en '+mon,eur(sum(cur,'cost')),`${eur(sum(prev,'cost'))} en ${pm}`,'Filament et électricité'],
-    ['t','Temps machine en '+mon,hrs(sum(cur,'min')),`${hrs(sum(prev,'min'))} en ${pm}`]]
+  $('#kpis').innerHTML=[['n','Impressions ce mois',cur.length,`${ok} réussie${ok>1?'s':''} · ${prev.length} en ${pm}`],
+    ['g','Filament ce mois',`${num(g)} g<em>${kg(g)}</em>`,`${num(sum(prev,'g'))} g en ${pm}`],
+    ['c','Coût ce mois',eur(sum(cur,'cost')),`${eur(sum(prev,'cost'))} en ${pm}`,'Filament et électricité'],
+    ['t','Temps machine ce mois',hrs(sum(cur,'min')),`${hrs(sum(prev,'min'))} en ${pm}`]]
     .map(([i,k,v,n,t])=>`<div class="kpi"${t?` title="${t}"`:''}><span><i><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[i]}</svg></i>${k}</span><strong>${v}</strong><small>${n}</small></div>`).join('');
   const tot=S.spools.reduce((a,s)=>a+(s.g||0),0),cap=S.spools.reduce((a,s)=>a+(s.net||0),0),n=S.spools.length;
   $('#stock').innerHTML=`<div class="ch"><h2>Stock de filament</h2><button class="link" type="button" data-go="filament">Gérer</button></div>`+(n?`<div class="gauge">${ring(cap?Math.min(100,tot/cap*100):0,'restant')}<div><strong>${num(tot)} g<em>${kg(tot)} sur ${n} bobine${n>1?'s':''}</em></strong></div></div>

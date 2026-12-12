@@ -4,7 +4,7 @@
 
 <p align="center"><a href="https://frenchguyy.github.io/printhub-web/"><img src="assets/ouvrir.svg" alt="Ouvrir PrintHub" height="48"></a></p>
 
-<p align="center"><img src="assets/tableau-de-bord.png" alt="Tableau de bord : impression en cours à 64 %, statistiques du mois et stock de filament" width="100%"></p>
+<p align="center"><img src="assets/tableau-de-bord.png" alt="Tableau de bord : impression en cours à 64 %, suite de la file, stock de filament et totaux du mois" width="100%"></p>
 
 ## Ce que fait PrintHub
 
@@ -31,6 +31,8 @@ Les **Paramètres** (icône crantée) changent les couleurs, et votre choix est 
 | Bibliothèque | Filament |
 | --- | --- |
 | <img src="assets/bibliotheque.png" alt="Bibliothèque de modèles"> | <img src="assets/filament.png" alt="Stock de bobines"> |
+| **Impressions** | **Historique** |
+| <img src="assets/impressions.png" alt="Nouvelle impression et file d'attente"> | <img src="assets/historique.png" alt="Historique des impressions réussies et échouées"> |
 
 <sub>Captures réalisées avec des données d'exemple.</sub>
 
