@@ -11,9 +11,10 @@
 | Section | Contenu |
 | --- | --- |
 | **Tableau de bord** | Avancement estimé, heure de fin, filament, coût et temps machine du mois |
-| **Bibliothèque** | Import STL, OBJ, 3MF et G-code, avec poids et durée lus dans le G-code, par glisser-déposer ou par bouton, tags |
-| **Impressions** | Estimation du filament et du coût, électricité comprise, file d'attente à réordonner, historique des réussites et des échecs avec leur raison |
+| **Bibliothèque** | Import STL, OBJ, 3MF et G-code, avec poids et durée lus dans le G-code, par glisser-déposer ou par bouton, tags, tri et filtre |
+| **Impressions** | Estimation du filament et du coût, électricité comprise, file d'attente à réordonner |
 | **Filament** | 25 matières et variantes (PETG rapide, PLA soie, TPU rapide…), stock par bobine, pesée sur balance, alerte quand il reste peu de fil |
+| **Historique** | Réussites et échecs avec leur raison, résumé par période |
 
 ## Quatre ambiances
 

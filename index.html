@@ -21,7 +21,7 @@ fit();addEventListener('resize',fit)}</script><style>
 /* Couleurs : thème cyan par défaut, puis les thèmes au choix (bouton Ambiance) */
 :root{color-scheme:dark;--bd:Manrope,system-ui,sans-serif;--bg:#090D12;--pan:#141A22;--pan2:#1B2430;--well:#0F151C;--line:#283442;--ink:#E8F0F5;--mut:#94A3B3;--cy:#00D9E8;--cy2:#00B3C7;--cyt:rgba(var(--ca),.12);--ok:#3FBF7F;--okt:rgba(63,191,127,.14);--warn:#F2B544;--err:#F0616D;--errt:rgba(240,97,109,.13);--trk:#222C38;--r:16px;--hd:Sora,Manrope,system-ui,sans-serif;--n1:#1A222C;--n2:#141B24;--n3:#122029;--n4:#10161D;--n5:#6B7886;--n6:#1F2834;--n7:#1C2530;--n8:#3A4858;--n9:#212C3A;--oncy:#04161A;--cy3:#3BE6F2;--n10:#18202A;--n11:#64727F;--n12:#2C3948;--n13:#16222C;--ca:0,217,232;--cb:0,150,170;--cc:0,90,110;--cd:0,179,199;--cw:12,17,23}
 :root[data-theme=neon]{--bg:#0D0813;--pan:#1A1125;--pan2:#251734;--well:#150D1E;--line:#342149;--mut:#A294B3;--trk:#2C1C3E;--cy:#FF2E93;--cy2:#00E5FF;--n1:#221630;--n2:#1B1127;--n3:#1D1229;--n4:#160E1F;--n5:#77648D;--n6:#281A39;--n7:#251834;--n8:#472D65;--n9:#2C1C3F;--oncy:#0B0610;--cy3:#FF54A6;--n10:#20142E;--n11:#705E85;--n12:#392450;--n13:#20142E;--ca:255,46,147;--cb:0,229,255;--cc:0,229,255;--cd:0,229,255;--cw:21,13,30}
-:root[data-theme=nuit]{--bg:#0F0E0C;--pan:#1E1D18;--pan2:#292822;--well:#181713;--line:#3A3830;--mut:#A8A69F;--trk:#323028;--cy:#FCEE0A;--cy2:#FF3B5F;--n1:#272520;--n2:#1F1E19;--n3:#201F1B;--n4:#191814;--n5:#7E7C73;--n6:#2E2C25;--n7:#2A2822;--n8:#504D42;--n9:#323029;--oncy:#0B0610;--cy3:#FDF136;--n10:#24231E;--n11:#77756C;--n12:#403D34;--n13:#24231E;--ca:252,238,10;--cb:255,59,95;--cc:255,59,95;--cd:255,59,95;--cw:24,23,19;--warn:#FF8A1F}
+:root[data-theme=nuit]{--bg:#0F0E0C;--pan:#1E1D18;--pan2:#292822;--well:#181713;--line:#3A3830;--mut:#A8A69F;--trk:#323028;--cy:#FCEE0A;--cy2:#FF3B5F;--n1:#272520;--n2:#1F1E19;--n3:#201F1B;--n4:#191814;--n5:#7E7C73;--n6:#2E2C25;--n7:#2A2822;--n8:#504D42;--n9:#323029;--oncy:#0B0610;--cy3:#FDF136;--n10:#24231E;--n11:#77756C;--n12:#403D34;--n13:#24231E;--ca:252,238,10;--cb:255,59,95;--cc:255,59,95;--cd:255,59,95;--cw:24,23,19;--warn:#FF8A1F;--err:#F5808A}
 :root[data-theme=synth]{--bg:#090813;--pan:#111026;--pan2:#181635;--well:#0E0C1F;--line:#221F4B;--mut:#9592B5;--trk:#1D1A40;--cy:#B877FF;--cy2:#FF7A4D;--n1:#161432;--n2:#121028;--n3:#13112A;--n4:#0E0D20;--n5:#65628F;--n6:#1A183B;--n7:#181636;--n8:#2E2A68;--n9:#1D1A41;--oncy:#0B0610;--cy3:#C58FFF;--n10:#15132F;--n11:#5F5C87;--n12:#252252;--n13:#15132F;--ca:184,119,255;--cb:255,122,77;--cc:255,122,77;--cd:255,122,77;--cw:14,12,31}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
@@ -35,7 +35,7 @@ img{max-width:100%}
 section[hidden],[hidden]{display:none!important}
 
 /* ---- Structure : sidebar + contenu ---- */
-.app,dialog,.toast{zoom:var(--z,1)}dialog .toast{zoom:1}
+.app,dialog,.msgs{zoom:var(--z,1)}dialog .msgs{zoom:1}
 .app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:calc(100 * var(--vh,1vh))}
 .side{position:sticky;top:0;height:calc(100 * var(--vh,1vh));display:flex;flex-direction:column;gap:22px;padding:22px 14px 18px;background:rgba(var(--cw),.82);border-right:1px solid var(--n1);backdrop-filter:blur(8px)}
 .brand{display:block;padding:2px 10px 6px;color:var(--ink)}
@@ -46,8 +46,8 @@ nav button svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;st
 nav button:hover{color:var(--ink);background:var(--n2)}
 nav button[aria-selected=true]{color:var(--cy);background:var(--cyt);border-color:rgba(var(--ca),.22)}
 .sidef{margin-top:auto;display:grid;gap:10px;padding:14px 12px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(160deg,var(--n3),var(--n4))}
-.sidef small{color:var(--mut);font-size:13px;line-height:1.4}
-#sync{font-size:13px;color:var(--ink);display:flex;align-items:center;gap:8px;font-weight:600}
+.sidef small{color:var(--mut);font-size:14px;line-height:1.4}
+#sync{font-size:14px;color:var(--ink);display:flex;align-items:center;gap:8px;font-weight:600}
 #sync i{width:8px;height:8px;border-radius:50%;background:var(--n5);flex:none}
 #sync.ok i{background:var(--ok);box-shadow:0 0 0 3px var(--okt)}#sync.warn i{background:var(--warn);box-shadow:0 0 0 3px rgba(242,181,68,.15)}
 main{padding:22px clamp(16px,3vw,36px) 48px;max-width:2200px;width:100%}
@@ -62,7 +62,7 @@ main{padding:22px clamp(16px,3vw,36px) 48px;max-width:2200px;width:100%}
 .set h3,.set h4{display:flex;align-items:center;gap:4px}.set h4{margin:0;font:600 15.5px var(--hd)}
 .set p{margin:0;padding:0;color:var(--mut);font-size:14px;line-height:1.5}.set p.imp{color:var(--ink);overflow-wrap:anywhere}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
-.inf{width:36px;height:36px;margin-block:-8px;border:0;background:none;color:var(--cy);font:700 13px/1 Georgia,serif;font-style:italic;cursor:pointer;display:grid;place-items:center;position:relative}
+.inf{width:36px;height:36px;margin-block:-8px;border:0;background:none;color:var(--cy);font:700 14px/1 Georgia,serif;font-style:italic;cursor:pointer;display:grid;place-items:center;position:relative}
 .inf::before{content:"";position:absolute;inset:8px;border:1.5px solid currentColor;border-radius:50%}.inf:hover::before,.inf[aria-expanded=true]::before{background:var(--cyt)}.inf:focus-visible{outline:2px solid var(--cy);outline-offset:-3px;border-radius:50%}
 .bub{background:var(--pan2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:10px}.bub[hidden]{display:none}.bub p,.bub ol{color:var(--ink)}.bub ol{margin:0;padding-inline-start:20px;font-size:14px;line-height:1.5;display:grid;gap:4px}#i-set{margin-top:14px}
 
@@ -80,7 +80,7 @@ main{padding:22px clamp(16px,3vw,36px) 48px;max-width:2200px;width:100%}
 .top h2{font-size:22px}
 .top p{margin:6px 0 0;color:var(--mut);max-width:72ch;font-size:15px}
 h2.sub{font-size:19px;margin:30px 0 12px}
-.note{font-size:13px;color:var(--mut)}
+.note{font-size:14px;color:var(--mut)}
 .empty{background:var(--pan);border:1px dashed var(--line);border-radius:var(--r);padding:22px;color:var(--mut)}
 .empty b{color:var(--ink);display:block;font:600 16px var(--hd);margin-bottom:4px}
 .banner{background:rgba(242,181,68,.1);border:1px solid rgba(242,181,68,.3);color:#F6CF85;border-radius:12px;padding:10px 14px;margin-bottom:18px;font-size:14px}
@@ -89,20 +89,20 @@ h2.sub{font-size:19px;margin:30px 0 12px}
 .dlr{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--n6);margin-top:10px;padding-top:10px}.dlr>div:first-child{min-width:0}.dlr b{display:block;overflow-wrap:anywhere}.dlr small{color:var(--mut)}
 .card{background:var(--pan);border:1px solid var(--n6);border-radius:var(--r);padding:20px;box-shadow:0 10px 30px -18px rgba(0,0,0,.7)}
 .ch{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
-.ch h3{font-size:16px}
-.ch span{font-size:13px;color:var(--mut)}
+.ch h2{font-size:16px}
+.ch span{font-size:14px;color:var(--mut)}
 .link{background:none;border:0;color:var(--cy);font:600 14px var(--bd);cursor:pointer;padding:0 4px;min-height:36px;border-radius:8px}
 .link:hover{text-decoration:underline}
 
 /* ---- Tableau de bord ---- */
 .kpis{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}@media(max-width:1180px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .kpi{background:var(--pan);border:1px solid var(--n6);border-radius:var(--r);padding:16px 18px;display:grid;gap:6px}
-.kpi span{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:8px}
+.kpi span{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:8px}
 .kpi span i{width:26px;height:26px;border-radius:8px;background:var(--cyt);display:grid;place-items:center}
 .kpi span svg{width:15px;height:15px;fill:none;stroke:var(--cy);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .kpi strong{font:600 28px/1.1 var(--hd)}
 .kpi strong em{display:inline;font:500 14px var(--bd);color:var(--mut);margin-inline-start:6px}
-.kpi small{font-size:12px;color:var(--mut)}
+.kpi small{font-size:14px;color:var(--mut)}
 .dash,.dash2{display:grid;gap:16px;margin-bottom:16px}
 @media(min-width:1100px){.dash{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}}
 @media(min-width:1240px){.dash2{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
@@ -111,9 +111,9 @@ h2.sub{font-size:19px;margin:30px 0 12px}
 .pr::before{content:"";position:absolute;width:340px;height:340px;right:-120px;top:-170px;border-radius:50%;background:radial-gradient(closest-side,rgba(var(--ca),.16),transparent);pointer-events:none}
 .pr>*{position:relative}
 .pr header{display:flex;justify-content:space-between;gap:10px;align-items:start}
-.pr h3{font-size:20px}
-.spec{font-size:13px;color:var(--mut);margin-top:4px}
-.st{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap;border:1px solid transparent}
+.pr h2{font-size:20px}
+.spec{font-size:14px;color:var(--mut);margin-top:4px}
+.st{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap;border:1px solid transparent}
 .st::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 .st.run{background:var(--cyt);color:var(--cy);border-color:rgba(var(--ca),.25)}
 .st.idle{background:var(--pan2);color:var(--mut)}
@@ -126,45 +126,47 @@ h2.sub{font-size:19px;margin:30px 0 12px}
 .ring .t{stroke:var(--trk)}.ring .v{stroke:url(#gcy);stroke-linecap:round;transition:stroke-dashoffset .6s}
 .ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
 .ring b{font:600 30px/1 var(--hd)}
-.ring small{font-size:12px;color:var(--mut);margin-top:4px}
+.ring small{font-size:14px;color:var(--mut);margin-top:4px}
 .now{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center;margin-top:16px;background:var(--well);border:1px solid var(--n7);border-radius:12px;padding:10px}
 .run .now{margin:0}
 .now img,.now svg,.now .ph{width:76px;height:76px;border-radius:10px;background:var(--pan2);display:block;object-fit:contain}
 .now b{display:block;font-size:15px;overflow-wrap:anywhere}
-.now small{color:var(--mut);font-size:13px;display:block}
+.now small{color:var(--mut);font-size:14px;display:block}
 .fin{font:600 22px/1.2 var(--hd);margin-top:10px}
-.fin small{display:block;font:500 13px var(--bd);color:var(--mut)}
+.fin small{display:block;font:500 14px var(--bd);color:var(--mut)}
 .bar{height:8px;background:var(--trk);border-radius:99px;overflow:hidden}
 .bar b{display:block;height:100%;background:linear-gradient(90deg,var(--cy2),var(--cy));border-radius:99px;transition:width .6s}
 .bar.g b{background:var(--ok)}.bar.lo b{background:var(--warn)}
-.pr .bar{margin-top:18px}
+.pr .bar{margin-top:18px}.ring.g .v{stroke:var(--ok)}.ring.lo .v{stroke:var(--warn)}
+.nxt{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;margin:16px 0 0;padding:6px 8px 6px 14px;background:var(--well);border:1px solid var(--n7);border-radius:12px;font-size:14px;color:var(--mut)}.nxt b{color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+.undr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;margin:10px 4px 0}.undr .note{margin:0;flex:1 1 320px}.undr .link{margin-inline-start:auto}
 .kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
 .kv div{background:var(--well);border:1px solid var(--n7);border-radius:12px;padding:10px 12px}
-.kv span{color:var(--mut);display:block;font-size:12.5px}
+.kv span{color:var(--mut);display:block;font-size:14px}
 .kv strong{font:600 16px var(--hd)}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);margin-top:18px;padding-top:14px;font-size:13px;color:var(--mut)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);margin-top:18px;padding-top:14px;font-size:14px;color:var(--mut)}
 .foot .btns{margin:0}
 .gauge{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin-bottom:16px}
 .gauge .ring{width:104px;height:104px}.gauge .ring b{font-size:22px}
 .gauge strong{font:600 24px/1.1 var(--hd);display:block}
-.gauge strong em{display:block;font:500 13px var(--bd);color:var(--mut)}
+.gauge strong em{display:block;font:500 14px var(--bd);color:var(--mut)}
 .mini{display:grid;gap:12px}
 .mini>div{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
 .mini i{width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 1px var(--n8)}
 .mini b{font-weight:600;overflow-wrap:anywhere}
-.mini span{color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}
+.mini span{color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums}
 .mini .bar{grid-column:2/-1;height:5px}
 .cols{display:flex;align-items:end;gap:10px;height:190px;padding-top:22px}
-.cols div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:6px;font-size:12px;color:var(--mut)}
+.cols div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:6px;font-size:14px;color:var(--mut)}
 .cols i{display:block;width:min(100%,44px);border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--cy),rgba(var(--cd),.25));min-height:3px}
 .cols div.z i{background:var(--trk)}
-.cols b{font-weight:600;color:var(--ink);font-size:12px;white-space:nowrap}
+.cols b{font-weight:600;color:var(--ink);font-size:14px;white-space:nowrap}
 .rec{display:grid;gap:4px}
 .rec>div:not(.empty){display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px;border-radius:12px}
 .rec>div:hover{background:var(--well)}
 .rec img,.rec svg{width:40px;height:40px;border-radius:9px;background:var(--pan2);object-fit:contain;display:block}
 .rec b{display:block;font-size:14px;overflow-wrap:anywhere}
-.rec small{font-size:12.5px;color:var(--mut)}
+.rec small{font-size:14px;color:var(--mut)}
 
 /* ---- Boutons et champs ---- */
 button.act,label.act{background:var(--pan2);color:var(--ink);border:1px solid var(--line);border-radius:12px;font:700 14.5px var(--bd);padding:0 18px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background .15s,border-color .15s,box-shadow .15s}
@@ -183,12 +185,12 @@ input,select{font:16px var(--bd);padding:10px 12px;border:1px solid var(--line);
 select{appearance:none;-webkit-appearance:none;padding-inline-end:38px;text-overflow:ellipsis;background:var(--well) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394A3B3' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 11px center/18px}
 input:hover,select:hover{border-color:var(--n8)}
 input:focus,select:focus{outline:0;border-color:var(--cy);box-shadow:0 0 0 3px rgba(var(--ca),.15)}
-input::placeholder{color:var(--n11)}
-form label,.lbl{font-size:13px;font-weight:600;color:var(--mut);display:grid;gap:6px}
+input::placeholder{color:color-mix(in srgb,var(--mut) 84%,var(--well))}
+form label,.lbl{font-size:14px;font-weight:600;color:var(--mut);display:grid;gap:6px}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 
-button.ghost.sm{min-height:32px;font-size:12px;padding:0 12px;margin-inline-start:4px}
-.lk{margin:12px 0 0;font-size:13.5px;color:var(--mut)}.lk .link{font-size:13.5px;min-height:28px}
+button.ghost.sm{min-height:32px;font-size:14px;padding:0 12px;margin-inline-start:4px}
+.lk{margin:12px 0 0;font-size:14px;color:var(--mut)}.lk .link{font-size:14px;min-height:28px}
 .al{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--errt);color:var(--err);font-weight:600;font-size:14px}
 .spec .on{color:var(--ok);font-weight:600}
 .kv.k4{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:1180px){.kv.k4{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -206,24 +208,24 @@ button.ghost.sm{min-height:32px;font-size:12px;padding:0 12px;margin-inline-star
 .thumb img,.thumb svg{width:100%;height:100%;display:block;object-fit:contain}
 .file h3{font-size:16px;overflow-wrap:anywhere}
 .file p{margin:3px 0 6px;font-size:14px;color:var(--mut)}
-.file .hist{font-size:13px;color:var(--mut);margin-top:6px}
+.file .hist{font-size:14px;color:var(--mut);margin-top:6px}
 .file .hist b{color:var(--ink)}
 .file .btns{margin:0;align-items:center}
-.tag{display:inline-block;font-size:12px;font-weight:600;background:var(--pan2);color:var(--mut);border-radius:99px;padding:2px 9px;margin-right:4px}
+.tag{display:inline-block;font-size:14px;font-weight:600;background:var(--pan2);color:var(--mut);border-radius:99px;padding:2px 9px;margin-right:4px}
 .tag.ex{background:var(--cyt);color:var(--cy)}
 
 /* ---- Impressions ---- */
 form.plan{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));align-items:end}
 .est{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px}
 .est div{background:var(--well);border:1px solid var(--n7);border-radius:12px;padding:12px 14px}
-.est span{display:block;font-size:13px;color:var(--mut)}
+.est span{display:block;font-size:14px;color:var(--mut)}
 .est strong{font:600 23px/1.15 var(--hd)}
-.est em,.stats em,td em{display:block;font-style:normal;font-size:12px;font-weight:500;color:var(--mut);margin-top:2px}
+.est em,.stats em,td em{display:block;font-style:normal;font-size:14px;font-weight:500;color:var(--mut);margin-top:2px}
 .chk{margin-top:12px;font-weight:600;font-size:15px}
 .chk.warn{color:var(--warn)}.chk.ok{color:var(--ok)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:12px}
 .stats div{background:var(--pan);border:1px solid var(--n6);border-radius:14px;padding:12px 16px}
-.stats span{display:block;font-size:13px;color:var(--mut)}
+.stats span{display:block;font-size:14px;color:var(--mut)}
 .stats strong{font:600 26px/1.15 var(--hd)}
 .hrow{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:12px}
 .hrow label{flex:1 1 240px}
@@ -231,9 +233,9 @@ form.plan{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min
 .he{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--pan);border:1px solid var(--n6);border-radius:14px;padding:8px 8px 8px 8px}
 .he img,.he svg{width:56px;height:56px;border-radius:10px;background:var(--well);display:block;object-fit:contain}
 .he b{display:block;overflow-wrap:anywhere}
-.he small{color:var(--mut);font-size:13px;display:block}
+.he small{color:var(--mut);font-size:14px;display:block}
 .he .r{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:end}
-.he .r button.ghost{min-height:36px;font-size:13px}
+.he .r button.ghost{min-height:36px;font-size:14px}
 
 /* ---- Filament ---- */
 .sp{display:grid;gap:14px}
@@ -242,10 +244,10 @@ form.plan{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min
 .sp h3{font-size:16px}
 .sp .rem{font:600 30px/1 var(--hd)}
 .sp .rem small{font:500 14px var(--bd);color:var(--mut)}
-.sp .src{font-size:13px;color:var(--mut)}
-.sp form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end;background:var(--well);border:1px solid var(--n7);border-radius:12px;padding:10px}
+.sp .src{font-size:14px;color:var(--mut)}
+
 .low{color:var(--warn)}
-form.add{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));align-items:end}
+
 
 /* ---- Fenêtres ---- */
 dialog{border:1px solid var(--line);border-radius:18px;padding:0;background:var(--pan);color:var(--ink);width:min(560px,calc(94 * var(--vw,1vw)));box-shadow:0 30px 80px -20px rgba(0,0,0,.8)}
@@ -260,27 +262,37 @@ dialog p{margin:0;padding:12px 20px 18px;font-size:14px;color:var(--mut)}
 .sumd .hrow{margin:0}
 .sumd .stats div{background:var(--well)}
 .mb{display:grid;gap:8px}
-.mb div{display:grid;grid-template-columns:52px minmax(0,1fr) 128px;gap:10px;align-items:center;font-size:13px}
+.mb div{display:grid;grid-template-columns:52px minmax(0,1fr) 128px;gap:10px;align-items:center;font-size:14px}
 .mb i{display:block;height:10px;background:linear-gradient(90deg,var(--cy2),var(--cy));border-radius:99px;min-width:2px}
 .mb span:last-child{text-align:end;font-weight:600}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--n6);vertical-align:middle}
-th{font-size:12.5px;color:var(--mut);font-weight:600}
+th{font-size:14px;color:var(--mut);font-weight:600}
 td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
 td .o{display:flex;align-items:center;gap:8px;font-weight:600;overflow-wrap:anywhere}
 td .o img,td .o svg{width:36px;height:36px;border-radius:8px;background:var(--well);flex:none;object-fit:contain}
 tfoot td{font-weight:700;border-bottom:0;color:var(--cy)}
 .scroll{overflow-x:auto}
 .more{margin-top:10px}
-.toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,8px);background:var(--pan2);border:1px solid var(--line);color:var(--ink);padding:12px 18px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;max-width:calc(90 * var(--vw,1vw));z-index:9;box-shadow:0 16px 40px -12px rgba(0,0,0,.7)}
-.toast.on{opacity:1;transform:translate(-50%,0)}
+.msgs{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:grid;justify-items:center;gap:8px;width:max-content;max-width:calc(90 * var(--vw,1vw));z-index:9;pointer-events:none}
+#errs{display:grid;justify-items:center;gap:8px}
+.toast{display:flex;align-items:center;gap:6px 14px;background:var(--pan2);border:1px solid var(--line);color:var(--ink);padding:10px 18px;min-height:46px;border-radius:12px;font-weight:600;font-size:14.5px;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s;box-shadow:0 16px 40px -12px rgba(0,0,0,.7)}
+.toast.on{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.toast span{overflow-wrap:anywhere}.toast .link{flex:none;margin:-6px -8px -6px 0;min-height:40px;padding:0 10px}
+.toast.err{border-color:var(--err);padding-inline-end:4px}.toast.err::before{content:"⚠";color:var(--err)}.toast.err .x{flex:none;margin-block:-8px}
+.ferr{color:var(--err);font-weight:600;font-size:14px}[aria-invalid=true]{border-color:var(--err)}
+.menu{position:relative}.menu summary{list-style:none;cursor:pointer;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;font:700 18px/1 var(--bd)}.menu summary::-webkit-details-marker{display:none}.menu summary:hover,.menu[open] summary{border-color:var(--n8);background:var(--n10)}
+.menu>div{position:absolute;right:0;top:calc(100% + 6px);z-index:4;display:grid;min-width:210px;padding:6px;background:var(--pan2);border:1px solid var(--n8);border-radius:14px;box-shadow:0 18px 40px -14px rgba(0,0,0,.8)}
+.menu>div button{background:none;border:0;color:var(--ink);font:600 14.5px var(--bd);text-align:start;min-height:44px;padding:0 12px;border-radius:9px;cursor:pointer}.menu>div button:hover{background:var(--n9)}.menu>div button.dng{color:var(--err)}
+.fil{display:grid;gap:10px;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);margin-bottom:12px;align-items:end}.fil label{font-size:14px;font-weight:600;color:var(--mut);display:grid;gap:6px}
+
 
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .guide{margin-bottom:16px;display:grid;gap:16px}.guide[hidden]{display:none}.guide h2{font-size:20px}.guide p{margin:6px 0 0;color:var(--mut);font-size:14.5px}
 .guide ol{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 .guide li{background:var(--well);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:12px;align-content:space-between;justify-items:start}
-.guide li b{display:flex;align-items:center;gap:10px;font:600 15.5px var(--hd)}.guide li i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:600 13px var(--hd);background:var(--cyt);color:var(--cy)}
+.guide li b{display:flex;align-items:center;gap:10px;font:600 15.5px var(--hd)}.guide li i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:600 14px var(--hd);background:var(--cyt);color:var(--cy)}
 .guide li.ok i{background:var(--okt);color:var(--ok)}.guide li.ok span{color:var(--ok);font-size:14px;font-weight:600;min-height:44px;display:flex;align-items:center}
 [data-theme] .act.pri{box-shadow:0 0 22px -6px var(--cy)}[data-theme] .brand svg{filter:drop-shadow(0 0 7px rgba(var(--ca),.35))}
 .ths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -288,8 +300,8 @@ tfoot td{font-weight:700;border-bottom:0;color:var(--cy)}
 .ths button:hover{border-color:var(--mut)}.ths button[aria-checked=true]{border-color:var(--cy);box-shadow:0 0 0 1px var(--cy)}.ths button:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
 .ths b{font:600 15px var(--hd);display:flex;justify-content:space-between;gap:8px}.ths button[aria-checked=true] b::after{content:"✓";color:var(--cy)}
 .ths i{display:block;height:44px;border-radius:9px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
-.ths .fs{display:block;font-size:24px;line-height:1.2;font-weight:600}.ths small{color:var(--mut);font-size:13.5px;line-height:1.4}.ths.fts button{gap:6px}
-.spec select.mat{display:block;width:fit-content;margin:3px 0 4px;max-width:100%;min-height:28px;padding:2px 24px 2px 8px;border-radius:8px;font:600 13px var(--bd);background-size:14px;background-position:right 6px center;field-sizing:content;cursor:pointer}
+.ths .fs{display:block;font-size:24px;line-height:1.2;font-weight:600}.ths small{color:var(--mut);font-size:14px;line-height:1.4}.ths.fts button{gap:6px}
+.sp .src{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 14px}.sp .src>span{flex:1 1 200px}
 </style>
 </head>
 <body>
@@ -297,11 +309,12 @@ tfoot td{font-weight:700;border-bottom:0;color:var(--cy)}
 <div class="app">
 <aside class="side">
   <div class="brand" data-logo role="img" aria-label="PrintHub"></div>
-  <nav role="tablist" aria-label="Sections">
+  <nav role="tablist" aria-label="Sections" aria-orientation="vertical">
     <button role="tab" data-v="tableau" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Tableau de bord</button>
     <button role="tab" data-v="fichiers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 7.5v9L12 21 4 16.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>Bibliothèque</button>
     <button role="tab" data-v="impressions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M7 9V5h10v4M9 9v4l3 3 3-3V9M5 20h14"/></svg>Impressions</button>
     <button role="tab" data-v="filament"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v5.5"/></svg>Filament</button>
+    <button role="tab" data-v="historique"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5M3.5 4v4.5H8M12 7.5V12l3 2"/></svg>Historique</button>
   </nav>
   <div class="sidef"><span id="sync"><i></i><span>Connexion à la sauvegarde…</span></span><small id="where">Données enregistrées dans votre espace Claude</small></div>
 </aside>
@@ -323,35 +336,32 @@ document.querySelectorAll('[data-logo]').forEach(el=>el.innerHTML=PrintHubLogo({
 
   <section id="tableau">
     <div class="card guide" id="guide" hidden></div>
-    <div class="kpis" id="kpis"></div>
     <div class="dash">
-      <div><div id="live" aria-live="off"></div><div class="plist" id="printers"></div><p class="note" style="margin:10px 4px 0">Sans suivi en direct, l'impression avance selon l'heure de lancement et la durée estimée. Indiquez « Terminée » ou « Échouée » à la fin : tout part dans l'historique.</p></div>
+      <div><div id="live" aria-live="off"></div><div class="plist" id="printers"></div><div class="undr"><p class="note" id="nolive">Sans suivi en direct, l'avancement est calculé avec l'heure de lancement et la durée estimée.</p><button class="link" type="button" id="prnew">+ Ajouter une imprimante</button></div></div>
       <div class="card" id="stock"></div>
     </div>
+    <div class="kpis" id="kpis"></div>
     <div class="dash2">
-      <div class="card"><div class="ch"><h3>Filament consommé par mois</h3><span>6 derniers mois</span></div><div class="cols" id="cols"></div></div>
-      <div class="card"><div class="ch"><h3>Dernières impressions</h3><button class="link" type="button" data-go="histo">Tout l'historique</button></div><div class="rec" id="recent"></div></div>
+      <div class="card"><div class="ch"><h2>Filament consommé par mois</h2><span>6 derniers mois</span></div><div class="cols" id="cols"></div></div>
+      <div class="card"><div class="ch"><h2>Dernières impressions</h2><button class="link" type="button" data-go="historique">Tout l'historique</button></div><div class="rec" id="recent"></div></div>
     </div>
-    <h2 class="sub">Ajouter une imprimante</h2>
-    <form class="add card" id="addpr">
-      <label>Nom<input id="prn" required placeholder="Elegoo Centauri 2"></label>
-      <label>Buse (mm)<select id="prz"><option>0.2</option><option selected>0.4</option><option>0.6</option><option>0.8</option></select></label>
-      <button class="act">Ajouter</button>
-    </form>
   </section>
 
   <section id="fichiers" hidden>
     <div class="top">
       <div><h2>Vos modèles</h2><p>Importez un STL, un OBJ ou un 3MF pour l'aperçu 3D, puis le G-code exporté d'Elegoo Slicer pour le poids exact : il est associé au modèle du même nom. Vous pouvez aussi glisser les fichiers sur la page.</p></div>
-      <div class="btns" style="margin:0"><button class="ghost" id="sumb" type="button">Résumé des impressions</button>
-      <label class="act pri">+ Ajouter un fichier<input type="file" id="up" accept=".stl,.obj,.3mf,.gcode,.gco,.g" multiple hidden></label></div>
+      <div class="btns" style="margin:0"><label class="act pri">+ Ajouter un fichier<input type="file" id="up" accept=".stl,.obj,.3mf,.gcode,.gco,.g" multiple hidden></label></div>
     </div>
-    <input id="q" type="search" placeholder="Rechercher un fichier ou un tag…" style="margin-bottom:12px">
+    <div class="fil">
+      <label>Rechercher<input id="q" type="search" placeholder="Nom ou tag…"></label>
+      <label>Tag<select id="ftag"></select></label>
+      <label>Trier par<select id="fsort"><option value="added">Ajout récent</option><option value="name">Nom</option><option value="n">Plus imprimés</option><option value="min">Durée</option></select></label>
+    </div>
     <div class="files" id="files"></div>
   </section>
 
   <section id="impressions" hidden>
-    <div class="top"><div><h2>Nouvelle impression</h2><p>Choisissez le modèle, la machine et la bobine : le poids, le coût et l'heure de fin sont calculés avant de lancer.</p></div></div>
+    <div class="top"><div><h2>Nouvelle impression</h2><p>Choisissez le modèle, l'imprimante et la bobine : le poids, le coût et l'heure de fin sont calculés aussitôt.</p></div></div>
     <div class="card">
       <form class="plan" id="plan">
         <label>Fichier<select id="pf"></select></label>
@@ -363,14 +373,17 @@ document.querySelectorAll('[data-logo]').forEach(el=>el.innerHTML=PrintHubLogo({
       <div class="est" id="est"></div>
       <div class="chk" id="chk"></div>
       <div class="btns">
-        <button class="act pri" type="button" id="go">Lancer maintenant</button>
+        <button class="act pri" type="button" id="go">Suivre cette impression</button>
         <button class="act" type="button" id="queue">Ajouter à la file</button>
       </div>
+      <p class="note" id="ghint" style="margin:12px 0 0"></p>
     </div>
-    <p class="note" style="margin:10px 4px 0">PrintHub note l'impression et suit le filament. Le départ se fait depuis Elegoo Slicer ou sur l'imprimante.</p>
     <div id="qwrap"><h2 class="sub">File d'attente</h2><div class="hl" id="qlist"></div></div>
+  </section>
 
-    <h2 class="sub" id="histo">Historique</h2>
+  <section id="historique" hidden>
+    <div class="top"><div><h2>Toutes vos impressions</h2><p>Chaque impression terminée ou échouée arrive ici, avec son filament et son coût.</p></div>
+      <div class="btns" style="margin:0"><button class="ghost" id="sumb" type="button">Résumé par période</button></div></div>
     <div class="hrow">
       <label>Modèle<select id="hf"></select></label>
       <label>Résultat<select id="hr"><option value="">Tous</option><option value="1">Réussies</option><option value="0">Échouées</option></select></label>
@@ -380,18 +393,9 @@ document.querySelectorAll('[data-logo]').forEach(el=>el.innerHTML=PrintHubLogo({
   </section>
 
   <section id="filament" hidden>
-    <div class="top"><div><h2>Vos bobines</h2><p>Posez la bobine sur une balance et saisissez le poids : la tare de la bobine vide est retirée. Entre deux pesées, chaque impression déduit le poids réellement consommé.</p></div></div>
+    <div class="top"><div><h2>Vos bobines</h2><p>Posez la bobine sur une balance et cliquez sur « Peser » : le poids de la bobine vide est retiré. Entre deux pesées, chaque impression déduit le poids réellement consommé.</p></div>
+      <div class="btns" style="margin:0"><button class="act pri" type="button" id="spnew">+ Ajouter une bobine</button></div></div>
     <div class="grid" id="spools"></div>
-    <h2 class="sub">Ajouter une bobine</h2>
-    <form class="add card" id="addsp">
-      <label>Nom<input id="an" required placeholder="PLA noir Elegoo"></label>
-      <label>Matière<select id="am"></select></label>
-      <label>Filament neuf (g)<input id="ag" type="number" inputmode="numeric" value="1000" min="1"></label>
-      <label>Bobine vide (g)<input id="at" type="number" inputmode="numeric" value="200" min="0"></label>
-      <label>Prix (€)<input id="ae" type="number" inputmode="decimal" step="0.01" value="20" min="0"></label>
-      <label>Couleur<input id="ac" type="color" value="#2e8b57" style="padding:4px"></label>
-      <button class="act">Ajouter</button>
-    </form>
   </section>
 </main>
 </div>
@@ -452,7 +456,7 @@ document.querySelectorAll('[data-logo]').forEach(el=>el.innerHTML=PrintHubLogo({
       <div id="bask" hidden><p class="imp" id="binfo"></p><div class="hrow" style="margin-top:12px"><button class="act pri" type="button" id="bok">Importer ces données</button><button class="ghost" type="button" id="bno">Annuler</button></div></div></section>
   </div>
 </dialog>
-<div class="toast" id="toast"></div>
+<div class="msgs" id="msgs"><div id="errs" role="alert"></div><div class="toast" id="toast" role="status"></div></div>
 
 <script src="lib/three/three.min.js"></script>
 <script src="lib/three/STLLoader.js"></script>
@@ -488,7 +492,35 @@ const kg=g=>num(g/1000,g<10000?2:1)+' kg';
 const wt=g=>`${num(g)} g · ${kg(g)}`;
 const wtH=g=>`${num(g)} g<em>${kg(g)}</em>`;
 const dateFr=t=>new Date(t).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})+' à '+hm(t);
-const toast=m=>{const t=$('#toast');(document.querySelector('dialog[open]')||document.body).append(t);t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),3000)};
+/* Messages : les confirmations s'effacent seules, les erreurs restent jusqu'à ce qu'on les ferme */
+const msgs=()=>{const h=document.querySelector('dialog[open]')||document.body,m=$('#msgs');if(m.parentNode!==h)h.append(m)};
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('close',()=>{msgs();document.querySelectorAll('.ferr').forEach(x=>x.remove())}));
+let undoF=null;
+function toast(m,undo){msgs();const t=$('#toast');undoF=undo||null;t.innerHTML=`<span>${esc(m)}</span>${undo?'<button class="link" type="button">Annuler</button>':''}`;t.classList.add('on');
+  const off=()=>{clearTimeout(t._h);t._h=setTimeout(()=>{if(t.matches(':hover,:focus-within'))return off();t.classList.remove('on');undoF=null},undo?10000:4500)};off()}
+$('#toast').addEventListener('click',e=>{if(!e.target.closest('button'))return;const f=undoF;undoF=null;$('#toast').classList.remove('on');if(f)f()});
+function oops(m){msgs();const b=$('#errs');for(const x of[...b.children])if(x.dataset.m===m)x.remove();while(b.children.length>3)b.firstChild.remove();
+  const d=document.createElement('div');d.className='toast err on';d.dataset.m=m;d.innerHTML=`<span>${esc(m)}</span><button class="x" type="button" aria-label="Fermer ce message">×</button>`;b.append(d)}
+$('#errs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.parentNode.remove()});
+function fieldErr(i,m){ // erreur écrite sous le champ, effacée dès qu'on le corrige
+  const l=i.closest('label'),o=l.querySelector('.ferr');if(o)o.remove();
+  const x=document.createElement('span');x.className='ferr';x.id='e-'+(i.name||i.id);x.setAttribute('role','alert');x.textContent=m;l.append(x);
+  i.setAttribute('aria-invalid','true');i.setAttribute('aria-describedby',x.id);i.focus();
+  i.addEventListener('input',()=>{x.remove();i.removeAttribute('aria-invalid');i.removeAttribute('aria-describedby')},{once:true})}
+const why=i=>{const v=i.validity;return v.valueMissing?i.type==='number'?'Indiquez un nombre':'À remplir':v.badInput?'Indiquez un nombre':v.rangeUnderflow?`Au moins ${num(+i.min)}`:v.rangeOverflow?`Au plus ${num(+i.max)}`:v.stepMismatch?+i.step===1?'Un nombre entier':'Deux chiffres après la virgule au plus':'Valeur impossible'};
+const canon=x=>JSON.stringify(x,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a<b?-1:1)):v);
+const sig=(c,x)=>canon(c==='printers'&&x?{...x,job:x.job&&{f:x.job.f,start:x.job.start}}:x)||''; // l'avancement suivi en direct n'empêche pas d'annuler
+function withUndo(msg,run){ // fait l'action, puis propose de tout remettre comme avant
+  const b={};for(const c of C)b[c]=S[c].slice();
+  if(run()===false)return false;
+  const ch=[];for(const c of C)for(const id of new Set([...b[c],...S[c]].map(x=>x.id))){const o=b[c].find(x=>x.id===id),n=by(c,id);if(o!==n)ch.push([c,id,o,n])}
+  drawAll();toast(msg,()=>{if(!canWrite())return;
+    if(ch.some(([c,id,,n])=>sig(c,by(c,id))!==sig(c,n))){oops('Annulation impossible : ces données ont changé entre-temps');return}
+    for(const[c,id,o]of ch)if(o)put(c,o);else del(c,id);
+    for(const c of new Set(ch.map(x=>x[0]))){const k=new Map(b[c].map((x,i)=>[x.id,i]));S[c].sort((x,y)=>(k.get(x.id)??1e9)-(k.get(y.id)??1e9));if(local)store(c)}
+    drawAll();toast('C\'est annulé, tout est comme avant')});
+  return true}
+
 const base=n=>n.replace(/\.[^.]+$/,'').toLowerCase();
 const isG=n=>/\.(g|gco|gcode|gcode\.3mf)$/i.test(n);
 /* Quel modèle correspond à ce G-code ? Elegoo Slicer écrit « ECC_0.4_Benchy_Elegoo PETG_0.2_1h20m.gcode », d'autres « benchy_PETG.gcode ». */
@@ -519,7 +551,7 @@ function store(c){try{localStorage.setItem(LK+c,JSON.stringify(S[c]));autoBackup
 function readLocal(c){
   const raw=localStorage.getItem(LK+c);if(!raw)return[];
   try{const a=JSON.parse(raw);if(Array.isArray(a))return a}catch(e){}
-  localStorage.setItem(LK+c+'-illisible',raw);toast('Une partie des données était illisible et a été mise de côté');return[];
+  localStorage.setItem(LK+c+'-illisible',raw);oops('Une partie des données était illisible et a été mise de côté');return[];
 }
 function openLocal(){
   try{localStorage.setItem(LK+'test','1');localStorage.removeItem(LK+'test');for(const c of C)S[c]=readLocal(c)}catch(e){return false}
@@ -532,7 +564,7 @@ function openLocal(){
 }
 function sync(kind,text){const el=$('#sync');el.className=kind;el.lastElementChild.textContent=text}
 function banner(t){$('#banner').hidden=!t;$('#banner').textContent=t||''}
-function fail(e){const c=e&&e.code;toast(c==='quota_exceeded'?'Sauvegarde pleine : supprimez d\'anciennes données':c==='invalid_argument'?'Ce changement n\'a pas pu être enregistré':'Échec de la sauvegarde, réessayez');sync('warn','Erreur de sauvegarde')}
+function fail(e){const c=e&&e.code;oops(c==='quota_exceeded'?'Sauvegarde pleine : supprimez d\'anciennes données':c==='invalid_argument'?'Ce changement n\'a pas pu être enregistré':'Échec de la sauvegarde, réessayez');sync('warn','Erreur de sauvegarde')}
 const canWrite=()=>{if(!ready){toast('Vos données sont en cours de chargement…');return false}return true};
 function put(c,row){ // écrit le document entier
   const i=S[c].findIndex(x=>x.id===row.id);if(i<0)S[c].push(row);else S[c][i]=row;
@@ -595,11 +627,13 @@ function setCosts(kwh,watt,save){ // kwh en €, watt en W ; renvoie false si un
 }
 for(const i of['#ckwh','#cwatt'])$(i).addEventListener('change',()=>{
   const a=$('#ckwh').value,b=$('#cwatt').value;if(!canWrite())return;
-  if(a===''||b===''||!setCosts(+a,+b,true)){$('#ckwh').value=KWH;$('#cwatt').value=Math.round(WATT*1e4)/10;toast('Valeur impossible : entre 0 et 5 € par kWh, et entre 0 et 3000 W');return}
+  const bad=a===''||+a<0||+a>5?['#ckwh','Entre 0 et 5 € par kWh']:b===''||+b<0||+b>3000?['#cwatt','Entre 0 et 3000 W']:null;
+  if(bad){fieldErr($(bad[0]),bad[1]);return}
+  if(!setCosts(+a,+b,true))return;
   drawAll();toast('Coût de l\'électricité enregistré');
 });
 setCosts(KWH,WATT*1000);
-$('#cog').addEventListener('click',()=>{bkReset();listBk();$('#set').showModal()});
+$('#cog').addEventListener('click',()=>{for(const[i,v]of[['#ckwh',KWH],['#cwatt',Math.round(WATT*1e4)/10]]){$(i).value=v;$(i).removeAttribute('aria-invalid')}bkReset();listBk();$('#set').showModal()});
 $('#setx').addEventListener('click',()=>$('#set').close());
 $('#set').addEventListener('click',e=>{const b=e.target.closest('.inf');if(!b)return;const on=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',on);$('#'+b.getAttribute('aria-controls')).hidden=!on});
 
@@ -634,7 +668,7 @@ function drawBk(){if(!RELAIS)return;
   $('#where').textContent='Données enregistrées dans ce navigateur. '+(bkBad?'La copie automatique ne marche pas : relancez le programme PrintHub.':bkAt?`Copie automatique sur ce Mac ${dayAt(bkAt)}.`:'Copie automatique sur ce Mac.')}
 async function listBk(){if(!RELAIS)return;try{const x=await fetch('/api/sauvegardes');bkList=x.ok?await x.json():[]}catch(e){bkList=[]}
   $('#bkauto').hidden=!bkList.length;$('#bksel').innerHTML=bkList.map(b=>`<option value="${esc(b.nom)}">${esc(new Date(b.date).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})+' à '+hm(b.date))}</option>`).join('');drawGuide()}
-async function openBk(nom){try{const x=await fetch('/api/sauvegardes/'+nom);if(!x.ok)throw 0;pend=parseBackup(await x.text());showPend()}catch(e){bkReset();toast('Cette sauvegarde est illisible')}}
+async function openBk(nom){try{const x=await fetch('/api/sauvegardes/'+nom);if(!x.ok)throw 0;pend=parseBackup(await x.text());showPend()}catch(e){bkReset();oops('Cette sauvegarde est illisible')}}
 $('#bkgo').addEventListener('click',()=>openBk($('#bksel').value));
 if(RELAIS)listBk();
 let pend=null;
@@ -645,7 +679,7 @@ $('#bexp').addEventListener('click',async()=>{
   const n=new Date(),filename=`printhub-${n.getFullYear()}-${pad(n.getMonth()+1)}-${pad(n.getDate())}.json`;
   const data=new Blob([bkText()],{type:'application/json'});
   if(typeof claude!=='undefined'&&claude.use){
-    try{const dl=await claude.use('downloads');if(!dl){toast('Export indisponible dans cette vue');return}
+    try{const dl=await claude.use('downloads');if(!dl){oops('Export indisponible dans cette vue');return}
       await dl.save({filename,data});toast('Sauvegarde exportée')}catch(e){toast('Export annulé ou refusé')}
     return;
   }
@@ -654,12 +688,12 @@ $('#bexp').addEventListener('click',async()=>{
 $('#bimp').addEventListener('change',async e=>{
   const file=e.target.files[0];if(!file)return;
   if(!canWrite()){bkReset();return}
-  try{pend=parseBackup(await file.text())}catch(err){bkReset();toast('Ce fichier n\'est pas une sauvegarde PrintHub');return}
+  try{pend=parseBackup(await file.text())}catch(err){bkReset();oops('Ce fichier n\'est pas une sauvegarde PrintHub');return}
   showPend();
 });
 function showPend(){
   const all=C.flatMap(c=>pend.d[c].map(x=>!!by(c,x.id))),rep=all.filter(Boolean).length,n=k=>pend.d[k].length;
-  if(!all.length){bkReset();toast('Cette sauvegarde est vide');return}
+  if(!all.length){bkReset();oops('Cette sauvegarde est vide');return}
   $('#binfo').textContent=`Sauvegarde${pend.at?` du ${dateFr(pend.at)}`:''} : imprimantes ${n('printers')}, modèles ${n('files')}, bobines ${n('spools')}, impressions ${n('history')}, en attente ${n('queue')}. `+(rep?`${rep} élément${rep>1?'s':''} déjà présent${rep>1?'s':''} ici ${rep>1?'seront remplacés':'sera remplacé'} par la version du fichier. `:'')+(pend.couts?'Le coût de l\'électricité sera repris aussi. ':'')+'Rien n\'est supprimé.';
   $('#bask').hidden=false;$('#bask').scrollIntoView({block:'nearest'});
 }
@@ -676,7 +710,7 @@ $('#bok').addEventListener('click',async()=>{
     }
     if(pend.couts)setCosts(pend.couts.kwh,pend.couts.watt,true);
     drawAll();$('#set').close();bkReset();toast('Données importées');
-  }catch(e){fail(e);toast('Import interrompu : relancez-le pour terminer')}
+  }catch(e){fail(e);oops('Import interrompu : relancez-le pour terminer')}
   finally{btn.disabled=false}
 });
 
@@ -759,31 +793,54 @@ function estimate(f,s,infill,walls){
     return{g,min:g/GPH*60+(f.hgt||0)/0.2*0.1,how:'± 8 %, depuis le modèle'}}
   return{g:0,min:0,how:'inconnu'};
 }
-const ring=(pct,label)=>{const c=2*Math.PI*52;return `<div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="t" cx="60" cy="60" r="52"/><circle class="v" cx="60" cy="60" r="52" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c*(1-pct/100)).toFixed(1)}"/></svg><div><b>${Math.floor(pct)} %</b><small>${label}</small></div></div>`};
+const ring=(pct,label,cls='')=>{const c=2*Math.PI*52;return `<div class="ring ${cls}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="t" cx="60" cy="60" r="52"/><circle class="v" cx="60" cy="60" r="52" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c*(1-pct/100)).toFixed(1)}"/></svg><div><b>${Math.floor(pct)} %</b><small>${label}</small></div></div>`};
 const pctOf=j=>j&&j.min>0?Math.min(100,Math.max(0,(Date.now()-j.start)/(j.min*6e4)*100)):0;
 
 /* ---------- Fenêtre de modification ---------- */
 let edc=null;
 function edit(c){edc=c;$('#edt').textContent=c.title;$('#edb').innerHTML=c.html;$('#edok').textContent=c.ok||'Enregistrer';$('#eddel').hidden=!c.del;$('#eddel').textContent='Supprimer';$('#ed').showModal();const i=$('#edb input,#edb select');if(i)i.focus()}
 $('#edx').addEventListener('click',()=>$('#ed').close());
-$('#edf').addEventListener('submit',e=>{e.preventDefault();const bad=[...e.target.elements].find(x=>x.willValidate&&!x.checkValidity());if(bad){bad.reportValidity();return}
-  if(canWrite()&&edc.save(new FormData(e.target))!==false){$('#ed').close();drawAll()}});
+$('#edf').addEventListener('submit',e=>{e.preventDefault();const bad=[...e.target.elements].find(x=>x.willValidate&&!x.closest('[hidden]')&&!x.checkValidity());if(bad){fieldErr(bad,why(bad));return}
+  if(!canWrite())return;const x=edc.save(new FormData(e.target));if(Array.isArray(x)){fieldErr($(`#edb [name=${x[0]}]`),x[1]);return}if(x!==false){$('#ed').close();drawAll()}});
 $('#eddel').addEventListener('click',e=>{if(!canWrite()||!confirmX(e.target,'ed',()=>{$('#eddel').textContent='Supprimer'}))return;if(edc.del()!==false){$('#ed').close();drawAll()}});
+const nozs=n=>[.2,.4,.6,.8].map(x=>`<option${x===n?' selected':''}>${x}</option>`).join('');
+function newPrinter(){
+  edit({title:'Ajouter une imprimante',ok:'Ajouter',html:`<label>Nom<input name="name" required maxlength="60" placeholder="Elegoo Centauri 2"></label><label>Buse (mm)<select name="noz">${nozs(.4)}</select></label>`,
+    save:d=>{const name=d.get('name').trim();if(!name)return['name','À remplir'];put('printers',{id:nid(),name,noz:+d.get('noz'),maint:null,spool:null,job:null});toast('Imprimante ajoutée')}});
+}
+$('#prnew').addEventListener('click',newPrinter);
 function editPrinter(p){
   const q=S.queue.filter(x=>x.p===p.id);
-  edit({title:`Modifier ${p.name}`,html:`<label>Nom<input name="name" required maxlength="60" value="${esc(p.name)}"></label><label>Buse (mm)<select name="noz">${[.2,.4,.6,.8].map(n=>`<option${n===p.noz?' selected':''}>${n}</option>`).join('')}</select></label>
+  edit({title:`Modifier ${p.name}`,html:`<label>Nom<input name="name" required maxlength="60" value="${esc(p.name)}"></label><label>Buse (mm)<select name="noz">${nozs(p.noz)}</select></label>
     ${RELAIS&&S.printers.length>1?`<label class="ck"><input type="checkbox" name="live"${p.live?' checked':''}>C'est l'imprimante suivie en direct par ce Mac</label>`:''}
     <p class="note">Supprimer l'imprimante garde son historique.${q.length?` Ses ${q.length} impression${q.length>1?'s':''} en attente ${q.length>1?'seront retirées':'sera retirée'}.`:''}</p>`,
-    save:d=>{const name=d.get('name').trim();if(!name){toast('Donnez un nom à l\'imprimante');return false}
+    save:d=>{const name=d.get('name').trim();if(!name)return['name','À remplir'];
       if(d.get('live'))for(const o of S.printers)if(o.live&&o.id!==p.id)put('printers',{...o,live:false});
       put('printers',{...by('printers',p.id),name,noz:+d.get('noz'),live:!!d.get('live')||(S.printers.length===1&&!!p.live)});toast('Imprimante modifiée')},
-    del:()=>{if((by('printers',p.id)||{}).job){toast('Terminez d\'abord l\'impression en cours');return false}q.forEach(x=>del('queue',x.id));del('printers',p.id);toast('Imprimante supprimée')}});
+    del:()=>{if((by('printers',p.id)||{}).job){oops('Arrêtez d\'abord le suivi de l\'impression en cours');return false}withUndo(`${p.name} supprimée`,()=>{q.forEach(x=>del('queue',x.id));del('printers',p.id)})}});
+}
+const matInfo=m=>{const x=MATS[m]||MATS.PLA;return `${num(x.d,2)} g/cm³ · buse ${x.t[0]} °C · plateau ${x.t[1]} °C`};
+function newSpool(){
+  edit({title:'Ajouter une bobine',ok:'Ajouter',html:`<label>Nom<input name="name" required maxlength="60" placeholder="PLA noir Elegoo"></label><label>Couleur<input name="col" type="color" style="padding:4px" value="#2e8b57"></label>
+    <label>Matière<select name="mat">${matOpts()}</select></label><label>Prix de la bobine (€)<input name="eur" type="number" inputmode="decimal" step="0.01" min="0" max="10000" required value="20"></label>
+    <label>Filament neuf (g)<input name="net" type="number" inputmode="numeric" step="1" min="1" max="20000" required value="1000"></label><label>Bobine vide (g)<input name="tare" type="number" inputmode="numeric" step="1" min="0" max="5000" required value="200"></label>
+    <p class="note">Bobine déjà entamée ? Ajoutez-la, puis cliquez sur « Peser ».</p>`,
+    save:d=>{const name=d.get('name').trim();if(!name)return['name','À remplir'];const net=+d.get('net');
+      put('spools',{id:nid(),name,mat:d.get('mat'),col:d.get('col'),dia:1.75,net,tare:+d.get('tare'),eur:+d.get('eur'),g:net,weighed:null,since:0});toast('Bobine ajoutée')}});
+}
+$('#spnew').addEventListener('click',newSpool);
+function weigh(s){
+  edit({title:`Peser ${s.name}`,ok:'Enregistrer le poids',html:`<label>Poids sur la balance (g)<input name="gross" type="number" inputmode="decimal" step="0.1" min="0" max="30000" placeholder="${num(s.g+s.tare)}" required></label><label>Bobine vide (g)<input name="tare" type="number" inputmode="decimal" step="0.1" min="0" max="5000" required value="${+s.tare||0}"></label>
+    <p class="note">Posez la bobine entière sur la balance. Selon PrintHub, elle devrait peser environ ${num(s.g+s.tare)} g.</p>`,
+    save:d=>{const gross=+d.get('gross'),tare=+d.get('tare');if(!(gross>tare))return['gross','Doit dépasser le poids de la bobine vide'];
+      const o=by('spools',s.id),g=Math.round((gross-tare)*10)/10;withUndo(`${o.name} : ${num(g,1)} g (écart de ${num(g-o.g,1)} g avec le calcul)`,()=>{put('spools',{...o,tare,g,weighed:Date.now(),since:0})})}});
 }
 function editSpool(s){
   edit({title:`Modifier ${s.name}`,html:`<label>Nom<input name="name" required maxlength="60" value="${esc(s.name)}"></label><label>Couleur<input name="col" type="color" style="padding:4px" value="${/^#[0-9a-f]{6}$/i.test(s.col)?s.col:'#888888'}"></label>
+    <label class="w">Matière<select name="mat">${matOpts(s.mat)}</select><span data-matinfo>${matInfo(s.mat)}</span></label>
     <label>Prix de la bobine (€)<input name="eur" type="number" step="0.01" min="0" max="10000" required value="${+s.eur||0}"></label><label>Filament neuf (g)<input name="net" type="number" step="1" min="1" max="20000" required value="${+s.net||1000}"></label>
     <p class="note">Le poids restant ne change pas : pour le corriger, pesez la bobine. Les coûts déjà dans l'historique sont conservés.</p>`,
-    save:d=>{const name=d.get('name').trim();if(!name){toast('Donnez un nom à la bobine');return false}put('spools',{...by('spools',s.id),name,col:d.get('col'),eur:+d.get('eur'),net:+d.get('net')});toast('Bobine modifiée')}});
+    save:d=>{const name=d.get('name').trim();if(!name)return['name','À remplir'];put('spools',{...by('spools',s.id),name,mat:d.get('mat'),col:d.get('col'),eur:+d.get('eur'),net:+d.get('net')});toast('Bobine modifiée')}});
 }
 function editTags(f){
   const used=[...new Set(S.files.flatMap(x=>x.tags||[]))].filter(t=>t!=='sans aperçu').slice(0,12);
@@ -791,12 +848,23 @@ function editTags(f){
     ${used.length?`<div class="w">${used.map(t=>`<button class="tag" type="button" data-tag="${esc(t)}">+ ${esc(t)}</button>`).join('')}</div>`:''}<p class="note">Avec une matière comme PETG, PrintHub choisit la bonne bobine pour l'estimation.</p>`,
     save:d=>{const l=[];for(const t of d.get('tags').split(',').map(x=>x.trim().slice(0,30)))if(t&&!l.some(x=>x.toLowerCase()===t.toLowerCase()))l.push(t);put('files',{...by('files',f.id),tags:l.slice(0,10)});toast('Tags enregistrés')}});
 }
+$('#edb').addEventListener('input',e=>{const x=$('#edb [data-matinfo]');if(e.target.name==='mat'&&x)x.textContent=matInfo(e.target.value);
+  if(e.target.name==='res')for(const l of document.querySelectorAll('#edb [data-ko]'))l.hidden=e.target.value==='1'});
 $('#edb').addEventListener('click',e=>{const b=e.target.closest('[data-tag]');if(!b)return;const i=$('#edb [name=tags]');i.value=[...i.value.split(',').map(x=>x.trim()).filter(Boolean),b.dataset.tag].join(', ');i.focus()});
 const WHY=['Décollée du plateau','Filament emmêlé ou terminé','Buse bouchée','Couches décalées','Mauvaise qualité','Arrêtée par moi','Autre'];
+const failF=p=>`<label data-ko>Arrêtée à (%)<input name="pct" type="number" min="0" max="100" step="1" required value="${Math.floor(jobPct(p))}"></label><label data-ko>Raison<select name="why"><option value="">Non précisée</option>${WHY.map(w=>`<option>${w}</option>`).join('')}</select></label>`;
+const koPct=d=>Math.min(100,Math.max(0,Math.floor(+d.get('pct'))));
+function askStop(p){ // impression pas encore finie : on demande, au lieu de tout enregistrer en un clic
+  const l=liveJob(p),dir=l&&l.k==='direct';
+  edit({title:'Arrêter le suivi',ok:'Enregistrer dans l\'historique',html:`<p class="w ${dir?'al':'lk'}" style="margin:0">${dir?`L'imprimante travaille encore : ${num(Math.floor(l.pct))} %. Le suivi s'arrête dans PrintHub, pas sur l'imprimante.`:`Selon la durée estimée, l'impression en est à ${num(Math.floor(jobPct(p)))} %.`}</p>
+    <label class="w">Résultat<select name="res"><option value="0">Arrêtée ou échouée</option><option value="1">Terminée et réussie</option></select></label>${failF(p)}
+    <p class="note" data-ko>Le filament non utilisé est remis sur la bobine.</p>`,
+    save:d=>{const q=by('printers',p.id);if(!q||!q.job)return;if(d.get('res')==='1')endJob(q,true);else endJob(q,false,koPct(d),d.get('why'))}});
+}
 function askFail(p){
-  edit({title:'Impression échouée',ok:'Enregistrer l\'échec',html:`<label>Arrêtée à (%)<input name="pct" type="number" min="0" max="100" step="1" required value="${Math.floor(jobPct(p))}"></label><label>Raison<select name="why"><option value="">Non précisée</option>${WHY.map(w=>`<option>${w}</option>`).join('')}</select></label>
+  edit({title:'Impression échouée',ok:'Enregistrer l\'échec',html:`${failF(p)}
     <p class="note">Le filament non utilisé est remis sur la bobine.</p>`,
-    save:d=>{const q=by('printers',p.id);if(q&&q.job)endJob(q,false,Math.min(100,Math.max(0,Math.floor(+d.get('pct')))),d.get('why'))}});
+    save:d=>{const q=by('printers',p.id);if(q&&q.job)endJob(q,false,koPct(d),d.get('why'))}});
 }
 
 /* ---------- Tableau de bord ---------- */
@@ -825,7 +893,8 @@ const alertsOf=m=>m&&m.alertes&&m.alertes.length?`<p class="al">⚠ ${m.alertes.
 const deg=a=>Array.isArray(a)&&a[0]!=null?`${num(a[0])} °C${a[1]?` / ${num(a[1])}`:''}`:'—';
 const cell=(k,v)=>`<div><span>${k}</span><strong>${v}</strong></div>`;
 function drawPrinters(){
-  if(!S.printers.length){setHtml($('#printers'),`<div class="empty"><b>Aucune imprimante</b>Ajoutez votre imprimante avec le formulaire ci-dessous.</div>`);return}
+  $('#nolive').hidden=!!liveM()||!S.printers.length;$('#prnew').hidden=!S.printers.length;
+  if(!S.printers.length){setHtml($('#printers'),`<div class="empty"><b>Aucune imprimante</b>Ajoutez-la pour suivre vos impressions.<div class="btns"><button class="act" data-newp>Ajouter une imprimante</button></div></div>`);return}
   const lp=liveP();
   setHtml($('#printers'),S.printers.map(p=>{
     const j=p.job,sp=by('spools',j?j.spool:p.spool),f=j&&by('files',j.f),q=qSort(S.queue.filter(x=>x.p===p.id));
@@ -840,58 +909,57 @@ function drawPrinters(){
       const el=dir&&m.ecoule!=null?m.ecoule/60:over?l.dur:j.min*pct/100,left=dir?m.reste!=null?m.reste/60:null:j.min-el;
       const t=over?{terminee:'Impression terminée',arretee:`Arrêtée à ${num(pct)} %`,inconnue:'Impression plus en cours'}[l.fin]:done?'Vérifiez la pièce':left==null?'Fin inconnue':'Fin prévue '+clock(left);
       const lay=dir&&m.couches?` · couche ${num(m.couche)} / ${num(m.couches)}`:f&&f.L&&!over?` · couche ≈ ${Math.round(f.L*pct/100)} / ${f.L}`:'';
-      body=`<div class="run">${ring(pct,dir?'en direct':done?over?'à la fin':'durée écoulée':'progression')}<div><div class="now">${pic(f,j.name)}<div><small>${over?'Selon l\'imprimante':done?'Durée estimée écoulée':l&&l.k==='wait'?'Notée dans PrintHub':'Impression en cours'}</small><b>${esc(j.name)}</b>
+      body=`<div class="run">${ring(pct,dir?'en direct':done?over?'à la fin':'durée écoulée':'progression',over&&l.fin==='arretee'?'lo':done?'g':'')}<div><div class="now">${pic(f,j.name)}<div><small>${over?'Selon l\'imprimante':done?'Durée estimée écoulée':l&&l.k==='wait'?'Notée dans PrintHub':'Impression en cours'}</small><b>${esc(j.name)}</b>
         <small>Lancée à ${hm(j.start)}${lay}</small></div></div>
         <div class="fin">${t}<small>${over?'Réussie ou échouée ? Indiquez-le ci-dessous':done?'La durée estimée est atteinte':dir?'Selon l\'imprimante':'Heure de fin estimée (24 h)'}</small></div></div></div>
-      <div class="bar ${over&&l.fin==='arretee'?'lo':done?'g':''}"><b style="width:${pct}%"></b></div>
       <div class="kv">${cell('Écoulé',fmt(el))}${cell('Restant',over?'—':left==null?'—':fmt(left))}${cell('Filament',`${num(j.g*pct/100,1)} / ${num(j.g,1)} g`)}
         ${m?cell('Buse',deg(m.buse))+cell('Plateau',deg(m.plateau)):cell('Buse (consigne)',tn+(tn==='—'?'':' °C'))+cell('Plateau (consigne)',tb+(tb==='—'?'':' °C'))}
         ${cell('Coût',eur(cost(j.g,j.min,sp)))}</div>
       ${l&&l.k==='wait'?'<p class="lk">L\'imprimante n\'imprime pas en ce moment. Si ce n\'est pas fait, lancez l\'impression depuis Elegoo Slicer ou sur son écran.</p>':''}
       ${l&&l.k==='other'?`<p class="lk">L'imprimante travaille sur « ${esc(m.fichier||'fichier sans nom')} »${active(m)?` (${num(m.pct)} %)`:''}. ${active(m)?`<button class="link" data-link="${esc(p.id)}">C'est cette impression</button>`:''}</p>`:''}`;
-      btn=`<div class="btns"><button class="act okb" data-end="${esc(p.id)}" data-ok="1">Terminée</button><button class="ghost" data-end="${esc(p.id)}" data-ok="0">Échouée</button></div>`;
+      btn=over||(!dir&&pct>=90)?`<div class="btns"><button class="act okb" data-end="${esc(p.id)}" data-ok="1">Terminée</button><button class="ghost" data-end="${esc(p.id)}" data-ok="0">Échouée</button></div>`:`<button class="ghost" data-stop="${esc(p.id)}">Arrêter le suivi…</button>`;
     }else if(out){
       const o=S.files.find(x=>sameFile(x,m.fichier));
       body=`<div class="run">${ring(Math.min(100,Math.max(0,+m.pct||0)),'en direct')}<div><div class="now">${pic(o,m.fichier)}<div><small>Lancée hors de PrintHub</small><b>${esc(m.fichier||'Fichier sans nom')}</b>${m.couches?`<small>couche ${num(m.couche)} / ${num(m.couches)}</small>`:''}</div></div>
         <div class="fin">${m.reste!=null?'Fin prévue '+clock(m.reste/60):'Fin inconnue'}<small>Selon l'imprimante</small></div></div></div>
-      <div class="bar"><b style="width:${Math.min(100,Math.max(0,+m.pct||0))}%"></b></div>
       <div class="kv k4">${cell('Écoulé',m.ecoule!=null?fmt(m.ecoule/60):'—')}${cell('Restant',m.reste!=null?fmt(m.reste/60):'—')}${cell('Buse',deg(m.buse))}${cell('Plateau',deg(m.plateau))}</div>`;
       btn=`<button class="act pri" data-track="${esc(p.id)}">Suivre dans PrintHub</button>`;
     }else{
       const nx=q[0],nf=nx&&by('files',nx.f);
       body=`<div class="now">${nx?pic(nf,nx.name):'<span class="ph"></span>'}<div><small>${nx?'Prochaine dans la file':'Aucune impression'}</small><b>${nx?esc(nx.name):'Machine disponible'}</b>
-        <small>${nx?esc((by('spools',nx.spool)||{}).name||''):'File d\'attente vide'}${m?` · buse ${deg(m.buse)} · plateau ${deg(m.plateau)}`:''}</small></div></div>`;
-      btn=nx?`<button class="act pri" data-next="${esc(nx.id)}">Lancer</button>`:`<button class="ghost" data-start="${esc(p.id)}">Nouvelle impression</button>`;
+        <small>${nx?esc((by('spools',nx.spool)||{}).name||''):'File d\'attente vide'}${q.length>1?` · ${q.length} en attente`:''}${m?` · buse ${deg(m.buse)} · plateau ${deg(m.plateau)}`:''}</small></div></div>`;
+      btn=nx?`<button class="act pri" data-next="${esc(nx.id)}">Suivre cette impression</button>`:`<button class="ghost" data-start="${esc(p.id)}">Nouvelle impression</button>`;
     }
+    if((j||out)&&q.length)body+=`<p class="nxt"><span>Ensuite : <b>${esc(q[0].name)}</b> · ${q.length} en attente</span><button class="link" type="button" data-go="impressions">Voir la file</button></p>`;
     const prints=S.history.filter(h=>h.p===p.id),hrs=prints.reduce((a,h)=>a+h.min,0)/60;
     const mt=p.maint?`entretien le ${new Date(p.maint).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}`:'entretien non noté';
-    return `<article class="card pr"><header><div><h3>${esc(p.name)}</h3><div class="spec">${spec}</div></div><span class="st ${st[0]}">${esc(st[1])}</span></header>
+    return `<article class="card pr"><header><div><h2>${esc(p.name)}</h2><div class="spec">${spec}</div></div><span class="st ${st[0]}">${esc(st[1])}</span></header>
     ${alertsOf(m)}${isL&&!m&&live!==null?`<p class="lk">${esc(live?live.message:'Le programme du Mac ne répond plus : relancez « Lancer PrintHub ».')}</p>`:''}${body}
     <div class="foot"><span>${prints.length} impression${prints.length>1?'s':''} · ${num(hrs)} h · ${mt} <button class="ghost sm" data-maint="${esc(p.id)}">Entretien fait</button> <button class="ghost sm" data-edit="${esc(p.id)}">Modifier</button></span>${btn}</div></article>`}).join(''));
 }
 function endJob(p,ok,pf,why){
   if(!canWrite())return;
   const j=p.job,lj=liveJob(p),dur=lj&&lj.k==='over'&&lj.dur||j.dur,s=by('spools',j.spool),pct=ok?100:pf??Math.floor(jobPct(p)),used=j.g*pct/100;
-  if(s)put('spools',{...s,g:Math.max(0,s.g+(j.g-used)),since:(s.since||0)+(j.g-used)}); // tout le poids avait été réservé au lancement
-  put('history',{id:nid(),at:Date.now(),f:j.f,name:j.name,p:p.id,pname:p.name,spool:j.spool,sname:s?s.name:'',ok,pct,...(why?{why}:{}),g:used,min:j.live&&dur>0?dur:Math.min(j.min,(Date.now()-j.start)/6e4),cost:cost(used,j.min*pct/100,s)});
-  put('printers',{...p,job:null});
-  drawAll();toast(ok?'Réussite enregistrée dans l\'historique':`Échec enregistré à ${pct} % (${num(used,1)} g consommés)`);
+  withUndo(ok?`${j.name} : réussite enregistrée`:`${j.name} : échec enregistré à ${pct} % (${num(used,1)} g consommés)`,()=>{
+    if(s)put('spools',{...s,g:Math.max(0,s.g+(j.g-used)),since:(s.since||0)+(j.g-used)}); // tout le poids avait été réservé au lancement
+    put('history',{id:nid(),at:Date.now(),f:j.f,name:j.name,p:p.id,pname:p.name,spool:j.spool,sname:s?s.name:'',ok,pct,...(why?{why}:{}),g:used,min:j.live&&dur>0?dur:Math.min(j.min,(Date.now()-j.start)/6e4),cost:cost(used,j.min*pct/100,s)});
+    put('printers',{...p,job:null})});
 }
 $('#printers').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.end){const p=by('printers',b.dataset.end);if(p&&p.job){if(b.dataset.ok==='1')endJob(p,true);else askFail(p)}}
+  if('newp'in b.dataset)newPrinter();
+  if(b.dataset.stop){const p=by('printers',b.dataset.stop);if(p&&p.job)askStop(p)}
   if(b.dataset.edit)editPrinter(by('printers',b.dataset.edit));
   if(b.dataset.link&&canWrite()){const p=by('printers',b.dataset.link),m=liveM();if(p&&p.job&&active(m)){put('printers',{...p,job:{...p.job,live:true,task:m.tache||'',pct:+m.pct||0,dur:m.ecoule!=null?m.ecoule/60:null}});drawPrinters()}}
   if(b.dataset.track){const m=liveM(),f=m&&S.files.find(x=>sameFile(x,m.fichier));
-    if(!f){show('fichiers');toast('Ajoutez d\'abord le G-code de cette impression à la bibliothèque');return}
-    show('impressions');$('#pf').value=f.id;$('#pp').value=b.dataset.track;update();window.scrollTo(0,0);toast('Choisissez la bobine, puis cliquez sur « Lancer maintenant »')}
-  if(b.dataset.next){const q=by('queue',b.dataset.next),f=q&&by('files',q.f),p=q&&by('printers',q.p);if(!f||!p){toast('Fichier ou imprimante introuvable');return}
-    if(launch(p,f,q.spool,q.infill,q.walls)){del('queue',q.id);drawAll()}}
+    if(!f){show('fichiers');oops('Ajoutez d\'abord le G-code de cette impression à la bibliothèque');return}
+    show('impressions');$('#pf').value=f.id;$('#pp').value=b.dataset.track;update();window.scrollTo(0,0);toast('Choisissez la bobine, puis cliquez sur « Suivre cette impression »')}
+  if(b.dataset.next){const q=by('queue',b.dataset.next),f=q&&by('files',q.f),p=q&&by('printers',q.p);if(!f||!p){oops('Fichier ou imprimante introuvable');return}
+    launch(p,f,q.spool,q.infill,q.walls,q.id)}
   if(b.dataset.start){show('impressions');$('#pp').value=b.dataset.start;update()}
-  if(b.dataset.maint&&canWrite()){const p=by('printers',b.dataset.maint);put('printers',{...p,maint:Date.now()});drawAll();toast('Entretien noté')}
+  if(b.dataset.maint&&canWrite()){const p=by('printers',b.dataset.maint);withUndo('Entretien noté',()=>{put('printers',{...p,maint:Date.now()})})}
 });
-$('#addpr').addEventListener('submit',e=>{e.preventDefault();if(!canWrite())return;
-  put('printers',{id:nid(),name:$('#prn').value.trim(),noz:+$('#prz').value,maint:null,spool:null,job:null});e.target.reset();drawAll();toast('Imprimante ajoutée')});
 let day=new Date().toDateString();
 setInterval(()=>{if(!$('#tableau').hidden)drawPrinters();const d=new Date().toDateString();if(d!==day){day=d;drawToday();drawOverview();drawBk()}},20000);
 
@@ -900,7 +968,7 @@ function drawLive(d){ // carte à part seulement si on ne sait pas quelle imprim
   live=d||false;trackLive();drawPrinters();
   if(liveP()||!ready){setHtml($('#live'),'');return}
   const m=liveM(),on=active(m),pct=on?Math.min(100,Math.max(0,+m.pct||0)):0;
-  setHtml($('#live'),`<article class="card pr" style="margin-bottom:16px"><header><div><h3>En direct</h3><div class="spec">${esc(m&&live.modele||'Imprimante')} · lecture seule</div></div><span class="st ${on?'run':'idle'}">${esc(m?m.libelle:'Non connectée')}</span></header>${alertsOf(m)}
+  setHtml($('#live'),`<article class="card pr" style="margin-bottom:16px"><header><div><h2>En direct</h2><div class="spec">${esc(m&&live.modele||'Imprimante')} · lecture seule</div></div><span class="st ${on?'run':'idle'}">${esc(m?m.libelle:'Non connectée')}</span></header>${alertsOf(m)}
     ${m?`${on?`<p class="lk">${esc(m.fichier||'Fichier sans nom')} · ${num(pct)} %</p><div class="bar"><b style="width:${pct}%"></b></div>`:''}<div class="kv k4">${cell('Buse',deg(m.buse))}${cell('Plateau',deg(m.plateau))}</div>`:`<p class="lk">${esc(live?live.message:'Le programme du Mac ne répond plus : relancez « Lancer PrintHub ».')}</p>`}
     ${S.printers.length?'<p class="lk">Plusieurs imprimantes : indiquez laquelle est suivie en direct avec son bouton « Modifier ».</p>':''}</article>`);
 }
@@ -915,26 +983,33 @@ function confirmX(b,id,redraw){ // premier clic : « Sûr ? », second clic dans
   if(pendingDel!==id){pendingDel=id;b.textContent='Sûr ?';setTimeout(()=>{if(pendingDel===id){pendingDel=null;redraw()}},3000);return false}
   pendingDel=null;return true;
 }
+const SORT={added:(a,b)=>(b.added||0)-(a.added||0),name:(a,b)=>a.name.localeCompare(b.name,'fr',{numeric:true}),n:(a,b)=>statsOf(b.id).n-statsOf(a.id).n||SORT.added(a,b),min:(a,b)=>estimate(a,spoolFor(a),20,3).min-estimate(b,spoolFor(b),20,3).min};
 function drawFiles(){
-  const q=$('#q').value.toLowerCase().trim();
+  const q=$('#q').value.toLowerCase().trim(),keep=$('#ftag').value,tags=[...new Set(S.files.flatMap(f=>f.tags||[]))].sort((a,b)=>a.localeCompare(b,'fr'));
+  $('#ftag').innerHTML='<option value="">Tous les tags</option>'+tags.map(t=>`<option>${esc(t)}</option>`).join('');$('#ftag').value=tags.includes(keep)?keep:'';
+  const tg=$('#ftag').value;document.querySelector('.fil').hidden=!S.files.length;
   if(!S.files.length){$('#files').innerHTML=`<div class="empty"><b>Bibliothèque vide</b>Importez un STL, un OBJ, un 3MF ou un G-code d'Elegoo Slicer avec « Ajouter un fichier ».</div>`;return}
-  const list=S.files.filter(f=>!q||f.name.toLowerCase().includes(q)||(f.tags||[]).some(t=>t.toLowerCase().includes(q))).sort((a,b)=>(b.added||0)-(a.added||0));
+  const list=S.files.filter(f=>(!q||f.name.toLowerCase().includes(q)||(f.tags||[]).some(t=>t.toLowerCase().includes(q)))&&(!tg||(f.tags||[]).includes(tg))).sort(SORT[$('#fsort').value]||SORT.added);
   $('#files').innerHTML=list.length?list.map(f=>{const e=estimate(f,spoolFor(f),20,3),st=statsOf(f.id);
     return `<div class="file"><button class="thumb" data-view="${esc(f.id)}" aria-label="Aperçu de ${esc(f.name)}">${pic(f)}</button>
     <div><h3>${esc(f.name)}</h3><p>v${f.ver||1} · ${fmt(e.min)} · ${num(e.g,1)} g (${e.how})${f.L?` · ${f.L} couches`:''}</p>
     <div>${f.len||f.g?'<span class="tag ex">G-code</span>':''}${(f.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
     <div class="hist">${st.n?`Imprimé <b>${st.n} fois</b> · <b>${st.ok}</b> réussie${st.ok>1?'s':''} · dernière le ${dateFr(st.last.at)}`:'Jamais imprimé'}</div></div>
-    <div class="btns"><button class="act pri" data-plan="${esc(f.id)}">Imprimer</button>${st.n?`<button class="ghost" data-hist="${esc(f.id)}">Historique</button>`:''}<button class="ghost" data-tags="${esc(f.id)}" aria-label="Tags de ${esc(f.name)}">Tags</button><button class="x" data-delf="${esc(f.id)}" aria-label="Supprimer ${esc(f.name)}">×</button></div></div>`}).join(''):'<p class="note">Aucun fichier ne correspond.</p>';
+    <div class="btns"><button class="act pri" data-plan="${esc(f.id)}">Imprimer</button><details class="menu"><summary aria-label="Autres actions pour ${esc(f.name)}" title="Autres actions">⋯</summary><div>${st.n?`<button type="button" data-hist="${esc(f.id)}">Voir l'historique</button>`:''}<button type="button" data-tags="${esc(f.id)}">Modifier les tags</button><button type="button" class="dng" data-delf="${esc(f.id)}">Supprimer</button></div></details></div></div>`}).join(''):'<p class="note">Aucun fichier ne correspond.</p>';
 }
+const closeMenus=x=>document.querySelectorAll('.menu[open]').forEach(d=>{if(d!==x)d.open=false});
+addEventListener('click',e=>closeMenus(e.target.closest('.menu')));
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;const d=document.querySelector('.menu[open]');if(d){d.open=false;d.querySelector('summary').focus()}});
+for(const i of['#ftag','#fsort'])$(i).addEventListener('input',drawFiles);
 $('#q').addEventListener('input',drawFiles);
 $('#files').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.plan){show('impressions');$('#pf').value=b.dataset.plan;update();window.scrollTo(0,0)}
   if(b.dataset.view)openView(by('files',b.dataset.view));
-  if(b.dataset.tags)editTags(by('files',b.dataset.tags));
-  if(b.dataset.hist){show('impressions');hMax=15;drawHistory();$('#hf').value=b.dataset.hist;drawHistory();$('#histo').scrollIntoView()}
+  if(b.dataset.tags){closeMenus();editTags(by('files',b.dataset.tags))}
+  if(b.dataset.hist){closeMenus();show('historique');hMax=15;$('#hr').value='';drawHistory();$('#hf').value=b.dataset.hist;drawHistory()}
   if(b.dataset.delf&&canWrite()){const f=by('files',b.dataset.delf);if(!confirmX(b,f.id,drawFiles))return;
-    del('files',f.id);drawAll();toast(`${f.name} supprimé (l'historique est conservé)`)}
+    withUndo(`${f.name} supprimé (l'historique est conservé)`,()=>{del('files',f.id)})}
 });
 async function addFile(file){
   if(file.name!==file.name.normalize('NFC'))file=new File([file],file.name.normalize('NFC'),{lastModified:file.lastModified});
@@ -943,7 +1018,7 @@ async function addFile(file){
     if(ext==='3mf'){const z=await read3mf(file);if(z.gcode)return addFile(z.gcode);var m3=z.obj}
     if(['gcode','gco','g'].includes(ext)){
       const g=parseGcode(await file.text());
-      if(!g.len&&!g.g){toast(`Aucun poids trouvé dans ${file.name}`);return false}
+      if(!g.len&&!g.g){oops(`Aucun poids trouvé dans ${file.name}`);return false}
       const img=g.img?await imgSmall(g.img):null;
       const mdl=modelFor(file.name);
       const same=S.files.find(f=>f.name===file.name);
@@ -964,7 +1039,7 @@ async function addFile(file){
     else if(!(row.tags||[]).includes('sans aperçu'))row.tags=[...(row.tags||[]),'sans aperçu'];
     put('files',row);toast(orph?`Modèle associé au G-code ${orph.gfile||orph.name}`:old?`${file.name} : version ${row.ver} enregistrée`:'Modèle ajouté à la bibliothèque');
     return true;
-  }catch(err){toast(`Impossible de lire ${file.name}`);return false}
+  }catch(err){oops(`Impossible de lire ${file.name}`);return false}
 }
 const modelsFirst=(a,b)=>isG(a.name)-isG(b.name); // le modèle avant son G-code, pour les associer
 $('#up').addEventListener('change',async e=>{
@@ -978,7 +1053,7 @@ addEventListener('dragenter',e=>{if(hasF(e)){dragN++;$('#drop').hidden=false}});
 addEventListener('dragleave',e=>{if(hasF(e)&&--dragN<=0)dropOff()});
 addEventListener('dragover',e=>{if(hasF(e))e.preventDefault()});
 addEventListener('drop',async e=>{if(!hasF(e))return;e.preventDefault();dropOff();if(!canWrite())return;
-  const l=[...e.dataTransfer.files].filter(f=>/\.(stl|obj|3mf|gcode|gco|g)$/i.test(f.name)).sort(modelsFirst);if(!l.length){toast('PrintHub lit les STL, OBJ, 3MF et G-code');return}
+  const l=[...e.dataTransfer.files].filter(f=>/\.(stl|obj|3mf|gcode|gco|g)$/i.test(f.name)).sort(modelsFirst);if(!l.length){oops('PrintHub lit les STL, OBJ, 3MF et G-code');return}
   document.querySelectorAll('dialog[open]').forEach(d=>d.close());show('fichiers');
   for(const f of l)if(await addFile(f))dlMark(dlKey(f.name.normalize('NFC'),f.size,f.lastModified));drawAll();drawDl()});
 
@@ -1008,7 +1083,7 @@ $('#dl').addEventListener('click',async e=>{
     for(const{d}of todo)try{
       const r=await fetch('/api/telechargements/'+d.id);if(!r.ok)throw 0;
       if(await addFile(new File([await r.blob()],d.nom,{lastModified:d.modifie})))ok++;done(d);
-    }catch(x){toast(`${d.nom} n'est plus dans Téléchargements`)}
+    }catch(x){oops(`${d.nom} n'est plus dans Téléchargements`)}
     dlBusy=false;dlHtml='';drawAll();if(ok>1)toast(`${ok} fichiers ajoutés à la bibliothèque`);
   }
   drawDl();
@@ -1095,7 +1170,8 @@ function fillForm(){
 function update(){
   const f=by('files',$('#pf').value),s=by('spools',$('#ps').value),p=by('printers',$('#pp').value);
   const miss=!S.files.length?'Importez d\'abord un modèle dans la Bibliothèque.':!S.printers.length?'Ajoutez votre imprimante sur le Tableau de bord.':!S.spools.length?'Ajoutez une bobine dans l\'onglet Filament.':'';
-  $('#go').disabled=$('#queue').disabled=!!miss;
+  const bz=!miss&&p&&p.job;$('#go').disabled=$('#queue').disabled=!!miss;$('#go').hidden=!!bz;$('#queue').classList.toggle('pri',!!bz);
+  $('#ghint').textContent=miss?'':bz?`${p.name} est occupée : ajoutez cette impression à la file, vous la suivrez ensuite depuis le tableau de bord.`:'PrintHub suit l\'impression et le filament, il ne démarre pas l\'imprimante : lancez-la depuis Elegoo Slicer ou sur son écran.';
   if(miss||!f||!s||!p){$('#est').innerHTML='';$('#chk').className='chk warn';$('#chk').textContent=miss;return false}
   const e=estimate(f,s,+$('#pi').value,+$('#pw').value);
   $('#lin').hidden=$('#lwa').hidden=!!(f.len||(f.g&&!f.vol));
@@ -1109,35 +1185,36 @@ function update(){
   return ok;
 }
 ['#pf','#ps','#pp','#pi','#pw'].forEach(id=>$(id).addEventListener('input',update));
-function launch(p,f,sid,infill,walls){
+function launch(p,f,sid,infill,walls,qid){
   if(!canWrite())return false;
-  const s=by('spools',sid);if(!s){toast('Bobine introuvable');return false}
-  if(p.job){toast(`${p.name} est occupée : terminez d'abord l'impression en cours`);return false}
+  const s=by('spools',sid);if(!s){oops('Bobine introuvable');return false}
+  if(p.job){oops(`${p.name} est occupée : terminez d'abord l'impression en cours`);return false}
   const e=estimate(f,s,infill,walls);
-  if(s.g<e.g){toast(`Pas assez de filament sur ${s.name}`);return false}
+  if(s.g<e.g){oops(`Pas assez de filament sur ${s.name} : il reste ${num(s.g)} g, il en faut ${num(e.g,1)}`);return false}
+  withUndo(`Suivi démarré sur ${p.name}`,()=>{
+  if(qid)del('queue',qid);
   put('spools',{...s,g:s.g-e.g,since:(s.since||0)-e.g});
-  put('printers',{...p,spool:s.id,job:{f:f.id,name:f.name,g:e.g,min:e.min,spool:s.id,start:Date.now()-(p===liveP()&&active(liveM())&&sameFile(f,liveM().fichier)?(liveM().ecoule||0)*1e3:0)}});
-  drawAll();show('tableau');toast(`Impression lancée sur ${p.name}`);return true;
+  put('printers',{...p,spool:s.id,job:{f:f.id,name:f.name,g:e.g,min:e.min,spool:s.id,start:Date.now()-(p===liveP()&&active(liveM())&&sameFile(f,liveM().fichier)?(liveM().ecoule||0)*1e3:0)}})});
+  show('tableau');return true;
 }
 $('#go').addEventListener('click',()=>{
-  if(!update()){toast('Vérifiez le message sous les estimations');return}
+  if(!update()){$('#ps').focus();return}
   launch(by('printers',$('#pp').value),by('files',$('#pf').value),$('#ps').value,+$('#pi').value,+$('#pw').value);
 });
 $('#queue').addEventListener('click',()=>{
-  if(!canWrite()||!update())return;
+  if(!canWrite())return;if(!update()){$('#ps').focus();return}
   const f=by('files',$('#pf').value);
-  put('queue',{id:nid(),at:Date.now(),f:f.id,name:f.name,p:$('#pp').value,spool:$('#ps').value,infill:+$('#pi').value,walls:+$('#pw').value});
-  drawAll();toast('Ajoutée à la file d\'attente');
+  withUndo('Ajoutée à la file d\'attente',()=>{put('queue',{id:nid(),at:Date.now(),f:f.id,name:f.name,p:$('#pp').value,spool:$('#ps').value,infill:+$('#pi').value,walls:+$('#pw').value})});
 });
 function drawQueue(){
-  const q=qSort(S.queue);$('#qwrap').hidden=!q.length;
-  $('#qlist').innerHTML=q.map((x,i)=>`<div class="he">${pic(by('files',x.f),x.name)}<div><b>${esc(x.name)}</b><small>${esc((by('printers',x.p)||{}).name||'?')} · ${esc((by('spools',x.spool)||{}).name||'?')} · ajoutée le ${dateFr(x.at)}</small></div>
+  const q=qSort(S.queue);
+  $('#qlist').innerHTML=!q.length?'<div class="empty"><b>File vide</b>Préparez vos prochaines impressions avec « Ajouter à la file ».</div>':q.map((x,i)=>`<div class="he">${pic(by('files',x.f),x.name)}<div><b>${esc(x.name)}</b><small>${esc((by('printers',x.p)||{}).name||'?')} · ${esc((by('spools',x.spool)||{}).name||'?')} · ajoutée le ${dateFr(x.at)}</small></div>
     <div class="r">${q.length>1?`<button class="x" data-up="${esc(x.id)}" aria-label="Monter ${esc(x.name)}"${i?'':' disabled'}>↑</button><button class="x" data-down="${esc(x.id)}" aria-label="Descendre ${esc(x.name)}"${i<q.length-1?'':' disabled'}>↓</button>`:''}<button class="x" data-delq="${esc(x.id)}" aria-label="Retirer de la file">×</button></div></div>`).join('');
 }
 $('#qlist').addEventListener('click',e=>{const v=e.target.closest('[data-up],[data-down]');if(!v||!canWrite())return;
   const q=qSort(S.queue),up='up'in v.dataset,i=q.findIndex(x=>x.id===(v.dataset.up||v.dataset.down)),k=i+(up?-1:1);if(i<0||k<0||k>=q.length)return;[q[i],q[k]]=[q[k],q[i]];
   q.forEach((x,n)=>{if(x.rank!==n+1)put('queue',{...x,rank:n+1})});drawAll();const b=$(`#qlist [data-${up?'up':'down'}="${CSS.escape(q[k].id)}"]`);if(b)(b.disabled?b.parentNode.querySelector('button:not(:disabled)'):b).focus()});
-$('#qlist').addEventListener('click',e=>{const b=e.target.closest('[data-delq]');if(b&&canWrite()){del('queue',b.dataset.delq);drawAll()}});
+$('#qlist').addEventListener('click',e=>{const b=e.target.closest('[data-delq]');if(b&&canWrite())withUndo('Retirée de la file d\'attente',()=>{del('queue',b.dataset.delq)})});
 
 /* ---------- Historique ---------- */
 function drawHistory(){
@@ -1160,8 +1237,8 @@ function drawHistory(){
 $('#hlist').addEventListener('click',e=>{
   if(e.target.id==='hmore'){hMax+=15;drawHistory();return}
   const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.re){$('#pf').value=b.dataset.re;if(by('spools',b.dataset.s))$('#ps').value=b.dataset.s;if(by('printers',b.dataset.p))$('#pp').value=b.dataset.p;update();window.scrollTo({top:0,behavior:'smooth'})}
-  if(b.dataset.delh&&canWrite()){if(!confirmX(b,b.dataset.delh,drawHistory))return;del('history',b.dataset.delh);drawAll();toast('Entrée supprimée de l\'historique')}
+  if(b.dataset.re){show('impressions');$('#pf').value=b.dataset.re;if(by('spools',b.dataset.s))$('#ps').value=b.dataset.s;if(by('printers',b.dataset.p))$('#pp').value=b.dataset.p;update()}
+  if(b.dataset.delh&&canWrite()){if(!confirmX(b,b.dataset.delh,drawHistory))return;const id=b.dataset.delh;withUndo('Entrée supprimée de l\'historique',()=>{del('history',id)})}
 });
 
 /* ---------- Résumé par période ---------- */
@@ -1180,9 +1257,9 @@ function drawSummary(){
   for(const h of list){const d=new Date(h.at),m=months.find(x=>x.k===d.getFullYear()*12+d.getMonth());if(m)m.g+=h.g}
   if(months.length>1&&!months[0].g)months.shift();
   const mx=Math.max(1,...months.map(m=>m.g));
-  $('#smonths').innerHTML=months.map(m=>`<div><span>${m.l}</span><span><i style="width:${m.g/mx*100}%"></i></span><span>${wt(m.g)}</span></div>`).join('');
+  $('#smonths').innerHTML=months.map(m=>`<div><span>${m.l}</span><span><i style="width:${m.g/mx*100}%"></i></span><span>${num(m.g)} g</span></div>`).join('');
   $('#stable').innerHTML=`<thead><tr><th>Objet</th><th class="n">Impressions</th><th class="n">Réussies</th><th class="n">Filament</th><th class="n">Temps</th><th class="n">Coût</th><th>Dernière</th></tr></thead>
-  <tbody>${rows.map(o=>`<tr><td><span class="o">${pic(by('files',o.f),o.name)}${esc(o.name)}</span></td><td class="n">${o.n}</td><td class="n">${o.ok} (${Math.round(o.ok/o.n*100)} %)</td><td class="n">${num(o.g)} g<em>${kg(o.g)}</em></td><td class="n">${fmt(o.min)}</td><td class="n">${eur(o.c)}</td><td>${new Date(o.last).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}</td></tr>`).join('')||'<tr><td colspan="7">Aucune impression sur cette période.</td></tr>'}</tbody>
+  <tbody>${rows.map(o=>`<tr><td><span class="o">${pic(by('files',o.f),o.name)}${esc(o.name)}</span></td><td class="n">${o.n}</td><td class="n">${o.ok} (${Math.round(o.ok/o.n*100)} %)</td><td class="n">${num(o.g)} g</td><td class="n">${fmt(o.min)}</td><td class="n">${eur(o.c)}</td><td>${new Date(o.last).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}</td></tr>`).join('')||'<tr><td colspan="7">Aucune impression sur cette période.</td></tr>'}</tbody>
   ${rows.length?`<tfoot><tr><td>Total</td><td class="n">${tot.n}</td><td class="n">${tot.ok} (${rate})</td><td class="n">${num(tot.g)} g<em>${kg(tot.g)}</em></td><td class="n">${fmt(tot.min)}</td><td class="n">${eur(tot.c)}</td><td></td></tr></tfoot>`:''}`;
   const wy={};for(const h of list)if(!h.ok&&h.why)wy[h.why]=(wy[h.why]||0)+1;const wt2=Object.entries(wy).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`${k} (${n})`).join(', ');
   $('#swhy').hidden=!wt2;$('#swhy').textContent=wt2?`Raisons des échecs : ${wt2}`:'';
@@ -1192,41 +1269,24 @@ function drawSummary(){
 $('#sumb').addEventListener('click',()=>{drawSummary();$('#sum').showModal()});
 $('#sper').addEventListener('input',drawSummary);
 $('#sx').addEventListener('click',()=>$('#sum').close());
-$('#scopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(sumText);toast('Résumé copié')}catch(e){toast('Copie refusée par le navigateur')}});
+$('#scopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(sumText);toast('Résumé copié')}catch(e){oops('Copie refusée par le navigateur')}});
 
 /* ---------- Filament ---------- */
+const lowOf=s=>s.g<150,stockBar=s=>`<div class="bar ${lowOf(s)?'lo':''}"><b style="width:${Math.min(100,s.g/(s.net||1000)*100)}%"></b></div>`; // même code couleur partout : orange = stock bas
 function drawSpools(){
-  if(!S.spools.length){$('#spools').innerHTML=`<div class="empty"><b>Aucune bobine</b>Ajoutez vos bobines ci-dessous, puis pesez-les pour connaître le poids exact restant.</div>`;return}
-  $('#spools').innerHTML=S.spools.map(s=>{const low=s.g<150,col=/^#[0-9a-f]{6}$/i.test(s.col)?s.col:'#888888';
-    const src=s.weighed?`Pesée le ${dateFr(s.weighed)}${s.since?` · ${num(-s.since)} g consommés depuis`:''}`:'Jamais pesée : calculé depuis une bobine neuve';
+  if(!S.spools.length){$('#spools').innerHTML=`<div class="empty"><b>Aucune bobine</b>Ajoutez vos bobines, puis pesez-les pour connaître le poids exact restant.</div>`;return}
+  $('#spools').innerHTML=S.spools.map(s=>{const low=lowOf(s),col=/^#[0-9a-f]{6}$/i.test(s.col)?s.col:'#888888';
+    const src=s.weighed?`pesée le ${dateFr(s.weighed)}${s.since?` · ${num(-s.since)} g consommés depuis`:''}`:'jamais pesée, calculé depuis une bobine neuve';
     return `<div class="card sp"><div class="hd"><i style="background:${col}"></i><h3>${esc(s.name)}</h3>
-      <div class="spec"><select class="mat" data-mat="${esc(s.id)}" aria-label="Matière de ${esc(s.name)}">${matOpts(s.mat)}</select>${num(dens(s),2)} g/cm³ · ${num(s.dia,2)} mm · ${eur(s.eur)} la bobine</div>
+      <div class="spec">${esc(s.mat)} · ${num(dens(s),2)} g/cm³ · ${num(s.dia,2)} mm · ${eur(s.eur)} la bobine</div>
       <div class="rem ${low?'low':''}">${num(s.g)} g<small> / ${num(s.net)}</small></div><div class="hb"><button class="ghost sm" data-eds="${esc(s.id)}" aria-label="Modifier ${esc(s.name)}">Modifier</button><button class="x" data-dels="${esc(s.id)}" aria-label="Supprimer ${esc(s.name)}">×</button></div></div>
-      <div class="bar ${low?'':'g'}"><b style="width:${Math.min(100,s.g/s.net*100)}%"></b></div>
-      <div class="src">Reste ${wt(s.g)} · ≈ ${num(s.g/gPerM(s),1)} m de fil · ${src}${low?' · <b class="low">stock bas</b>':''}</div>
-      <form data-w="${esc(s.id)}"><label>Poids sur la balance (g)<input type="number" inputmode="decimal" step="0.1" min="0" placeholder="${num(s.g+s.tare)}" required></label>
-      <label>Bobine vide (g)<input type="number" inputmode="decimal" step="1" min="0" value="${+s.tare||0}"></label><button class="act">Peser</button></form></div>`}).join('');
+      ${stockBar(s)}
+      <div class="src"><span>≈ ${num(s.g/gPerM(s),1)} m de fil · ${src}${low?' · <b class="low">stock bas</b>':''}</span><button class="act" data-weigh="${esc(s.id)}" aria-label="Peser ${esc(s.name)}">Peser</button></div></div>`}).join('');
 }
-$('#spools').addEventListener('submit',e=>{
-  e.preventDefault();if(!canWrite())return;
-  const s=by('spools',e.target.dataset.w),[gross,tare]=[...e.target.querySelectorAll('input')].map(x=>+x.value.replace(',','.'));
-  if(!(gross>tare)){toast('Le poids doit dépasser la tare de la bobine vide');return}
-  const g=Math.round((gross-tare)*10)/10;
-  put('spools',{...s,tare,g,weighed:Date.now(),since:0});drawAll();
-  toast(`${s.name} : ${num(g,1)} g (écart de ${num(g-s.g,1)} g avec le calcul)`);
-});
-$('#spools').addEventListener('click',e=>{const d=e.target.closest('[data-eds]');if(d){editSpool(by('spools',d.dataset.eds));return}const b=e.target.closest('[data-dels]');if(!b||!canWrite())return;
-  if(!confirmX(b,b.dataset.dels,drawSpools))return;del('spools',b.dataset.dels);drawAll();toast('Bobine supprimée')});
-$('#am').innerHTML=matOpts();
-$('#spools').addEventListener('change',e=>{const b=e.target.closest('[data-mat]');if(!b)return;
-  const s=by('spools',b.dataset.mat);if(!s||!canWrite()){drawSpools();return}
-  put('spools',{...s,mat:b.value});drawAll();toast(`${s.name} : ${b.value}`)});
-$('#addsp').addEventListener('submit',e=>{
-  e.preventDefault();if(!canWrite())return;
-  const net=+$('#ag').value;
-  put('spools',{id:nid(),name:$('#an').value.trim(),mat:$('#am').value,col:$('#ac').value,dia:1.75,net,tare:+$('#at').value,eur:+$('#ae').value||0,g:net,weighed:null,since:0});
-  e.target.reset();drawAll();toast('Bobine ajoutée');
-});
+$('#spools').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.eds)editSpool(by('spools',b.dataset.eds));
+  if(b.dataset.weigh)weigh(by('spools',b.dataset.weigh));
+  if(b.dataset.dels&&canWrite()){const s=by('spools',b.dataset.dels);if(!confirmX(b,s.id,drawSpools))return;withUndo(`${s.name} supprimée`,()=>{del('spools',s.id)})}});
 
 /* ---------- Vue d'ensemble (calculée sur l'historique et le stock réels) ---------- */
 function drawOverview(){
@@ -1234,25 +1294,26 @@ function drawOverview(){
   const cur=S.history.filter(h=>h.at>=m0),prev=S.history.filter(h=>h.at>=m1&&h.at<m0);
   const sum=(l,k)=>l.reduce((a,h)=>a+(h[k]||0),0),hrs=m=>m>0?fmt(m):'0 h',ok=cur.filter(h=>h.ok).length;
   const mon=now.toLocaleDateString('fr-FR',{month:'long'}),g=sum(cur,'g');
-  $('#kpis').innerHTML=[['n','Impressions ce mois',cur.length,`${ok} réussie${ok>1?'s':''} en ${mon}`,prev.length],
-    ['g','Filament consommé',`${num(g)} g<em>${kg(g)}</em>`,`en ${mon}`,wt(sum(prev,'g'))],
-    ['c','Coût des impressions',eur(sum(cur,'cost')),`filament et électricité, ${mon}`,eur(sum(prev,'cost'))],
-    ['t','Temps machine',hrs(sum(cur,'min')),`en ${mon}`,hrs(sum(prev,'min'))]]
-    .map(([i,k,v,n,p])=>`<div class="kpi"><span><i><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[i]}</svg></i>${k}</span><strong>${v}</strong><small>${n} · mois précédent : ${p}</small></div>`).join('');
+  const pm=new Date(m1).toLocaleDateString('fr-FR',{month:'long'});
+  $('#kpis').innerHTML=[['n','Impressions en '+mon,cur.length,`${ok} réussie${ok>1?'s':''} · ${prev.length} en ${pm}`],
+    ['g','Filament en '+mon,`${num(g)} g<em>${kg(g)}</em>`,`${num(sum(prev,'g'))} g en ${pm}`],
+    ['c','Coût en '+mon,eur(sum(cur,'cost')),`${eur(sum(prev,'cost'))} en ${pm}`,'Filament et électricité'],
+    ['t','Temps machine en '+mon,hrs(sum(cur,'min')),`${hrs(sum(prev,'min'))} en ${pm}`]]
+    .map(([i,k,v,n,t])=>`<div class="kpi"${t?` title="${t}"`:''}><span><i><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[i]}</svg></i>${k}</span><strong>${v}</strong><small>${n}</small></div>`).join('');
   const tot=S.spools.reduce((a,s)=>a+(s.g||0),0),cap=S.spools.reduce((a,s)=>a+(s.net||0),0),n=S.spools.length;
-  $('#stock').innerHTML=`<div class="ch"><h3>Stock de filament</h3><button class="link" type="button" data-go="filament">Gérer</button></div>`+(n?`<div class="gauge">${ring(cap?Math.min(100,tot/cap*100):0,'restant')}<div><strong>${num(tot)} g<em>${kg(tot)} sur ${n} bobine${n>1?'s':''}</em></strong></div></div>
-    <div class="mini">${S.spools.map(s=>{const low=s.g<150,col=/^#[0-9a-f]{6}$/i.test(s.col)?s.col:'#888888';
-      return `<div><i style="background:${col}"></i><b>${esc(s.name)}</b><span class="${low?'low':''}">${num(s.g)} g</span><div class="bar ${low?'lo':''}"><b style="width:${Math.min(100,s.g/(s.net||1000)*100)}%"></b></div></div>`}).join('')}</div>`
+  $('#stock').innerHTML=`<div class="ch"><h2>Stock de filament</h2><button class="link" type="button" data-go="filament">Gérer</button></div>`+(n?`<div class="gauge">${ring(cap?Math.min(100,tot/cap*100):0,'restant')}<div><strong>${num(tot)} g<em>${kg(tot)} sur ${n} bobine${n>1?'s':''}</em></strong></div></div>
+    <div class="mini">${S.spools.map(s=>{const low=lowOf(s),col=/^#[0-9a-f]{6}$/i.test(s.col)?s.col:'#888888';
+      return `<div><i style="background:${col}"></i><b>${esc(s.name)}</b><span class="${low?'low':''}">${num(s.g)} g</span>${stockBar(s)}</div>`}).join('')}</div>`
     :`<div class="empty"><b>Aucune bobine</b>Ajoutez vos bobines dans l'onglet Filament pour suivre le stock.</div>`);
   const months=[];for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push({k:d.getFullYear()*12+d.getMonth(),l:d.toLocaleDateString('fr-FR',{month:'short'}),g:0})}
   for(const h of S.history){const d=new Date(h.at),m=months.find(x=>x.k===d.getFullYear()*12+d.getMonth());if(m)m.g+=h.g}
   const mx=Math.max(1,...months.map(m=>m.g));
-  $('#cols').innerHTML=months.map(m=>`<div class="${m.g?'':'z'}" title="${m.l} : ${wt(m.g)}"><b>${m.g?(m.g>=1000?kg(m.g):num(m.g)+' g'):''}</b><i style="height:${m.g/mx*74}%"></i><span>${m.l}</span></div>`).join('');
+  $('#cols').innerHTML=months.map(m=>`<div class="${m.g?'':'z'}" title="${m.l} : ${num(m.g)} g"><b>${m.g?(m.g>=1000?kg(m.g):num(m.g)+' g'):''}</b><i style="height:${m.g/mx*74}%"></i><span>${m.l}</span></div>`).join('');
   const r=[...S.history].sort((a,b)=>b.at-a.at).slice(0,5);
   $('#recent').innerHTML=r.length?r.map(h=>`<div>${pic(by('files',h.f),h.name)}<div><b>${esc(h.name)}</b><small>${dateFr(h.at)} · ${num(h.g,1)} g · ${eur(h.cost||0)}</small></div><span class="st ${h.ok?'done':'fail'}">${h.ok?'Réussie':`Échouée ${h.pct} %`}</span></div>`).join('')
     :`<div class="empty"><b>Aucune impression pour l'instant</b>Elles apparaîtront ici à la fin de chaque impression.</div>`;
 }
-$('#tableau').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;if(b.dataset.go==='histo'){show('impressions');$('#histo').scrollIntoView()}else show(b.dataset.go)});
+$('#tableau').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)show(b.dataset.go)});
 function drawToday(){const t=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});$('#today').textContent=t[0].toUpperCase()+t.slice(1)}
 drawToday();
 
@@ -1269,20 +1330,25 @@ function drawGuide(){
 $('#guide').addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(!b)return;const k=b.dataset.step;
   if(k==='copie'){bkReset();listBk();$('#set').showModal();openBk(bkList[0].nom);return}
   if(k==='file'){show('fichiers');window.scrollTo(0,0);$('#up').click();return}
-  if(k==='spool')show('filament');const i=$(k==='spool'?'#an':'#prn');i.scrollIntoView({block:'center'});i.focus()});
+  if(k==='spool')newSpool();else newPrinter()});
 function drawAll(){drawGuide();drawOverview();drawPrinters();drawFiles();fillForm();drawQueue();drawHistory();drawSpools()}
+let view='';
+document.querySelectorAll('nav button').forEach(b=>{const s=$('#'+b.dataset.v);b.id='t-'+s.id;b.setAttribute('aria-controls',s.id);s.setAttribute('role','tabpanel');s.setAttribute('aria-labelledby',b.id)});
 function show(v){
   document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==v);
-  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
+  document.querySelectorAll('nav button').forEach(b=>{const on=b.dataset.v===v;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
+  if(v!==view){view=v;window.scrollTo(0,0)}
   $('#vt').textContent=document.querySelector(`nav button[data-v="${v}"]`).textContent.trim();
   if(v==='tableau')drawPrinters();
   try{localStorage.setItem('ph-view',v)}catch(e){}
 }
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});
+document.querySelector('nav').addEventListener('keydown',e=>{const l=[...document.querySelectorAll('nav button')],i=l.indexOf(document.activeElement),n={ArrowDown:i+1,ArrowRight:i+1,ArrowUp:i-1,ArrowLeft:i-1,Home:0,End:l.length-1}[e.key];
+  if(i<0||n===undefined)return;e.preventDefault();const b=l[(n+l.length)%l.length];show(b.dataset.v);b.focus()});
 
 drawAll();
 let start='tableau';try{start=localStorage.getItem('ph-view')||start}catch(e){}
-show(document.getElementById(start)?start:'tableau');
+show(document.querySelector(`nav [data-v="${CSS.escape(start)}"]`)?start:'tableau');
 }
 </script>
 </body>
