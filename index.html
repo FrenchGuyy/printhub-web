@@ -84,7 +84,7 @@ h2.sub{font-size:19px;margin:30px 0 12px}
 .empty{background:var(--pan);border:1px dashed var(--line);border-radius:var(--r);padding:22px;color:var(--mut)}
 .empty b{color:var(--ink);display:block;font:600 16px var(--hd);margin-bottom:4px}
 .banner{background:rgba(242,181,68,.1);border:1px solid rgba(242,181,68,.3);color:#F6CF85;border-radius:12px;padding:10px 14px;margin-bottom:18px;font-size:14px}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
 #dl{margin-bottom:20px}#dl header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}#dl h2{margin:0}#dl .note{margin:4px 0 0}#dl .btns{display:flex;gap:8px;flex:none}#dl>.ghost{margin-top:12px}
 .dlr{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--n6);margin-top:10px;padding-top:10px}.dlr>div:first-child{min-width:0}.dlr b{display:block;overflow-wrap:anywhere}.dlr small{color:var(--mut)}
 .card{background:var(--pan);border:1px solid var(--n6);border-radius:var(--r);padding:20px;box-shadow:0 10px 30px -18px rgba(0,0,0,.7)}
@@ -187,6 +187,17 @@ input::placeholder{color:var(--n11)}
 form label,.lbl{font-size:13px;font-weight:600;color:var(--mut);display:grid;gap:6px}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 
+button.ghost.sm{min-height:32px;font-size:12px;padding:0 12px;margin-inline-start:4px}
+.lk{margin:12px 0 0;font-size:13.5px;color:var(--mut)}.lk .link{font-size:13.5px;min-height:28px}
+.al{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--errt);color:var(--err);font-weight:600;font-size:14px}
+.spec .on{color:var(--ok);font-weight:600}
+.kv.k4{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:1180px){.kv.k4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.edb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:18px 20px 4px}.edb .w,.edb .note,.edb .ck{grid-column:1/-1}.edb .note{padding:0}
+.edb .ck{display:flex;align-items:center;gap:10px;color:var(--ink)}.edb .ck input{width:20px;min-height:20px;accent-color:var(--cy)}
+.edb button.tag{border:0;cursor:pointer;font-family:inherit;min-height:28px;margin:0 6px 6px 0}.edb button.tag:hover{color:var(--ink)}
+.edn{display:flex;justify-content:space-between;gap:10px;padding:14px 20px 20px}
+#drop{position:fixed;inset:12px;z-index:20;border:2px dashed var(--cy);border-radius:20px;background:rgba(6,10,15,.88);display:grid;place-content:center;justify-items:center;gap:6px;pointer-events:none}#drop b{font:600 24px var(--hd)}#drop span{color:var(--mut)}
+
 /* ---- Bibliothèque ---- */
 .files{display:grid;gap:10px}
 .file{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--pan);border:1px solid var(--n6);border-radius:var(--r);padding:10px 8px 10px 10px;transition:border-color .15s}
@@ -226,7 +237,7 @@ form.plan{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min
 
 /* ---- Filament ---- */
 .sp{display:grid;gap:14px}
-.sp .hd{display:grid;grid-template-columns:34px minmax(0,1fr) auto auto;gap:12px;align-items:center}
+.sp .hd{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:6px 12px;align-items:center}.sp .hd h3{order:1}.sp .hd i{order:0}.sp .hb{order:2;display:flex;align-items:center}.sp .spec{order:3;grid-column:1/3;margin:0}.sp .rem{order:4;text-align:end}
 .sp i{width:34px;height:34px;border-radius:50%;border:3px solid var(--pan2);box-shadow:0 0 0 1px var(--line)}
 .sp h3{font-size:16px}
 .sp .rem{font:600 30px/1 var(--hd)}
@@ -314,7 +325,7 @@ document.querySelectorAll('[data-logo]').forEach(el=>el.innerHTML=PrintHubLogo({
     <div class="card guide" id="guide" hidden></div>
     <div class="kpis" id="kpis"></div>
     <div class="dash">
-      <div><div id="live" aria-live="off"></div><div class="plist" id="printers"></div><p class="note" style="margin:10px 4px 0">L'impression en cours avance selon l'heure de lancement et la durée estimée. Indiquez « Terminée » ou « Échouée » à la fin : tout part dans l'historique.</p></div>
+      <div><div id="live" aria-live="off"></div><div class="plist" id="printers"></div><p class="note" style="margin:10px 4px 0">Sans suivi en direct, l'impression avance selon l'heure de lancement et la durée estimée. Indiquez « Terminée » ou « Échouée » à la fin : tout part dans l'historique.</p></div>
       <div class="card" id="stock"></div>
     </div>
     <div class="dash2">
@@ -331,7 +342,7 @@ document.querySelectorAll('[data-logo]').forEach(el=>el.innerHTML=PrintHubLogo({
 
   <section id="fichiers" hidden>
     <div class="top">
-      <div><h2>Vos modèles</h2><p>Importez un STL, un OBJ ou un 3MF pour l'aperçu 3D, puis le G-code exporté d'Elegoo Slicer pour le poids exact : il est associé au modèle du même nom. Réimporter un fichier du même nom crée une nouvelle version.</p></div>
+      <div><h2>Vos modèles</h2><p>Importez un STL, un OBJ ou un 3MF pour l'aperçu 3D, puis le G-code exporté d'Elegoo Slicer pour le poids exact : il est associé au modèle du même nom. Vous pouvez aussi glisser les fichiers sur la page.</p></div>
       <div class="btns" style="margin:0"><button class="ghost" id="sumb" type="button">Résumé des impressions</button>
       <label class="act pri">+ Ajouter un fichier<input type="file" id="up" accept=".stl,.obj,.3mf,.gcode,.gco,.g" multiple hidden></label></div>
     </div>
@@ -356,6 +367,7 @@ document.querySelectorAll('[data-logo]').forEach(el=>el.innerHTML=PrintHubLogo({
         <button class="act" type="button" id="queue">Ajouter à la file</button>
       </div>
     </div>
+    <p class="note" style="margin:10px 4px 0">PrintHub note l'impression et suit le filament. Le départ se fait depuis Elegoo Slicer ou sur l'imprimante.</p>
     <div id="qwrap"><h2 class="sub">File d'attente</h2><div class="hl" id="qlist"></div></div>
 
     <h2 class="sub" id="histo">Historique</h2>
@@ -389,6 +401,12 @@ document.querySelectorAll('[data-logo]').forEach(el=>el.innerHTML=PrintHubLogo({
   <canvas id="view"></canvas><img id="vimg" alt="">
   <p id="dinfo"></p>
 </dialog>
+<dialog id="ed" aria-labelledby="edt"><form id="edf" novalidate>
+  <div class="dh"><h3 id="edt"></h3><button class="ghost" type="button" id="edx">Annuler</button></div>
+  <div class="edb" id="edb"></div>
+  <div class="edn"><button class="act pri" id="edok"></button><button class="ghost" type="button" id="eddel">Supprimer</button></div>
+</form></dialog>
+<div id="drop" hidden><b>Déposez vos fichiers ici</b><span>STL, OBJ, 3MF ou G-code</span></div>
 <dialog id="sum" class="sumd">
   <div class="dh"><h3>Résumé des impressions</h3><button class="ghost" id="sx">Fermer</button></div>
   <div class="in">
@@ -398,6 +416,7 @@ document.querySelectorAll('[data-logo]').forEach(el=>el.innerHTML=PrintHubLogo({
     </div>
     <div class="stats" id="sstats" style="margin:0"></div>
     <div><div class="lbl" style="margin-bottom:8px">Filament consommé par mois</div><div class="mb" id="smonths"></div></div>
+    <p class="note" id="swhy" style="padding:0"></p>
     <div class="scroll"><table class="stack" id="stable"></table></div>
   </div>
 </dialog>
@@ -428,6 +447,8 @@ document.querySelectorAll('[data-logo]').forEach(el=>el.innerHTML=PrintHubLogo({
         <p><b>Importer</b> reprend ce fichier, par exemple sur un autre ordinateur. PrintHub vous montre son contenu avant de continuer. Les éléments déjà présents sont remplacés, les autres sont conservés.</p>
       </div>
       <div class="hrow"><button class="act" type="button" id="bexp">Exporter</button><label class="act" style="flex:0 0 auto">Importer<input type="file" id="bimp" accept=".json,application/json" hidden></label></div>
+      <div id="bkauto" hidden><p style="margin-top:12px"><b>Copies automatiques.</b> PrintHub garde une copie par jour sur ce Mac, dans le dossier Sauvegardes, à côté du programme.</p>
+        <div class="hrow" style="margin-top:8px"><label>Copie du<select id="bksel"></select></label><button class="ghost" type="button" id="bkgo">Reprendre cette copie</button></div></div>
       <div id="bask" hidden><p class="imp" id="binfo"></p><div class="hrow" style="margin-top:12px"><button class="act pri" type="button" id="bok">Importer ces données</button><button class="ghost" type="button" id="bno">Annuler</button></div></div></section>
   </div>
 </dialog>
@@ -457,9 +478,10 @@ const C=['printers','files','spools','history','queue'];
 const S={printers:[],files:[],spools:[],history:[],queue:[]};
 const hueOf=n=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return h};
 const pad=n=>String(Math.floor(n)).padStart(2,'0');
-const fmt=m=>m<=0?'—':`${Math.floor(m/60)} h ${pad(Math.round(m%60)%60)}`;
+const fmt=m=>{if(!(m>0))return'—';m=Math.round(m);return `${Math.floor(m/60)} h ${pad(m%60)}`};
 const hm=t=>{const d=new Date(t);return `${pad(d.getHours())}:${pad(d.getMinutes())}`}; // format 24 h
-const clock=m=>hm(Date.now()+m*60000);
+const clock=m=>{const d=new Date(Date.now()+m*60000),a=new Date(),n=Math.round((new Date(d).setHours(0,0,0,0)-a.setHours(0,0,0,0))/864e5); // heure de fin, avec le jour si ce n'est pas aujourd'hui
+  return (n<1?'':n===1?'demain à ':d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric'})+' à ')+hm(d)};
 const num=(n,d=0)=>(+n||0).toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const eur=n=>num(n,2)+' €';
 const kg=g=>num(g/1000,g<10000?2:1)+' kg';
@@ -468,6 +490,22 @@ const wtH=g=>`${num(g)} g<em>${kg(g)}</em>`;
 const dateFr=t=>new Date(t).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})+' à '+hm(t);
 const toast=m=>{const t=$('#toast');(document.querySelector('dialog[open]')||document.body).append(t);t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),3000)};
 const base=n=>n.replace(/\.[^.]+$/,'').toLowerCase();
+const isG=n=>/\.(g|gco|gcode|gcode\.3mf)$/i.test(n);
+/* Quel modèle correspond à ce G-code ? Elegoo Slicer écrit « ECC_0.4_Benchy_Elegoo PETG_0.2_1h20m.gcode », d'autres « benchy_PETG.gcode ». */
+const flat=t=>t.normalize('NFC').toLowerCase().replace(/[\s_]+/g,' ').trim();
+function gName(n){const b=n.normalize('NFC').replace(/(\.gcode)?\.[^.]+$/i,''),m=b.match(/^E[A-Za-z0-9]*_\d(?:\.\d+)?_(.+)_[^_]+_\d+(?:\.\d+)?_(?:\d+[dhms])+$/);return{exact:m?flat(m[1]):null,all:flat(b.replace(/^E[A-Za-z0-9]*_\d(?:\.\d+)?_/,''))}}
+const starts=(g,m)=>g===m||(g.startsWith(m)&&!/[\p{L}\p{N}]/u.test(g[m.length])); // « porte » ne va pas avec « portefeuille »
+function modelFor(n){const g=gName(n),l=S.files.filter(f=>!isG(f.name)),k=f=>flat(base(f.name));
+  return l.find(f=>k(f)===g.exact)||l.find(f=>k(f)===g.all)||(g.exact?null:l.filter(f=>k(f)&&starts(g.all,k(f))).sort((a,b)=>k(b).length-k(a).length)[0])||null}
+function orphanFor(n){const m=flat(base(n)),known=new Set(Object.keys(MATS).flatMap(x=>flat(x).split(/[ -]/)).concat('elegoo','plate')); // G-code ajouté avant son modèle
+  return S.files.find(f=>{if(!isG(f.name)||f.vol)return false;const g=gName(f.name);return g.exact?g.exact===m:starts(g.all,m)&&g.all.slice(m.length).split(/[ -]/).every(w=>!w||/\d/.test(w)||known.has(w))})}
+const qSort=l=>[...l].sort((a,b)=>(a.rank??a.at)-(b.rank??b.at));
+const RELAIS=location.port==='8770'&&['127.0.0.1','localhost'].includes(location.hostname); // version Mac, servie par le relais (dossier relais/)
+let held=false;addEventListener('pointerdown',()=>held=true,true);for(const t of['pointerup','pointercancel','dragend'])addEventListener(t,()=>held=false,true);
+function setHtml(el,h){ // ne redessine que si besoin, sans casser un clic en cours ni perdre le focus
+  if(el._h===h||held)return;
+  const i=[...el.querySelectorAll('button')].indexOf(document.activeElement);el.innerHTML=el._h=h;if(i>=0){const b=el.querySelectorAll('button')[i];if(b)b.focus({preventScroll:true})}
+}
 const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const by=(c,id)=>S[c].find(x=>x.id===id);
 let hMax=15,pendingDel=null; // liste d'historique affichée, suppression en attente de confirmation
@@ -477,7 +515,7 @@ const ICO={n:'<path d="M12 3 21 8l-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',g:'<cir
 let db=null,ready=false,local=false;const loaded=new Set();
 /* Hors de Claude : une clé localStorage par collection */
 const LK='printhub-';
-function store(c){try{localStorage.setItem(LK+c,JSON.stringify(S[c]));return true}catch(e){fail({code:e&&/quota/i.test(e.name)?'quota_exceeded':''});return false}}
+function store(c){try{localStorage.setItem(LK+c,JSON.stringify(S[c]));autoBackup();return true}catch(e){fail({code:e&&/quota/i.test(e.name)?'quota_exceeded':''});return false}}
 function readLocal(c){
   const raw=localStorage.getItem(LK+c);if(!raw)return[];
   try{const a=JSON.parse(raw);if(Array.isArray(a))return a}catch(e){}
@@ -488,6 +526,7 @@ function openLocal(){
   local=ready=true;try{const c=JSON.parse(localStorage.getItem('ph-couts'));if(c)setCosts(c.kwh,c.watt)}catch(e){}
   sync('ok','Sauvegardé ici');banner('');
   $('#where').textContent='Données enregistrées dans ce navigateur, sur cet appareil. Pensez à exporter une sauvegarde.';
+  autoBackup();
   addEventListener('storage',e=>{const c=C.find(x=>LK+x===e.key);if(c||e.key===null){for(const k of c?[c]:C)S[k]=readLocal(k);drawAll()}}); // autre onglet
   return true;
 }
@@ -551,7 +590,7 @@ function setCosts(kwh,watt,save){ // kwh en €, watt en W ; renvoie false si un
   KWH=kwh;WATT=watt/1000;
   for(const[i,v]of[['#ckwh',kwh],['#cwatt',watt]])if(document.activeElement!==$(i))$(i).value=v;
   $('#cex').textContent=`Pour 4 h d'impression : ${num(4*WATT,2)} kWh, soit ${eur(4*WATT*KWH)} d'électricité. Les impressions déjà dans l'historique gardent leur coût.`;
-  if(save){if(db)db.collection('prefs').doc('couts').set({kwh,watt}).catch(fail);else if(local)try{localStorage.setItem('ph-couts',JSON.stringify({kwh,watt}))}catch(e){fail(e)}}
+  if(save){if(db)db.collection('prefs').doc('couts').set({kwh,watt}).catch(fail);else if(local)try{localStorage.setItem('ph-couts',JSON.stringify({kwh,watt}));autoBackup()}catch(e){fail(e)}}
   return true;
 }
 for(const i of['#ckwh','#cwatt'])$(i).addEventListener('change',()=>{
@@ -560,12 +599,12 @@ for(const i of['#ckwh','#cwatt'])$(i).addEventListener('change',()=>{
   drawAll();toast('Coût de l\'électricité enregistré');
 });
 setCosts(KWH,WATT*1000);
-$('#cog').addEventListener('click',()=>{bkReset();$('#set').showModal()});
+$('#cog').addEventListener('click',()=>{bkReset();listBk();$('#set').showModal()});
 $('#setx').addEventListener('click',()=>$('#set').close());
 $('#set').addEventListener('click',e=>{const b=e.target.closest('.inf');if(!b)return;const on=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',on);$('#'+b.getAttribute('aria-controls')).hidden=!on});
 
 /* ---------- Export et import ---------- */
-const NUMK=new Set(['g','min','len','L','ver','vol','area','hgt','added','at','pct','cost','eur','net','tare','dia','since','weighed','noz','maint','infill','walls','start']);
+const NUMK=new Set(['g','min','len','L','ver','vol','area','hgt','added','at','pct','cost','eur','net','tare','dia','since','weighed','noz','maint','infill','walls','start','rank','dur']);
 function clean(o){ // ne garde que des valeurs simples, nombres forcés là où la page en attend
   const out={};
   for(const[k,v]of Object.entries(o)){
@@ -583,13 +622,28 @@ function parseBackup(txt){
   const d={};for(const c of C)d[c]=(Array.isArray(j.data[c])?j.data[c]:[]).filter(x=>x&&typeof x==='object'&&/^[\w-]{1,64}$/.test(x.id)).map(clean);
   return{at:Number(j.at)||null,d,couts:j.couts&&typeof j.couts==='object'?j.couts:null};
 }
+const bkText=()=>JSON.stringify({app:'PrintHub',v:1,at:Date.now(),couts:{kwh:KWH,watt:Math.round(WATT*1e4)/10},data:S});
+/* Version Mac : une copie par jour est écrite par le relais dans le dossier Sauvegardes */
+let bkT,bkLast='',bkAt=0,bkBad=false,bkList=[];
+function autoBackup(){if(!RELAIS)return;clearTimeout(bkT);bkT=setTimeout(async()=>{
+  const sig=JSON.stringify([S,KWH,WATT]);if(sig===bkLast||!C.some(c=>S[c].length)){drawBk();return}
+  try{const x=await fetch('/api/sauvegarde',{method:'POST',headers:{'Content-Type':'application/json'},body:bkText()});if(!x.ok)throw 0;bkLast=sig;bkAt=Date.now();bkBad=false}catch(e){bkBad=true}
+  drawBk()},3000)}
+const dayAt=t=>(new Date(t).toDateString()===new Date().toDateString()?'aujourd\'hui':'le '+new Date(t).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}))+' à '+hm(t);
+function drawBk(){if(!RELAIS)return;
+  $('#where').textContent='Données enregistrées dans ce navigateur. '+(bkBad?'La copie automatique ne marche pas : relancez le programme PrintHub.':bkAt?`Copie automatique sur ce Mac ${dayAt(bkAt)}.`:'Copie automatique sur ce Mac.')}
+async function listBk(){if(!RELAIS)return;try{const x=await fetch('/api/sauvegardes');bkList=x.ok?await x.json():[]}catch(e){bkList=[]}
+  $('#bkauto').hidden=!bkList.length;$('#bksel').innerHTML=bkList.map(b=>`<option value="${esc(b.nom)}">${esc(new Date(b.date).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})+' à '+hm(b.date))}</option>`).join('');drawGuide()}
+async function openBk(nom){try{const x=await fetch('/api/sauvegardes/'+nom);if(!x.ok)throw 0;pend=parseBackup(await x.text());showPend()}catch(e){bkReset();toast('Cette sauvegarde est illisible')}}
+$('#bkgo').addEventListener('click',()=>openBk($('#bksel').value));
+if(RELAIS)listBk();
 let pend=null;
 const bkReset=()=>{pend=null;$('#bask').hidden=true;$('#bimp').value=''};
 $('#bno').addEventListener('click',bkReset);
 $('#bexp').addEventListener('click',async()=>{
   if(!canWrite())return;
   const n=new Date(),filename=`printhub-${n.getFullYear()}-${pad(n.getMonth()+1)}-${pad(n.getDate())}.json`;
-  const data=new Blob([JSON.stringify({app:'PrintHub',v:1,at:Date.now(),couts:{kwh:KWH,watt:Math.round(WATT*1e4)/10},data:S})],{type:'application/json'});
+  const data=new Blob([bkText()],{type:'application/json'});
   if(typeof claude!=='undefined'&&claude.use){
     try{const dl=await claude.use('downloads');if(!dl){toast('Export indisponible dans cette vue');return}
       await dl.save({filename,data});toast('Sauvegarde exportée')}catch(e){toast('Export annulé ou refusé')}
@@ -601,11 +655,14 @@ $('#bimp').addEventListener('change',async e=>{
   const file=e.target.files[0];if(!file)return;
   if(!canWrite()){bkReset();return}
   try{pend=parseBackup(await file.text())}catch(err){bkReset();toast('Ce fichier n\'est pas une sauvegarde PrintHub');return}
+  showPend();
+});
+function showPend(){
   const all=C.flatMap(c=>pend.d[c].map(x=>!!by(c,x.id))),rep=all.filter(Boolean).length,n=k=>pend.d[k].length;
   if(!all.length){bkReset();toast('Cette sauvegarde est vide');return}
   $('#binfo').textContent=`Sauvegarde${pend.at?` du ${dateFr(pend.at)}`:''} : imprimantes ${n('printers')}, modèles ${n('files')}, bobines ${n('spools')}, impressions ${n('history')}, en attente ${n('queue')}. `+(rep?`${rep} élément${rep>1?'s':''} déjà présent${rep>1?'s':''} ici ${rep>1?'seront remplacés':'sera remplacé'} par la version du fichier. `:'')+(pend.couts?'Le coût de l\'électricité sera repris aussi. ':'')+'Rien n\'est supprimé.';
-  $('#bask').hidden=false;
-});
+  $('#bask').hidden=false;$('#bask').scrollIntoView({block:'nearest'});
+}
 $('#bok').addEventListener('click',async()=>{
   if(!pend||!canWrite())return;
   const d=pend.d,btn=$('#bok');btn.disabled=true;
@@ -703,56 +760,131 @@ function estimate(f,s,infill,walls){
   return{g:0,min:0,how:'inconnu'};
 }
 const ring=(pct,label)=>{const c=2*Math.PI*52;return `<div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="t" cx="60" cy="60" r="52"/><circle class="v" cx="60" cy="60" r="52" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c*(1-pct/100)).toFixed(1)}"/></svg><div><b>${Math.floor(pct)} %</b><small>${label}</small></div></div>`};
-const pctOf=j=>j?Math.min(100,Math.max(0,(Date.now()-j.start)/(j.min*6e4)*100)):0;
+const pctOf=j=>j&&j.min>0?Math.min(100,Math.max(0,(Date.now()-j.start)/(j.min*6e4)*100)):0;
+
+/* ---------- Fenêtre de modification ---------- */
+let edc=null;
+function edit(c){edc=c;$('#edt').textContent=c.title;$('#edb').innerHTML=c.html;$('#edok').textContent=c.ok||'Enregistrer';$('#eddel').hidden=!c.del;$('#eddel').textContent='Supprimer';$('#ed').showModal();const i=$('#edb input,#edb select');if(i)i.focus()}
+$('#edx').addEventListener('click',()=>$('#ed').close());
+$('#edf').addEventListener('submit',e=>{e.preventDefault();const bad=[...e.target.elements].find(x=>x.willValidate&&!x.checkValidity());if(bad){bad.reportValidity();return}
+  if(canWrite()&&edc.save(new FormData(e.target))!==false){$('#ed').close();drawAll()}});
+$('#eddel').addEventListener('click',e=>{if(!canWrite()||!confirmX(e.target,'ed',()=>{$('#eddel').textContent='Supprimer'}))return;if(edc.del()!==false){$('#ed').close();drawAll()}});
+function editPrinter(p){
+  const q=S.queue.filter(x=>x.p===p.id);
+  edit({title:`Modifier ${p.name}`,html:`<label>Nom<input name="name" required maxlength="60" value="${esc(p.name)}"></label><label>Buse (mm)<select name="noz">${[.2,.4,.6,.8].map(n=>`<option${n===p.noz?' selected':''}>${n}</option>`).join('')}</select></label>
+    ${RELAIS&&S.printers.length>1?`<label class="ck"><input type="checkbox" name="live"${p.live?' checked':''}>C'est l'imprimante suivie en direct par ce Mac</label>`:''}
+    <p class="note">Supprimer l'imprimante garde son historique.${q.length?` Ses ${q.length} impression${q.length>1?'s':''} en attente ${q.length>1?'seront retirées':'sera retirée'}.`:''}</p>`,
+    save:d=>{const name=d.get('name').trim();if(!name){toast('Donnez un nom à l\'imprimante');return false}
+      if(d.get('live'))for(const o of S.printers)if(o.live&&o.id!==p.id)put('printers',{...o,live:false});
+      put('printers',{...by('printers',p.id),name,noz:+d.get('noz'),live:!!d.get('live')||(S.printers.length===1&&!!p.live)});toast('Imprimante modifiée')},
+    del:()=>{if((by('printers',p.id)||{}).job){toast('Terminez d\'abord l\'impression en cours');return false}q.forEach(x=>del('queue',x.id));del('printers',p.id);toast('Imprimante supprimée')}});
+}
+function editSpool(s){
+  edit({title:`Modifier ${s.name}`,html:`<label>Nom<input name="name" required maxlength="60" value="${esc(s.name)}"></label><label>Couleur<input name="col" type="color" style="padding:4px" value="${/^#[0-9a-f]{6}$/i.test(s.col)?s.col:'#888888'}"></label>
+    <label>Prix de la bobine (€)<input name="eur" type="number" step="0.01" min="0" max="10000" required value="${+s.eur||0}"></label><label>Filament neuf (g)<input name="net" type="number" step="1" min="1" max="20000" required value="${+s.net||1000}"></label>
+    <p class="note">Le poids restant ne change pas : pour le corriger, pesez la bobine. Les coûts déjà dans l'historique sont conservés.</p>`,
+    save:d=>{const name=d.get('name').trim();if(!name){toast('Donnez un nom à la bobine');return false}put('spools',{...by('spools',s.id),name,col:d.get('col'),eur:+d.get('eur'),net:+d.get('net')});toast('Bobine modifiée')}});
+}
+function editTags(f){
+  const used=[...new Set(S.files.flatMap(x=>x.tags||[]))].filter(t=>t!=='sans aperçu').slice(0,12);
+  edit({title:`Tags de ${f.name}`,html:`<label class="w">Tags, séparés par des virgules<input name="tags" maxlength="200" placeholder="PETG, cadeau, support" value="${esc((f.tags||[]).join(', '))}"></label>
+    ${used.length?`<div class="w">${used.map(t=>`<button class="tag" type="button" data-tag="${esc(t)}">+ ${esc(t)}</button>`).join('')}</div>`:''}<p class="note">Avec une matière comme PETG, PrintHub choisit la bonne bobine pour l'estimation.</p>`,
+    save:d=>{const l=[];for(const t of d.get('tags').split(',').map(x=>x.trim().slice(0,30)))if(t&&!l.some(x=>x.toLowerCase()===t.toLowerCase()))l.push(t);put('files',{...by('files',f.id),tags:l.slice(0,10)});toast('Tags enregistrés')}});
+}
+$('#edb').addEventListener('click',e=>{const b=e.target.closest('[data-tag]');if(!b)return;const i=$('#edb [name=tags]');i.value=[...i.value.split(',').map(x=>x.trim()).filter(Boolean),b.dataset.tag].join(', ');i.focus()});
+const WHY=['Décollée du plateau','Filament emmêlé ou terminé','Buse bouchée','Couches décalées','Mauvaise qualité','Arrêtée par moi','Autre'];
+function askFail(p){
+  edit({title:'Impression échouée',ok:'Enregistrer l\'échec',html:`<label>Arrêtée à (%)<input name="pct" type="number" min="0" max="100" step="1" required value="${Math.floor(jobPct(p))}"></label><label>Raison<select name="why"><option value="">Non précisée</option>${WHY.map(w=>`<option>${w}</option>`).join('')}</select></label>
+    <p class="note">Le filament non utilisé est remis sur la bobine.</p>`,
+    save:d=>{const q=by('printers',p.id);if(q&&q.job)endJob(q,false,Math.min(100,Math.max(0,Math.floor(+d.get('pct')))),d.get('why'))}});
+}
 
 /* ---------- Tableau de bord ---------- */
+let live=null; // dernière réponse du relais
+const liveM=()=>live&&live.liaison==='connectee'?live.machine:null;
+const active=m=>!!m&&m.impression&&!m.finie&&!m.arretee;
+function liveP(){if(!RELAIS)return null;const l=S.printers;if(l.length===1)return l[0];const a=l.filter(p=>p.live);if(a.length)return a[0];
+  const m=String(live&&live.modele||'').toLowerCase(),b=m?l.filter(p=>p.name.toLowerCase().includes(m)):[];return b.length===1?b[0]:null}
+const sameFile=(f,n)=>!!f&&!!n&&(flat(base(f.gfile||f.name))===flat(base(n))||(modelFor(n)||{}).id===f.id);
+/* Où en est l'impression notée dans PrintHub, vue par l'imprimante : direct, over (finie) ou wait (pas encore commencée) */
+function liveJob(p){
+  const m=liveM(),j=p.job;if(!m||!j||liveP()!==p)return null;
+  if(active(m)){if(j.live?(!j.task||!m.tache||j.task===m.tache):sameFile(by('files',j.f),m.fichier))return{k:'direct',m,pct:Math.min(100,Math.max(0,+m.pct||0))};if(!j.live)return{k:'other',m}}
+  if(!j.live)return m.impression?{k:'other',m}:{k:'wait',m};
+  const d=live.derniere,e=d&&(!j.task||d.tache===j.task)?d:m.impression&&(!j.task||m.tache===j.task)?{fin:m.finie?'terminee':'arretee',pct:m.finie?100:m.pct}:{fin:'inconnue',pct:j.pct};
+  if(e.fin==='inconnue'&&!m.impression&&+m.etat>1&&+m.etat!==14)return{k:'direct',m,pct:+j.pct||0}; // état passager, par exemple un changement de filament
+  return{k:'over',m,fin:e.fin,pct:+e.pct||0,dur:m.impression&&m.ecoule>0?m.ecoule/60:e.ecoule>0?e.ecoule/60:+j.dur||0};
+}
+const jobPct=p=>{const l=liveJob(p);return l&&(l.k==='direct'||l.k==='over')?l.pct:p.job&&p.job.live?+p.job.pct||0:pctOf(p.job)};
+function trackLive(){ // garde la progression réelle avec l'impression, même si PrintHub est fermé ensuite
+  const p=liveP(),l=p&&ready&&liveJob(p);if(!l||l.k!=='direct'||!active(l.m))return;const j=p.job,m=l.m;
+  if(!j.live||Math.floor(+j.pct||0)!==Math.floor(l.pct)||(m.tache&&j.task!==m.tache))put('printers',{...p,job:{...j,live:true,task:m.tache||j.task||'',pct:l.pct,dur:m.ecoule!=null?m.ecoule/60:j.dur||null}});
+}
+const ALERT={109:'Plus de filament',1026:'Nivellement du plateau à refaire'};
+const alertsOf=m=>m&&m.alertes&&m.alertes.length?`<p class="al">⚠ ${m.alertes.map(c=>ALERT[c]||`Problème signalé, code ${num(c)}`).join(' · ')}. Regardez l'écran de l'imprimante.</p>`:'';
+const deg=a=>Array.isArray(a)&&a[0]!=null?`${num(a[0])} °C${a[1]?` / ${num(a[1])}`:''}`:'—';
+const cell=(k,v)=>`<div><span>${k}</span><strong>${v}</strong></div>`;
 function drawPrinters(){
-  if(!S.printers.length){$('#printers').innerHTML=`<div class="empty"><b>Aucune imprimante</b>Ajoutez votre imprimante avec le formulaire ci-dessous.</div>`;return}
-  $('#printers').innerHTML=S.printers.map(p=>{
-    const j=p.job,sp=by('spools',j?j.spool:p.spool),f=j&&by('files',j.f),q=S.queue.filter(x=>x.p===p.id).sort((a,b)=>a.at-b.at);
-    const pct=pctOf(j),done=j&&pct>=100;
-    const st=!j?['idle','Libre']:done?['done','Durée écoulée']:['run','En impression'];
+  if(!S.printers.length){setHtml($('#printers'),`<div class="empty"><b>Aucune imprimante</b>Ajoutez votre imprimante avec le formulaire ci-dessous.</div>`);return}
+  const lp=liveP();
+  setHtml($('#printers'),S.printers.map(p=>{
+    const j=p.job,sp=by('spools',j?j.spool:p.spool),f=j&&by('files',j.f),q=qSort(S.queue.filter(x=>x.p===p.id));
+    const isL=p===lp,m=isL?liveM():null,l=liveJob(p),dir=l&&l.k==='direct',over=l&&l.k==='over';
+    const pct=jobPct(p),done=j&&(over||(!dir&&pct>=100)),out=!j&&active(m);
+    const end={terminee:'Terminée',arretee:'Arrêtée',inconnue:'À vérifier'};
+    const st=m&&m.etat===14?['fail',m.libelle]:over?[l.fin==='arretee'?'fail':'done',end[l.fin]]:dir||out?[m.pause?'idle':'run',m.libelle]:!j?['idle',m&&m.etat!==1&&!m.impression?m.libelle:'Libre']:done?['done','Durée écoulée']:['run',l&&l.k==='wait'?'En attente':'En impression'];
     const [tn,tb]=j&&!done&&sp?(MATS[sp.mat]||MATS.PLA).t:['—','—'];
-    const spec=`Buse ${num(p.noz,1)} mm · ${sp?`${esc(sp.name)} (${num(sp.g)} g)`:'aucune bobine'} · non connectée`;
+    const spec=`Buse ${num(p.noz,1)} mm · ${sp?`${esc(sp.name)} (${num(sp.g)} g)`:'aucune bobine'} · ${m?'<b class="on">connectée</b>':'non connectée'}`;
     let body,btn='';
     if(j){
-      const el=j.min*pct/100,left=j.min-el;
-      body=`<div class="run">${ring(pct,done?'durée écoulée':'progression')}<div><div class="now">${pic(f,j.name)}<div><small>${done?'Durée estimée écoulée':'Impression en cours'}</small><b>${esc(j.name)}</b>
-        <small>Lancée à ${hm(j.start)}${f&&f.L?` · couche ≈ ${Math.round(f.L*pct/100)} / ${f.L}`:''}</small></div></div>
-        <div class="fin">${done?'Vérifiez la pièce':'Fin prévue '+clock(left)}<small>${done?'La durée estimée est atteinte':'Heure de fin estimée (24 h)'}</small></div></div></div>
-      <div class="bar ${done?'g':''}"><b style="width:${pct}%"></b></div>
-      <div class="kv">
-        <div><span>Écoulé</span><strong>${fmt(el)}</strong></div>
-        <div><span>Restant</span><strong>${fmt(left)}</strong></div>
-        <div><span>Filament</span><strong>${num(j.g*pct/100,1)} / ${num(j.g,1)} g</strong></div>
-        <div><span>Buse (consigne)</span><strong>${tn}${tn==='—'?'':' °C'}</strong></div>
-        <div><span>Plateau (consigne)</span><strong>${tb}${tb==='—'?'':' °C'}</strong></div>
-        <div><span>Coût</span><strong>${eur(cost(j.g,j.min,sp))}</strong></div>
-      </div>`;
+      const el=dir&&m.ecoule!=null?m.ecoule/60:over?l.dur:j.min*pct/100,left=dir?m.reste!=null?m.reste/60:null:j.min-el;
+      const t=over?{terminee:'Impression terminée',arretee:`Arrêtée à ${num(pct)} %`,inconnue:'Impression plus en cours'}[l.fin]:done?'Vérifiez la pièce':left==null?'Fin inconnue':'Fin prévue '+clock(left);
+      const lay=dir&&m.couches?` · couche ${num(m.couche)} / ${num(m.couches)}`:f&&f.L&&!over?` · couche ≈ ${Math.round(f.L*pct/100)} / ${f.L}`:'';
+      body=`<div class="run">${ring(pct,dir?'en direct':done?over?'à la fin':'durée écoulée':'progression')}<div><div class="now">${pic(f,j.name)}<div><small>${over?'Selon l\'imprimante':done?'Durée estimée écoulée':l&&l.k==='wait'?'Notée dans PrintHub':'Impression en cours'}</small><b>${esc(j.name)}</b>
+        <small>Lancée à ${hm(j.start)}${lay}</small></div></div>
+        <div class="fin">${t}<small>${over?'Réussie ou échouée ? Indiquez-le ci-dessous':done?'La durée estimée est atteinte':dir?'Selon l\'imprimante':'Heure de fin estimée (24 h)'}</small></div></div></div>
+      <div class="bar ${over&&l.fin==='arretee'?'lo':done?'g':''}"><b style="width:${pct}%"></b></div>
+      <div class="kv">${cell('Écoulé',fmt(el))}${cell('Restant',over?'—':left==null?'—':fmt(left))}${cell('Filament',`${num(j.g*pct/100,1)} / ${num(j.g,1)} g`)}
+        ${m?cell('Buse',deg(m.buse))+cell('Plateau',deg(m.plateau)):cell('Buse (consigne)',tn+(tn==='—'?'':' °C'))+cell('Plateau (consigne)',tb+(tb==='—'?'':' °C'))}
+        ${cell('Coût',eur(cost(j.g,j.min,sp)))}</div>
+      ${l&&l.k==='wait'?'<p class="lk">L\'imprimante n\'imprime pas en ce moment. Si ce n\'est pas fait, lancez l\'impression depuis Elegoo Slicer ou sur son écran.</p>':''}
+      ${l&&l.k==='other'?`<p class="lk">L'imprimante travaille sur « ${esc(m.fichier||'fichier sans nom')} »${active(m)?` (${num(m.pct)} %)`:''}. ${active(m)?`<button class="link" data-link="${esc(p.id)}">C'est cette impression</button>`:''}</p>`:''}`;
       btn=`<div class="btns"><button class="act okb" data-end="${esc(p.id)}" data-ok="1">Terminée</button><button class="ghost" data-end="${esc(p.id)}" data-ok="0">Échouée</button></div>`;
+    }else if(out){
+      const o=S.files.find(x=>sameFile(x,m.fichier));
+      body=`<div class="run">${ring(Math.min(100,Math.max(0,+m.pct||0)),'en direct')}<div><div class="now">${pic(o,m.fichier)}<div><small>Lancée hors de PrintHub</small><b>${esc(m.fichier||'Fichier sans nom')}</b>${m.couches?`<small>couche ${num(m.couche)} / ${num(m.couches)}</small>`:''}</div></div>
+        <div class="fin">${m.reste!=null?'Fin prévue '+clock(m.reste/60):'Fin inconnue'}<small>Selon l'imprimante</small></div></div></div>
+      <div class="bar"><b style="width:${Math.min(100,Math.max(0,+m.pct||0))}%"></b></div>
+      <div class="kv k4">${cell('Écoulé',m.ecoule!=null?fmt(m.ecoule/60):'—')}${cell('Restant',m.reste!=null?fmt(m.reste/60):'—')}${cell('Buse',deg(m.buse))}${cell('Plateau',deg(m.plateau))}</div>`;
+      btn=`<button class="act pri" data-track="${esc(p.id)}">Suivre dans PrintHub</button>`;
     }else{
       const nx=q[0],nf=nx&&by('files',nx.f);
       body=`<div class="now">${nx?pic(nf,nx.name):'<span class="ph"></span>'}<div><small>${nx?'Prochaine dans la file':'Aucune impression'}</small><b>${nx?esc(nx.name):'Machine disponible'}</b>
-        <small>${nx?esc((by('spools',nx.spool)||{}).name||''):'File d\'attente vide'}</small></div></div>`;
+        <small>${nx?esc((by('spools',nx.spool)||{}).name||''):'File d\'attente vide'}${m?` · buse ${deg(m.buse)} · plateau ${deg(m.plateau)}`:''}</small></div></div>`;
       btn=nx?`<button class="act pri" data-next="${esc(nx.id)}">Lancer</button>`:`<button class="ghost" data-start="${esc(p.id)}">Nouvelle impression</button>`;
     }
     const prints=S.history.filter(h=>h.p===p.id),hrs=prints.reduce((a,h)=>a+h.min,0)/60;
     const mt=p.maint?`entretien le ${new Date(p.maint).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}`:'entretien non noté';
-    return `<article class="card pr"><header><div><h3>${esc(p.name)}</h3><div class="spec">${spec}</div></div><span class="st ${st[0]}">${st[1]}</span></header>
-    ${body}
-    <div class="foot"><span>${prints.length} impression${prints.length>1?'s':''} · ${num(hrs)} h · ${mt} <button class="ghost" style="min-height:32px;font-size:12px;margin-inline-start:4px" data-maint="${esc(p.id)}">Entretien fait</button></span>${btn}</div></article>`}).join('');
+    return `<article class="card pr"><header><div><h3>${esc(p.name)}</h3><div class="spec">${spec}</div></div><span class="st ${st[0]}">${esc(st[1])}</span></header>
+    ${alertsOf(m)}${isL&&!m&&live!==null?`<p class="lk">${esc(live?live.message:'Le programme du Mac ne répond plus : relancez « Lancer PrintHub ».')}</p>`:''}${body}
+    <div class="foot"><span>${prints.length} impression${prints.length>1?'s':''} · ${num(hrs)} h · ${mt} <button class="ghost sm" data-maint="${esc(p.id)}">Entretien fait</button> <button class="ghost sm" data-edit="${esc(p.id)}">Modifier</button></span>${btn}</div></article>`}).join(''));
 }
-function endJob(p,ok){
+function endJob(p,ok,pf,why){
   if(!canWrite())return;
-  const j=p.job,s=by('spools',j.spool),pct=ok?100:Math.floor(pctOf(j)),used=j.g*pct/100;
+  const j=p.job,lj=liveJob(p),dur=lj&&lj.k==='over'&&lj.dur||j.dur,s=by('spools',j.spool),pct=ok?100:pf??Math.floor(jobPct(p)),used=j.g*pct/100;
   if(s)put('spools',{...s,g:Math.max(0,s.g+(j.g-used)),since:(s.since||0)+(j.g-used)}); // tout le poids avait été réservé au lancement
-  put('history',{id:nid(),at:Date.now(),f:j.f,name:j.name,p:p.id,pname:p.name,spool:j.spool,sname:s?s.name:'',ok,pct,g:used,min:Math.min(j.min,(Date.now()-j.start)/6e4),cost:cost(used,j.min*pct/100,s)});
+  put('history',{id:nid(),at:Date.now(),f:j.f,name:j.name,p:p.id,pname:p.name,spool:j.spool,sname:s?s.name:'',ok,pct,...(why?{why}:{}),g:used,min:j.live&&dur>0?dur:Math.min(j.min,(Date.now()-j.start)/6e4),cost:cost(used,j.min*pct/100,s)});
   put('printers',{...p,job:null});
   drawAll();toast(ok?'Réussite enregistrée dans l\'historique':`Échec enregistré à ${pct} % (${num(used,1)} g consommés)`);
 }
 $('#printers').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.end){const p=by('printers',b.dataset.end);if(p&&p.job)endJob(p,b.dataset.ok==='1')}
+  if(b.dataset.end){const p=by('printers',b.dataset.end);if(p&&p.job){if(b.dataset.ok==='1')endJob(p,true);else askFail(p)}}
+  if(b.dataset.edit)editPrinter(by('printers',b.dataset.edit));
+  if(b.dataset.link&&canWrite()){const p=by('printers',b.dataset.link),m=liveM();if(p&&p.job&&active(m)){put('printers',{...p,job:{...p.job,live:true,task:m.tache||'',pct:+m.pct||0,dur:m.ecoule!=null?m.ecoule/60:null}});drawPrinters()}}
+  if(b.dataset.track){const m=liveM(),f=m&&S.files.find(x=>sameFile(x,m.fichier));
+    if(!f){show('fichiers');toast('Ajoutez d\'abord le G-code de cette impression à la bibliothèque');return}
+    show('impressions');$('#pf').value=f.id;$('#pp').value=b.dataset.track;update();window.scrollTo(0,0);toast('Choisissez la bobine, puis cliquez sur « Lancer maintenant »')}
   if(b.dataset.next){const q=by('queue',b.dataset.next),f=q&&by('files',q.f),p=q&&by('printers',q.p);if(!f||!p){toast('Fichier ou imprimante introuvable');return}
     if(launch(p,f,q.spool,q.infill,q.walls)){del('queue',q.id);drawAll()}}
   if(b.dataset.start){show('impressions');$('#pp').value=b.dataset.start;update()}
@@ -760,23 +892,17 @@ $('#printers').addEventListener('click',e=>{
 });
 $('#addpr').addEventListener('submit',e=>{e.preventDefault();if(!canWrite())return;
   put('printers',{id:nid(),name:$('#prn').value.trim(),noz:+$('#prz').value,maint:null,spool:null,job:null});e.target.reset();drawAll();toast('Imprimante ajoutée')});
-setInterval(()=>{if(!$('#tableau').hidden)drawPrinters()},20000);
+let day=new Date().toDateString();
+setInterval(()=>{if(!$('#tableau').hidden)drawPrinters();const d=new Date().toDateString();if(d!==day){day=d;drawToday();drawOverview();drawBk()}},20000);
 
 /* ---------- État réel de l'imprimante, par le relais du Mac (dossier relais/), en lecture seule ---------- */
-const RELAIS=location.port==='8770'&&['127.0.0.1','localhost'].includes(location.hostname);
-let liveHtml='';
-function drawLive(d){
-  const m=d&&d.machine,ok=m&&d.liaison==='connectee',t=a=>Array.isArray(a)&&a[0]!=null?`${num(a[0])} °C${a[1]?` / ${num(a[1])}`:''}`:'—',mn=x=>x==null?'—':fmt(x/60);
-  const pct=ok&&m.impression?Math.min(100,Math.max(0,+m.pct||0)):0;
-  const st=!ok?['idle','Non connectée']:m.impression?(m.finie?['done','Terminée']:['run',m.libelle]):[m.etat===14?'fail':'idle',m.libelle];
-  const body=!ok?`<p class="note" style="margin:12px 0 0">${esc(d?d.message:'Le relais ne répond plus : relancez « Lancer PrintHub » sur ce Mac.')}</p>`:
-    `${m.impression?`<div class="run">${ring(pct,'en direct')}<div><div class="now">${pic(null,m.fichier)}<div><small>Fichier sur l'imprimante</small><b>${esc(m.fichier||'Sans nom')}</b>${m.couches?`<small>couche ${num(m.couche)} / ${num(m.couches)}</small>`:''}</div></div>
-      <div class="fin">${m.finie?'Impression terminée':m.reste!=null?'Fin prévue '+clock(m.reste/60):'Fin inconnue'}<small>Selon l'imprimante</small></div></div></div>
-    <div class="bar"><b style="width:${pct}%"></b></div>`:''}
-    <div class="kv" style="grid-template-columns:repeat(2,minmax(0,1fr))">${m.impression?`<div><span>Écoulé</span><strong>${mn(m.ecoule)}</strong></div><div><span>Restant</span><strong>${mn(m.reste)}</strong></div>`:''}
-      <div><span>Buse</span><strong>${t(m.buse)}</strong></div><div><span>Plateau</span><strong>${t(m.plateau)}</strong></div></div>`;
-  const h=`<article class="card pr" style="margin-bottom:16px"><header><div><h3>En direct</h3><div class="spec">${esc(ok&&d.modele||'Imprimante')} · lecture seule</div></div><span class="st ${st[0]}">${esc(st[1])}</span></header>${body}</article>`;
-  if(h!==liveHtml)$('#live').innerHTML=liveHtml=h;
+function drawLive(d){ // carte à part seulement si on ne sait pas quelle imprimante de PrintHub est suivie
+  live=d||false;trackLive();drawPrinters();
+  if(liveP()||!ready){setHtml($('#live'),'');return}
+  const m=liveM(),on=active(m),pct=on?Math.min(100,Math.max(0,+m.pct||0)):0;
+  setHtml($('#live'),`<article class="card pr" style="margin-bottom:16px"><header><div><h3>En direct</h3><div class="spec">${esc(m&&live.modele||'Imprimante')} · lecture seule</div></div><span class="st ${on?'run':'idle'}">${esc(m?m.libelle:'Non connectée')}</span></header>${alertsOf(m)}
+    ${m?`${on?`<p class="lk">${esc(m.fichier||'Fichier sans nom')} · ${num(pct)} %</p><div class="bar"><b style="width:${pct}%"></b></div>`:''}<div class="kv k4">${cell('Buse',deg(m.buse))}${cell('Plateau',deg(m.plateau))}</div>`:`<p class="lk">${esc(live?live.message:'Le programme du Mac ne répond plus : relancez « Lancer PrintHub ».')}</p>`}
+    ${S.printers.length?'<p class="lk">Plusieurs imprimantes : indiquez laquelle est suivie en direct avec son bouton « Modifier ».</p>':''}</article>`);
 }
 if(RELAIS){const tick=async()=>{let d=null;try{const x=await fetch('/api/imprimante',{signal:AbortSignal.timeout(4000)});if(x.ok)d=await x.json()}catch(e){}drawLive(d);setTimeout(tick,3000)};tick();
   let busy=false;const look=async()=>{if(busy||document.hidden)return;busy=true;try{const x=await fetch('/api/telechargements');if(x.ok){dlList=(await x.json()).fichiers;if(!dlBusy)drawDl()}}catch(e){}busy=false};
@@ -798,18 +924,20 @@ function drawFiles(){
     <div><h3>${esc(f.name)}</h3><p>v${f.ver||1} · ${fmt(e.min)} · ${num(e.g,1)} g (${e.how})${f.L?` · ${f.L} couches`:''}</p>
     <div>${f.len||f.g?'<span class="tag ex">G-code</span>':''}${(f.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
     <div class="hist">${st.n?`Imprimé <b>${st.n} fois</b> · <b>${st.ok}</b> réussie${st.ok>1?'s':''} · dernière le ${dateFr(st.last.at)}`:'Jamais imprimé'}</div></div>
-    <div class="btns"><button class="act pri" data-plan="${esc(f.id)}">Imprimer</button>${st.n?`<button class="ghost" data-hist="${esc(f.id)}">Historique</button>`:''}<button class="x" data-delf="${esc(f.id)}" aria-label="Supprimer ${esc(f.name)}">×</button></div></div>`}).join(''):'<p class="note">Aucun fichier ne correspond.</p>';
+    <div class="btns"><button class="act pri" data-plan="${esc(f.id)}">Imprimer</button>${st.n?`<button class="ghost" data-hist="${esc(f.id)}">Historique</button>`:''}<button class="ghost" data-tags="${esc(f.id)}" aria-label="Tags de ${esc(f.name)}">Tags</button><button class="x" data-delf="${esc(f.id)}" aria-label="Supprimer ${esc(f.name)}">×</button></div></div>`}).join(''):'<p class="note">Aucun fichier ne correspond.</p>';
 }
 $('#q').addEventListener('input',drawFiles);
 $('#files').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.plan){show('impressions');$('#pf').value=b.dataset.plan;update();window.scrollTo(0,0)}
   if(b.dataset.view)openView(by('files',b.dataset.view));
+  if(b.dataset.tags)editTags(by('files',b.dataset.tags));
   if(b.dataset.hist){show('impressions');hMax=15;drawHistory();$('#hf').value=b.dataset.hist;drawHistory();$('#histo').scrollIntoView()}
   if(b.dataset.delf&&canWrite()){const f=by('files',b.dataset.delf);if(!confirmX(b,f.id,drawFiles))return;
     del('files',f.id);drawAll();toast(`${f.name} supprimé (l'historique est conservé)`)}
 });
 async function addFile(file){
+  if(file.name!==file.name.normalize('NFC'))file=new File([file],file.name.normalize('NFC'),{lastModified:file.lastModified});
   const ext=file.name.split('.').pop().toLowerCase();
   try{
     if(ext==='3mf'){const z=await read3mf(file);if(z.gcode)return addFile(z.gcode);var m3=z.obj}
@@ -817,7 +945,7 @@ async function addFile(file){
       const g=parseGcode(await file.text());
       if(!g.len&&!g.g){toast(`Aucun poids trouvé dans ${file.name}`);return false}
       const img=g.img?await imgSmall(g.img):null;
-      const mdl=S.files.find(f=>!/\.g(code|co)?$/i.test(f.name)&&base(file.name).startsWith(base(f.name)));
+      const mdl=modelFor(file.name);
       const same=S.files.find(f=>f.name===file.name);
       const row=mdl?{...mdl}:same?{...same,ver:(same.ver||1)+1}:{id:nid(),name:file.name,ver:1,tags:[],added:Date.now()};
       Object.assign(row,{len:g.len||null,g:g.g||null,min:g.min||null,L:g.L||row.L||null,gfile:file.name});
@@ -830,20 +958,29 @@ async function addFile(file){
     if(T&&ext==='stl'&&T.STLLoader){obj=new T.Mesh(new T.STLLoader().parse(await file.arrayBuffer()));obj.rotation.x=-Math.PI/2}
     else if(m3)obj=m3;
     else if(T&&ext==='obj'&&T.OBJLoader)obj=new T.OBJLoader().parse(await file.text());
-    const old=S.files.find(f=>f.name===file.name);
-    const row=old?{...old,ver:(old.ver||1)+1,len:null,g:null,min:null,gfile:null}:{id:nid(),name:file.name,ver:1,tags:[],added:Date.now()};
-    if(obj){fixNormals(obj);paint(obj,hueOf(file.name));row.img=snap(obj);const m=measure(obj);Object.assign(row,m,{L:Math.max(1,Math.round(m.hgt/.2))});objs[row.id]=obj}
+    const old=S.files.find(f=>f.name===file.name),orph=old?null:orphanFor(file.name);
+    const row=orph?{...orph,name:file.name}:old?{...old,ver:(old.ver||1)+1,len:null,g:null,min:null,gfile:null}:{id:nid(),name:file.name,ver:1,tags:[],added:Date.now()};
+    if(obj){fixNormals(obj);paint(obj,hueOf(file.name));row.img=snap(obj);const m=measure(obj);Object.assign(row,m,{L:orph&&orph.L||Math.max(1,Math.round(m.hgt/.2))});objs[row.id]=obj}
     else if(!(row.tags||[]).includes('sans aperçu'))row.tags=[...(row.tags||[]),'sans aperçu'];
-    put('files',row);toast(old?`${file.name} : version ${row.ver} enregistrée`:'Modèle ajouté à la bibliothèque');
+    put('files',row);toast(orph?`Modèle associé au G-code ${orph.gfile||orph.name}`:old?`${file.name} : version ${row.ver} enregistrée`:'Modèle ajouté à la bibliothèque');
     return true;
   }catch(err){toast(`Impossible de lire ${file.name}`);return false}
 }
-const isG=n=>/\.(g|gco|gcode|gcode\.3mf)$/i.test(n),modelsFirst=(a,b)=>isG(a.name)-isG(b.name); // le modèle avant son G-code, pour les associer
+const modelsFirst=(a,b)=>isG(a.name)-isG(b.name); // le modèle avant son G-code, pour les associer
 $('#up').addEventListener('change',async e=>{
   if(!canWrite()){e.target.value='';return}
-  for(const file of [...e.target.files].sort(modelsFirst))if(await addFile(file))dlMark(dlKey(file.name,file.size,file.lastModified));
+  for(const file of [...e.target.files].sort(modelsFirst))if(await addFile(file))dlMark(dlKey(file.name.normalize('NFC'),file.size,file.lastModified));
   e.target.value='';drawAll();drawDl();
 });
+
+let dragN=0;const hasF=e=>e.dataTransfer&&[...e.dataTransfer.types].includes('Files'),dropOff=()=>{dragN=0;$('#drop').hidden=true};
+addEventListener('dragenter',e=>{if(hasF(e)){dragN++;$('#drop').hidden=false}});
+addEventListener('dragleave',e=>{if(hasF(e)&&--dragN<=0)dropOff()});
+addEventListener('dragover',e=>{if(hasF(e))e.preventDefault()});
+addEventListener('drop',async e=>{if(!hasF(e))return;e.preventDefault();dropOff();if(!canWrite())return;
+  const l=[...e.dataTransfer.files].filter(f=>/\.(stl|obj|3mf|gcode|gco|g)$/i.test(f.name)).sort(modelsFirst);if(!l.length){toast('PrintHub lit les STL, OBJ, 3MF et G-code');return}
+  document.querySelectorAll('dialog[open]').forEach(d=>d.close());show('fichiers');
+  for(const f of l)if(await addFile(f))dlMark(dlKey(f.name.normalize('NFC'),f.size,f.lastModified));drawAll();drawDl()});
 
 /* ---------- Dossier Téléchargements (version Mac, par le relais) ---------- */
 const dlKey=(n,s,t)=>`${n}|${s}|${Math.floor(t)}`;
@@ -979,7 +1116,7 @@ function launch(p,f,sid,infill,walls){
   const e=estimate(f,s,infill,walls);
   if(s.g<e.g){toast(`Pas assez de filament sur ${s.name}`);return false}
   put('spools',{...s,g:s.g-e.g,since:(s.since||0)-e.g});
-  put('printers',{...p,spool:s.id,job:{f:f.id,name:f.name,g:e.g,min:e.min,spool:s.id,start:Date.now()}});
+  put('printers',{...p,spool:s.id,job:{f:f.id,name:f.name,g:e.g,min:e.min,spool:s.id,start:Date.now()-(p===liveP()&&active(liveM())&&sameFile(f,liveM().fichier)?(liveM().ecoule||0)*1e3:0)}});
   drawAll();show('tableau');toast(`Impression lancée sur ${p.name}`);return true;
 }
 $('#go').addEventListener('click',()=>{
@@ -993,10 +1130,13 @@ $('#queue').addEventListener('click',()=>{
   drawAll();toast('Ajoutée à la file d\'attente');
 });
 function drawQueue(){
-  const q=[...S.queue].sort((a,b)=>a.at-b.at);$('#qwrap').hidden=!q.length;
-  $('#qlist').innerHTML=q.map(x=>`<div class="he">${pic(by('files',x.f),x.name)}<div><b>${esc(x.name)}</b><small>${esc((by('printers',x.p)||{}).name||'?')} · ${esc((by('spools',x.spool)||{}).name||'?')} · ajoutée le ${dateFr(x.at)}</small></div>
-    <div class="r"><button class="x" data-delq="${esc(x.id)}" aria-label="Retirer de la file">×</button></div></div>`).join('');
+  const q=qSort(S.queue);$('#qwrap').hidden=!q.length;
+  $('#qlist').innerHTML=q.map((x,i)=>`<div class="he">${pic(by('files',x.f),x.name)}<div><b>${esc(x.name)}</b><small>${esc((by('printers',x.p)||{}).name||'?')} · ${esc((by('spools',x.spool)||{}).name||'?')} · ajoutée le ${dateFr(x.at)}</small></div>
+    <div class="r">${q.length>1?`<button class="x" data-up="${esc(x.id)}" aria-label="Monter ${esc(x.name)}"${i?'':' disabled'}>↑</button><button class="x" data-down="${esc(x.id)}" aria-label="Descendre ${esc(x.name)}"${i<q.length-1?'':' disabled'}>↓</button>`:''}<button class="x" data-delq="${esc(x.id)}" aria-label="Retirer de la file">×</button></div></div>`).join('');
 }
+$('#qlist').addEventListener('click',e=>{const v=e.target.closest('[data-up],[data-down]');if(!v||!canWrite())return;
+  const q=qSort(S.queue),up='up'in v.dataset,i=q.findIndex(x=>x.id===(v.dataset.up||v.dataset.down)),k=i+(up?-1:1);if(i<0||k<0||k>=q.length)return;[q[i],q[k]]=[q[k],q[i]];
+  q.forEach((x,n)=>{if(x.rank!==n+1)put('queue',{...x,rank:n+1})});drawAll();const b=$(`#qlist [data-${up?'up':'down'}="${CSS.escape(q[k].id)}"]`);if(b)(b.disabled?b.parentNode.querySelector('button:not(:disabled)'):b).focus()});
 $('#qlist').addEventListener('click',e=>{const b=e.target.closest('[data-delq]');if(b&&canWrite()){del('queue',b.dataset.delq);drawAll()}});
 
 /* ---------- Historique ---------- */
@@ -1011,7 +1151,7 @@ function drawHistory(){
   $('#hstats').innerHTML=[['Impressions',list.length],['Taux de réussite',list.length?Math.round(ok/list.length*100)+' %':'—'],['Filament utilisé',wtH(g)],['Coût total',eur(c)]]
     .map(([k,v])=>`<div><span>${k}</span><strong>${v}</strong></div>`).join('');
   $('#hlist').innerHTML=list.length?list.slice(0,hMax).map(h=>`<div class="he">${pic(by('files',h.f),h.name)}<div><b>${esc(h.name)}</b>
-    <small>${esc(h.pname)} · ${dateFr(h.at)} · ${fmt(h.min)} · ${num(h.g,1)} g ${esc(h.sname)} · ${eur(h.cost||0)}</small></div>
+    <small>${esc(h.pname)} · ${dateFr(h.at)} · ${fmt(h.min)} · ${num(h.g,1)} g ${esc(h.sname)} · ${eur(h.cost||0)}</small>${h.why?`<small>Raison : ${esc(h.why)}</small>`:''}</div>
     <div class="r"><span class="st ${h.ok?'done':'fail'}">${h.ok?'Réussie':`Échouée à ${h.pct} %`}</span>${by('files',h.f)?`<button class="ghost" data-re="${esc(h.f)}" data-s="${esc(h.spool)}" data-p="${esc(h.p)}">Réimprimer</button>`:''}<button class="x" data-delh="${esc(h.id)}" aria-label="Supprimer de l'historique">×</button></div></div>`).join('')
     :`<div class="empty"><b>Aucune impression ${S.history.length?'pour ce filtre':'pour l\'instant'}</b>${S.history.length?'':'Elles apparaîtront ici quand vous indiquerez « Terminée » ou « Échouée » sur le tableau de bord.'}</div>`;
   if(list.length>hMax)$('#hlist').insertAdjacentHTML('beforeend',`<button class="ghost more" id="hmore">Afficher ${Math.min(15,list.length-hMax)} de plus (${list.length-hMax} restantes)</button>`);
@@ -1027,7 +1167,7 @@ $('#hlist').addEventListener('click',e=>{
 /* ---------- Résumé par période ---------- */
 let sumText='';
 function drawSummary(){
-  const mo=+$('#sper').value,from=new Date();from.setMonth(from.getMonth()-mo);
+  const mo=+$('#sper').value,n0=new Date(),from=new Date(n0.getFullYear(),n0.getMonth()-mo,1);from.setDate(Math.min(n0.getDate(),new Date(n0.getFullYear(),n0.getMonth()-mo+1,0).getDate()));
   const list=S.history.filter(h=>h.at>=from.getTime()),grp={};
   for(const h of list){const o=grp[h.f]||(grp[h.f]={f:h.f,name:h.name,n:0,ok:0,g:0,min:0,c:0,last:0});
     o.n++;o.ok+=h.ok?1:0;o.g+=h.g;o.min+=h.min;o.c+=h.cost||0;o.last=Math.max(o.last,h.at)}
@@ -1036,13 +1176,16 @@ function drawSummary(){
   const rate=tot.n?Math.round(tot.ok/tot.n*100)+' %':'—';
   $('#sstats').innerHTML=[['Impressions',tot.n],['Réussite',rate],['Filament',wtH(tot.g)],['Temps machine',Math.round(tot.min/60)+' h'],['Coût',eur(tot.c)]]
     .map(([k,v])=>`<div><span>${k}</span><strong>${v}</strong></div>`).join('');
-  const months=[];for(let i=mo-1;i>=0;i--){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);months.push({k:d.getFullYear()*12+d.getMonth(),l:d.toLocaleDateString('fr-FR',{month:'short'}),g:0})}
+  const months=[];for(let i=mo;i>=0;i--){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);months.push({k:d.getFullYear()*12+d.getMonth(),l:d.toLocaleDateString('fr-FR',{month:'short'}),g:0})}
   for(const h of list){const d=new Date(h.at),m=months.find(x=>x.k===d.getFullYear()*12+d.getMonth());if(m)m.g+=h.g}
+  if(months.length>1&&!months[0].g)months.shift();
   const mx=Math.max(1,...months.map(m=>m.g));
   $('#smonths').innerHTML=months.map(m=>`<div><span>${m.l}</span><span><i style="width:${m.g/mx*100}%"></i></span><span>${wt(m.g)}</span></div>`).join('');
   $('#stable').innerHTML=`<thead><tr><th>Objet</th><th class="n">Impressions</th><th class="n">Réussies</th><th class="n">Filament</th><th class="n">Temps</th><th class="n">Coût</th><th>Dernière</th></tr></thead>
   <tbody>${rows.map(o=>`<tr><td><span class="o">${pic(by('files',o.f),o.name)}${esc(o.name)}</span></td><td class="n">${o.n}</td><td class="n">${o.ok} (${Math.round(o.ok/o.n*100)} %)</td><td class="n">${num(o.g)} g<em>${kg(o.g)}</em></td><td class="n">${fmt(o.min)}</td><td class="n">${eur(o.c)}</td><td>${new Date(o.last).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}</td></tr>`).join('')||'<tr><td colspan="7">Aucune impression sur cette période.</td></tr>'}</tbody>
   ${rows.length?`<tfoot><tr><td>Total</td><td class="n">${tot.n}</td><td class="n">${tot.ok} (${rate})</td><td class="n">${num(tot.g)} g<em>${kg(tot.g)}</em></td><td class="n">${fmt(tot.min)}</td><td class="n">${eur(tot.c)}</td><td></td></tr></tfoot>`:''}`;
+  const wy={};for(const h of list)if(!h.ok&&h.why)wy[h.why]=(wy[h.why]||0)+1;const wt2=Object.entries(wy).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`${k} (${n})`).join(', ');
+  $('#swhy').hidden=!wt2;$('#swhy').textContent=wt2?`Raisons des échecs : ${wt2}`:'';
   sumText=`Résumé des impressions : ${$('#sper').selectedOptions[0].text.toLowerCase()}\n${tot.n} impressions · ${rate} de réussite · ${wt(tot.g)} de filament · ${Math.round(tot.min/60)} h · ${eur(tot.c)}\n\n`+
     rows.map(o=>`${o.name} : ${o.n} impressions, ${o.ok} réussies, ${wt(o.g)}, ${fmt(o.min)}, ${eur(o.c)}`).join('\n');
 }
@@ -1056,9 +1199,9 @@ function drawSpools(){
   if(!S.spools.length){$('#spools').innerHTML=`<div class="empty"><b>Aucune bobine</b>Ajoutez vos bobines ci-dessous, puis pesez-les pour connaître le poids exact restant.</div>`;return}
   $('#spools').innerHTML=S.spools.map(s=>{const low=s.g<150,col=/^#[0-9a-f]{6}$/i.test(s.col)?s.col:'#888888';
     const src=s.weighed?`Pesée le ${dateFr(s.weighed)}${s.since?` · ${num(-s.since)} g consommés depuis`:''}`:'Jamais pesée : calculé depuis une bobine neuve';
-    return `<div class="card sp"><div class="hd"><i style="background:${col}"></i><div><h3>${esc(s.name)}</h3>
-      <div class="spec"><select class="mat" data-mat="${esc(s.id)}" aria-label="Matière de ${esc(s.name)}">${matOpts(s.mat)}</select>${num(dens(s),2)} g/cm³ · ${num(s.dia,2)} mm · ${eur(s.eur)} la bobine</div></div>
-      <div class="rem ${low?'low':''}">${num(s.g)} g<small> / ${num(s.net)}</small></div><button class="x" data-dels="${esc(s.id)}" aria-label="Supprimer ${esc(s.name)}">×</button></div>
+    return `<div class="card sp"><div class="hd"><i style="background:${col}"></i><h3>${esc(s.name)}</h3>
+      <div class="spec"><select class="mat" data-mat="${esc(s.id)}" aria-label="Matière de ${esc(s.name)}">${matOpts(s.mat)}</select>${num(dens(s),2)} g/cm³ · ${num(s.dia,2)} mm · ${eur(s.eur)} la bobine</div>
+      <div class="rem ${low?'low':''}">${num(s.g)} g<small> / ${num(s.net)}</small></div><div class="hb"><button class="ghost sm" data-eds="${esc(s.id)}" aria-label="Modifier ${esc(s.name)}">Modifier</button><button class="x" data-dels="${esc(s.id)}" aria-label="Supprimer ${esc(s.name)}">×</button></div></div>
       <div class="bar ${low?'':'g'}"><b style="width:${Math.min(100,s.g/s.net*100)}%"></b></div>
       <div class="src">Reste ${wt(s.g)} · ≈ ${num(s.g/gPerM(s),1)} m de fil · ${src}${low?' · <b class="low">stock bas</b>':''}</div>
       <form data-w="${esc(s.id)}"><label>Poids sur la balance (g)<input type="number" inputmode="decimal" step="0.1" min="0" placeholder="${num(s.g+s.tare)}" required></label>
@@ -1072,7 +1215,7 @@ $('#spools').addEventListener('submit',e=>{
   put('spools',{...s,tare,g,weighed:Date.now(),since:0});drawAll();
   toast(`${s.name} : ${num(g,1)} g (écart de ${num(g-s.g,1)} g avec le calcul)`);
 });
-$('#spools').addEventListener('click',e=>{const b=e.target.closest('[data-dels]');if(!b||!canWrite())return;
+$('#spools').addEventListener('click',e=>{const d=e.target.closest('[data-eds]');if(d){editSpool(by('spools',d.dataset.eds));return}const b=e.target.closest('[data-dels]');if(!b||!canWrite())return;
   if(!confirmX(b,b.dataset.dels,drawSpools))return;del('spools',b.dataset.dels);drawAll();toast('Bobine supprimée')});
 $('#am').innerHTML=matOpts();
 $('#spools').addEventListener('change',e=>{const b=e.target.closest('[data-mat]');if(!b)return;
@@ -1110,7 +1253,8 @@ function drawOverview(){
     :`<div class="empty"><b>Aucune impression pour l'instant</b>Elles apparaîtront ici à la fin de chaque impression.</div>`;
 }
 $('#tableau').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;if(b.dataset.go==='histo'){show('impressions');$('#histo').scrollIntoView()}else show(b.dataset.go)});
-{const t=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});$('#today').textContent=t[0].toUpperCase()+t.slice(1)}
+function drawToday(){const t=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});$('#today').textContent=t[0].toUpperCase()+t.slice(1)}
+drawToday();
 
 /* ---------- Guide de démarrage : visible tant qu'il manque une imprimante, une bobine ou un modèle ---------- */
 function drawGuide(){
@@ -1119,10 +1263,11 @@ function drawGuide(){
     [S.files.length,'Un premier modèle','Un G-code pour le poids exact, ou un STL ou 3MF pour une estimation.','Importer un modèle','file']];
   const next=st.findIndex(x=>!x[0]),el=$('#guide');el.hidden=!ready||next<0;if(el.hidden){el.innerHTML='';return}
   const n=st.filter(x=>!x[0]).length;
-  el.innerHTML=`<div><h2>${n===3?'Bienvenue dans PrintHub':n===1?'Plus qu\'une étape':'Encore deux étapes'}</h2><p>${n===3?'Trois étapes suffisent pour suivre votre première impression.':'Ensuite, lancez votre première impression depuis l\'onglet Impressions.'}</p></div>
+  el.innerHTML=`<div><h2>${n===3?'Bienvenue dans PrintHub':n===1?'Plus qu\'une étape':'Encore deux étapes'}</h2><p>${n===3?'Trois étapes suffisent pour suivre votre première impression.':'Ensuite, lancez votre première impression depuis l\'onglet Impressions.'}</p>${n===3&&bkList.length?`<p class="lk">Une copie de vos données existe sur ce Mac, datée du ${esc(dateFr(bkList[0].date))}. <button class="link" type="button" data-step="copie">La reprendre</button></p>`:''}</div>
     <ol>${st.map(([ok,t,d,b,k],i)=>`<li class="${ok?'ok':''}"><div><b><i>${ok?'✓':i+1}</i>${t}</b><p>${d}</p></div>${ok?'<span>C\'est fait</span>':`<button class="act ${i===next?'pri':''}" type="button" data-step="${k}">${b}</button>`}</li>`).join('')}</ol>`;
 }
 $('#guide').addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(!b)return;const k=b.dataset.step;
+  if(k==='copie'){bkReset();listBk();$('#set').showModal();openBk(bkList[0].nom);return}
   if(k==='file'){show('fichiers');window.scrollTo(0,0);$('#up').click();return}
   if(k==='spool')show('filament');const i=$(k==='spool'?'#an':'#prn');i.scrollIntoView({block:'center'});i.focus()});
 function drawAll(){drawGuide();drawOverview();drawPrinters();drawFiles();fillForm();drawQueue();drawHistory();drawSpools()}
