@@ -13,7 +13,7 @@
 | **Tableau de bord** | Avancement estimé, heure de fin, filament, coût et temps machine du mois |
 | **Bibliothèque** | Import STL, OBJ et G-code, avec poids et durée lus dans le G-code |
 | **Impressions** | Estimation du filament et du coût, électricité comprise, file d'attente, historique des réussites et des échecs |
-| **Filament** | Stock par bobine, pesée sur balance, alerte quand il reste peu de fil |
+| **Filament** | 25 matières et variantes (PETG rapide, PLA soie, TPU rapide…), stock par bobine, pesée sur balance, alerte quand il reste peu de fil |
 
 ## Quatre ambiances
 
