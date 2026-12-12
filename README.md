@@ -16,15 +16,19 @@
 | **Filament** | 25 matières et variantes (PETG rapide, PLA soie, TPU rapide…), stock par bobine, pesée sur balance, alerte quand il reste peu de fil |
 | **Historique** | Réussites et échecs avec leur raison, résumé par période |
 
-## Quatre ambiances
+## Huit ambiances
 
-Les **Paramètres** (icône crantée) changent les couleurs, et votre choix est mémorisé. La police se choisit à part, parmi quatre.
+Les **Paramètres** (icône crantée) changent l'apparence, et votre choix est mémorisé. **Ma bobine** prend toute seule la couleur du filament utilisé. La police se choisit à part, parmi quatre.
 
 | Cyan | Néon |
 | --- | --- |
 | <img src="assets/ambiance-cyan.png" alt="Ambiance Cyan"> | <img src="assets/ambiance-neon.png" alt="Ambiance Néon"> |
 | **Night City** | **Synthwave** |
 | <img src="assets/ambiance-night-city.png" alt="Ambiance Night City"> | <img src="assets/ambiance-synthwave.png" alt="Ambiance Synthwave"> |
+| **Jour** | **Plan technique** |
+| <img src="assets/ambiance-jour.png" alt="Ambiance Jour, claire"> | <img src="assets/ambiance-plan-technique.png" alt="Ambiance Plan technique, papier bleu quadrillé"> |
+| **Terminal** | **Ma bobine** |
+| <img src="assets/ambiance-terminal.png" alt="Ambiance Terminal, lettres vertes sur fond noir"> | <img src="assets/ambiance-ma-bobine.png" alt="Ambiance Ma bobine, ici avec une bobine orange"> |
 
 ## Aperçu
 

@@ -10,7 +10,7 @@
 <meta property="og:type" content="website"><meta property="og:url" content="https://frenchguyy.github.io/printhub-web/"><meta property="og:image" content="https://frenchguyy.github.io/printhub-web/assets/partage.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link href="lib/fonts/polices.css" rel="stylesheet">
-<script>try{const t=localStorage.getItem('ph-theme');if(['neon','nuit','synth'].includes(t))document.documentElement.dataset.theme=t}catch(e){}
+<script>try{const t=localStorage.getItem('ph-theme');if(['neon','nuit','synth','jour','plan','term','bobine'].includes(t))document.documentElement.dataset.theme=t}catch(e){}
 try{const f=localStorage.getItem('ph-police');if(['futur','tech','sys'].includes(f)){document.documentElement.dataset.font=f}}catch(e){}
 /* Taille de l'interface : calculée à l'ouverture, et quand la fenêtre change. Agrandit sur les écrans 2K et 4K, jamais sous 1.
    Si seul le zoom du navigateur change, on garde la taille pour ne pas annuler le choix de l'utilisateur. */
@@ -130,6 +130,8 @@ h2.sub{font-size:19px;margin:30px 0 12px}
 .now{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center;margin-top:16px;background:var(--well);border:1px solid var(--n7);border-radius:12px;padding:10px}
 .run .now{margin:0}
 .now img,.now svg,.now .ph{width:76px;height:76px;border-radius:10px;background:var(--pan2);display:block;object-fit:contain}
+.now .mach{padding:2px;fill:none;stroke:var(--mut);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mach .a{stroke:var(--cy)}.mach .f{fill:var(--cy);stroke:none}.mach .d{opacity:.45}
 .now b{display:block;font-size:15px;overflow-wrap:anywhere}
 .now small{color:var(--mut);font-size:14px;display:block}
 .fin{font:600 22px/1.2 var(--hd);margin-top:10px}
@@ -143,7 +145,7 @@ h2.sub{font-size:19px;margin:30px 0 12px}
 .kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
 .kv div{background:var(--well);border:1px solid var(--n7);border-radius:12px;padding:10px 12px}
 .kv span{color:var(--mut);display:block;font-size:14px}
-.kv strong{font:600 16px var(--hd)}
+.kv strong{font:600 16px var(--hd);overflow-wrap:anywhere}.kv strong small{display:block;font:500 14px var(--bd);color:var(--mut)}.kv.k1{grid-template-columns:1fr}.kv.lib{grid-template-columns:1fr 1fr 2fr}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);margin-top:18px;padding-top:14px;font-size:14px;color:var(--mut)}
 .foot .btns{margin:0}.foot .ft{flex:1 0 100%}.foot .ghost.sm{min-height:36px;margin-inline:0 4px}
 .gauge{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin-bottom:16px}
@@ -173,8 +175,8 @@ button.act,label.act{background:var(--pan2);color:var(--ink);border:1px solid va
 button.act:hover,label.act:hover{border-color:var(--n8);background:var(--n9)}
 .act.pri{background:var(--cy);color:var(--oncy);border-color:var(--cy)}
 .act.pri:hover{background:var(--cy3);border-color:var(--cy3);box-shadow:0 0 0 4px rgba(var(--ca),.14)}
-.act.okb{background:var(--ok);color:#06180F;border-color:var(--ok)}
-.act.okb:hover{background:#5ACF93;border-color:#5ACF93}
+.act.okb{background:var(--ok);color:var(--onok,#06180F);border-color:var(--ok)}
+.act.okb:hover{background:var(--ok3,#5ACF93);border-color:var(--ok3,#5ACF93)}
 label.act:focus-within{outline:2px solid var(--cy);outline-offset:2px}
 button:disabled,button:disabled:hover{opacity:.4;cursor:not-allowed;box-shadow:none}
 button.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:12px;font:600 14px var(--bd);padding:0 14px;min-height:44px;cursor:pointer;transition:border-color .15s,background .15s}
@@ -302,6 +304,37 @@ tfoot td{font-weight:700;border-bottom:0;color:var(--cy)}
 .ths i{display:block;height:44px;border-radius:9px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 .ths .fs{display:block;font-size:24px;line-height:1.2;font-weight:600}.ths small{color:var(--mut);font-size:14px;line-height:1.4}.ths.fts button{gap:6px}
 .sp .src{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 14px}.sp .src>span{flex:1 1 200px}
+/* ---- Ambiances qui changent aussi les formes et la matière ---- */
+:root[data-theme=jour]{color-scheme:light;--bg:#EDF1F4;--pan:#FFFFFF;--pan2:#E4EBF0;--well:#F4F7F9;--line:#C9D4DD;--ink:#14202B;--mut:#50606E;--trk:#DCE4EA;--cy:#006C78;--cy2:#00A3B2;--cy3:#005660;--oncy:#FFFFFF;--ok:#17713F;--okt:rgba(23,113,63,.12);--onok:#FFFFFF;--ok3:#115B32;--warn:#8A5600;--err:#B92735;--errt:rgba(185,39,53,.09);--n1:#D5DEE6;--n2:#E9EFF3;--n3:#FAFCFD;--n4:#EFF3F6;--n5:#758492;--n6:#D9E1E8;--n7:#DAE2E9;--n8:#93A3B1;--n9:#D8E1E8;--n10:#EBF0F4;--n11:#6B7A88;--n12:#AEBCC8;--n13:#E6EDF2;--ca:0,108,120;--cb:0,163,178;--cc:255,160,60;--cd:0,163,178;--cw:255,255,255}
+[data-theme=jour] .card{box-shadow:0 1px 2px rgba(20,32,43,.06),0 14px 30px -22px rgba(20,32,43,.45)}
+[data-theme=jour] :is(dialog,.toast,.menu>div){box-shadow:0 24px 60px -24px rgba(20,32,43,.5)}[data-theme=jour] dialog::backdrop{background:rgba(30,45,58,.45)}
+[data-theme=jour] .banner{color:#6E4500}[data-theme=jour] #drop{background:rgba(244,247,249,.94)}
+:root[data-theme=plan]{--bg:#0A2D5C;--pan:#0E376C;--pan2:#18477F;--well:#0B3061;--line:#5D86B8;--ink:#F2F8FF;--mut:#B4CCE8;--trk:#28548A;--cy:#FFC09A;--cy2:#FF9466;--cy3:#FFD5BC;--oncy:#2A1206;--ok:#7BE3B0;--okt:rgba(123,227,176,.14);--warn:#FFD166;--err:#FFB0B4;--errt:rgba(255,176,180,.13);--n1:#3C69A0;--n2:#13407A;--n3:#0E376C;--n4:#0B3061;--n5:#8AAAD0;--n6:#4673A9;--n7:#3B679D;--n8:#9DBBDD;--n9:#1D4E88;--n10:#14427B;--n11:#86A6CC;--n12:#86A9D2;--n13:#14427B;--ca:255,192,154;--cb:120,175,235;--cc:120,175,235;--cd:255,148,102;--cw:9,40,83}
+[data-theme=plan] body{background:linear-gradient(rgba(160,200,245,.16) 1px,transparent 1px) 0 0/120px 120px,linear-gradient(90deg,rgba(160,200,245,.16) 1px,transparent 1px) 0 0/120px 120px,linear-gradient(rgba(160,200,245,.07) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(160,200,245,.07) 1px,transparent 1px) 0 0/24px 24px,var(--bg)}
+/* traits de coupe aux quatre coins des cartes */
+[data-theme=plan] :is(.card,.kpi){--k:linear-gradient(var(--ink),var(--ink));box-shadow:none;background:var(--k) 0 0/14px 2px,var(--k) 0 0/2px 14px,var(--k) 100% 0/14px 2px,var(--k) 100% 0/2px 14px,var(--k) 0 100%/14px 2px,var(--k) 0 100%/2px 14px,var(--k) 100% 100%/14px 2px,var(--k) 100% 100%/2px 14px,var(--pan);background-repeat:no-repeat}
+[data-theme=plan] .pr::before{display:none}
+[data-theme=plan] nav button[aria-selected=true]{border-color:var(--cy);border-inline-start-width:4px}
+[data-theme=plan] :is(.bar b,.mb i){background:repeating-linear-gradient(115deg,var(--cy) 0 5px,var(--cy2) 5px 8px)}[data-theme=plan] .bar.lo b{background:var(--warn)}[data-theme=plan] .bar.g b{background:var(--ok)}
+[data-theme=plan] .cols div:not(.z) i{background:repeating-linear-gradient(135deg,rgba(var(--ca),.85) 0 2px,rgba(var(--ca),.18) 2px 8px);border:1.5px solid var(--cy)}
+:root[data-theme=term]{--bg:#040805;--pan:#08110A;--pan2:#10220F;--well:#050B06;--line:#24552F;--ink:#C9FFD4;--mut:#6CC583;--trk:#15321B;--cy:#4DFF7C;--cy2:#1FB84C;--cy3:#A2FFB8;--oncy:#031006;--ok:#4DFF7C;--okt:rgba(77,255,124,.12);--warn:#FFC94A;--err:#FF8A7A;--errt:rgba(255,138,122,.12);--n1:#1B4224;--n2:#0D1F11;--n3:#08110A;--n4:#050B06;--n5:#458457;--n6:#1D4627;--n7:#193D22;--n8:#3C8A4E;--n9:#15321B;--n10:#0D1F11;--n11:#3F7B50;--n12:#347845;--n13:#0E2213;--ca:77,255,124;--cb:30,140,60;--cc:30,140,60;--cd:31,184,76;--cw:4,9,5}
+:root[data-theme=term]:not([data-font]){--hd:ui-monospace,'SF Mono',Menlo,Consolas,monospace;--bd:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+[data-theme=term]:not([data-font]) body{font-size:15px;letter-spacing:-.02em}[data-theme=term]:not([data-font]) :is(.kpi span,.kpi small,.ring small){letter-spacing:-.07em}
+[data-theme=term] body::after{content:"";position:fixed;inset:0;z-index:30;pointer-events:none;background:repeating-linear-gradient(rgba(0,0,0,.16) 0 1px,transparent 1px 3px)}
+[data-theme=term] :is(.topbar h1,.kpi strong,.ring b,.gauge strong){text-shadow:0 0 12px rgba(var(--ca),.55)}
+[data-theme=term] #vt::before{content:"> ";color:var(--cy)}[data-theme=term] #vt::after{content:"";display:inline-block;width:.5em;height:.85em;margin-inline-start:.25em;vertical-align:-.06em;background:var(--cy);animation:curseur 1.1s steps(1) infinite}
+@keyframes curseur{50%{opacity:0}}@media(prefers-reduced-motion:reduce){#vt::after{animation:none!important}}
+[data-theme=term] nav button[aria-selected=true]{background:var(--cy);color:var(--oncy);border-color:var(--cy)}
+[data-theme=term] .card{box-shadow:none}[data-theme=term] .pr::before{display:none}
+[data-theme=term] :is(.bar b,.mb i){background:repeating-linear-gradient(90deg,var(--cy) 0 6px,transparent 6px 8px)}[data-theme=term] .bar.lo b{background:repeating-linear-gradient(90deg,var(--warn) 0 6px,transparent 6px 8px)}
+[data-theme=term] .cols div:not(.z) i{background:repeating-linear-gradient(0deg,var(--cy) 0 6px,transparent 6px 8px)}
+/* angles droits ; les ronds utiles (bobines, pastilles) restent ronds */
+:root:is([data-theme=plan],[data-theme=term]) :is(nav button,.sidef,.card,.kpi,.kpi i,.empty,.banner,.now,.now img,.now svg,.kv div,.nxt,.st,.bar,.bar b,.cols i,.rec>div,.rec img,.rec svg,button.act,label.act,button.ghost,button.x,.link,input,select,.file,.thumb,.tag,.est div,.stats div,.he,.he img,.he svg,dialog,.mb i,.toast,.menu summary,.menu>div,.menu>div button,.guide li,.ths button,.ths i,.bub,.al,#drop,td img,td svg){border-radius:0}
+/* Ma bobine : teinte calculée d'après le filament utilisé (voir teinte()) */
+:root[data-theme=bobine]{--th:190;--err:#F78A93;--ts:10%;--bg:hsl(var(--th) var(--ts) 5%);--pan:hsl(var(--th) var(--ts) 10%);--pan2:hsl(var(--th) var(--ts) 16%);--well:hsl(var(--th) var(--ts) 7.5%);--line:hsl(var(--th) var(--ts) 24%);--ink:#F3F4F5;--mut:hsl(var(--th) 8% 68%);--trk:hsl(var(--th) var(--ts) 19%);--n1:hsl(var(--th) var(--ts) 16%);--n2:hsl(var(--th) var(--ts) 13%);--n3:hsl(var(--th) var(--ts) 12%);--n4:hsl(var(--th) var(--ts) 8%);--n5:hsl(var(--th) 8% 48%);--n6:hsl(var(--th) var(--ts) 18%);--n7:hsl(var(--th) var(--ts) 16%);--n8:hsl(var(--th) var(--ts) 36%);--n9:hsl(var(--th) var(--ts) 21%);--n10:hsl(var(--th) var(--ts) 14%);--n11:hsl(var(--th) 8% 44%);--n12:hsl(var(--th) var(--ts) 28%);--n13:hsl(var(--th) var(--ts) 14%);--cw:14,15,17;--cy:#D3DAE1;--cy2:#9AA5B0;--cy3:#EEF2F5;--oncy:#0B0D10;--ca:211,218,225;--cb:211,218,225;--cc:154,165,176;--cd:154,165,176}
+[data-theme=bobine] .pr::before{width:420px;height:420px;right:-150px;top:-230px;background:repeating-radial-gradient(circle,transparent 0 5px,rgba(var(--ca),.15) 5px 6.5px);-webkit-mask:radial-gradient(closest-side,transparent 30%,#000 31% 99%,transparent);mask:radial-gradient(closest-side,transparent 30%,#000 31% 99%,transparent)}
+:root:is([data-theme=jour],[data-theme=plan]) .act.pri{box-shadow:none}:root:is([data-theme=jour],[data-theme=plan]) .brand svg{filter:none}
+.ths b+small{margin-top:-6px}
 </style>
 </head>
 <body>
@@ -321,7 +354,7 @@ tfoot td{font-weight:700;border-bottom:0;color:var(--cy)}
 <script>
 /* Composant logo PrintHub : buse dans un cadre géométrique, « Print » clair et « Hub » cyan */
 function PrintHubLogo({word=true,mono=false}={}){
-  const a=mono?'currentColor':'#E8F0F5',c=mono?'currentColor':'var(--cy)';
+  const a='currentColor',c=mono?'currentColor':'var(--cy)';
   const icon=`<g fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30V19L32 7l22 12v11" stroke="${a}"/><path d="M10 36v7l7 6M54 36v7l-7 6" style="stroke:${c}"/><path d="M17 21h30" stroke="${a}" stroke-width="3"/><rect x="26" y="15" width="12" height="10" rx="2" fill="${a}" stroke="none"/><path d="M28.5 25h7l-2 5h-3z" fill="${a}" stroke="none"/><path d="M32 31.5c0 3-4 2.6-4 5.2 0 1.6 2.2 2 4.3 2" style="stroke:${c}" stroke-width="2"/><rect x="23" y="41" width="18" height="3" rx="1.5" style="fill:${c};stroke:none"/><rect x="19" y="46.5" width="26" height="3.5" rx="1.75" style="fill:${c};stroke:none"/></g>`;
   const txt=`<g transform="translate(76 12)" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path stroke="${a}" d="M2.5 35V7.5H12a8 8 0 0 1 0 16H2.5M30.5 35V23a7.5 7.5 0 0 1 7.5-7.5H42M50.5 35V15.5M50.5 7.5v.01M59.5 35V15.5M59.5 23a7.5 7.5 0 0 1 15 0V35M88.5 7.5V29a6 6 0 0 0 6 6H97M84 15.5h12"/><g style="stroke:${c}"><path d="M106.5 7.5V35M128.5 7.5V35M106.5 21h22M138.5 15.5v12a7.5 7.5 0 0 0 15 0M153.5 15.5V35M163.5 7.5V35"/><circle cx="173.25" cy="25.25" r="9.75"/></g></g>`;
   return `<svg viewBox="0 0 ${word?268:64} 64" aria-hidden="true">${icon}${word?txt:''}</svg>`;
@@ -429,10 +462,10 @@ document.querySelectorAll('[data-logo]').forEach(el=>el.innerHTML=PrintHubLogo({
   <div class="in">
     <div class="bub" id="i-set" hidden><p>Réglez ici l'apparence, le calcul des coûts et vos sauvegardes. Chaque changement est enregistré tout de suite, il n'y a rien à valider. Touchez un <b>i</b> pour savoir à quoi sert une partie.</p></div>
     <section><h4 id="tht">Ambiance <button class="inf" type="button" aria-label="Aide : Ambiance" aria-expanded="false" aria-controls="i-amb">i</button></h4>
-      <div class="bub" id="i-amb" hidden><p>Choisissez les couleurs de PrintHub. Cela ne change que l'apparence, jamais vos données.</p></div>
+      <div class="bub" id="i-amb" hidden><p>Choisissez l'apparence de PrintHub. Cela ne change jamais vos données. <b>Ma bobine</b> prend la couleur du filament de l'impression en cours, ou de la bobine montée sur l'imprimante. <b>Terminal</b> a sa propre écriture tant que la police est sur « Origine ».</p></div>
       <div class="ths" id="ths" role="radiogroup" aria-labelledby="tht"></div></section>
     <section><h4 id="pot">Police <button class="inf" type="button" aria-label="Aide : Police" aria-expanded="false" aria-controls="i-pol">i</button></h4>
-      <div class="bub" id="i-pol" hidden><p>Choisissez l'écriture de PrintHub. Elle est indépendante de l'ambiance : toutes les combinaisons sont possibles.</p></div>
+      <div class="bub" id="i-pol" hidden><p>Choisissez l'écriture de PrintHub. Toutes les combinaisons avec les ambiances sont possibles.</p></div>
       <div class="ths fts" id="pol" role="radiogroup" aria-labelledby="pot"></div></section>
     <section><h4>Coût de l'électricité <button class="inf" type="button" aria-label="Aide : Coût de l'électricité" aria-expanded="false" aria-controls="i-cou">i</button></h4>
       <div class="bub" id="i-cou" hidden>
@@ -588,15 +621,36 @@ function del(c,id){S[c]=S[c].filter(x=>x.id!==id);if(local)return store(c);if(db
 })();
 
 /* ---------- Ambiance ---------- */
-const THEMES=[['','Cyan','#090D12','#00B3C7','#3BE6F2'],['neon','Néon','#0D0813','#00E5FF','#FF2E93'],['nuit','Night City','#0F0E0C','#FF3B5F','#FCEE0A'],['synth','Synthwave','#090813','#FF7A4D','#B877FF']];
+const THEMES=[['','Cyan','Sombre et net','linear-gradient(90deg,#090D12 45%,#00B3C7,#3BE6F2)'],['neon','Néon','Rose et bleu électriques','linear-gradient(90deg,#0D0813 45%,#00E5FF,#FF2E93)'],['nuit','Night City','Jaune et rouge, cyberpunk','linear-gradient(90deg,#0F0E0C 45%,#FF3B5F,#FCEE0A)'],['synth','Synthwave','Violet et orange','linear-gradient(90deg,#090813 45%,#FF7A4D,#B877FF)'],
+  ['jour','Jour','Claire, pour une pièce lumineuse','linear-gradient(90deg,#FFFFFF 45%,#00A3B2,#006C78)'],['plan','Plan technique','Papier bleu quadrillé, angles droits','linear-gradient(90deg,transparent 60%,#FFC09A 60%),linear-gradient(rgba(190,220,255,.3) 1px,transparent 1px) 0 0/11px 11px,linear-gradient(90deg,rgba(190,220,255,.3) 1px,transparent 1px) 0 0/11px 11px,#0A2D5C'],['term','Terminal','Vieil écran à lettres vertes','repeating-linear-gradient(90deg,#4DFF7C 0 6px,transparent 6px 9px) 100% 50%/45% 10px no-repeat,#040805'],['bobine','Ma bobine','Suit la couleur du filament utilisé','linear-gradient(90deg,#111315 45%,var(--bob,#D3DAE1))']];
+/* Ma bobine : la couleur vient de la bobine en cours, sinon de celle de l'imprimante, de la dernière impression, puis de la première du stock */
+const TV=['--th','--ts','--cy','--cy2','--cy3','--ca','--cb','--cc','--cd'];
+function teinte(){
+  const el=document.documentElement,p=S.printers.find(x=>x.job)||S.printers.find(x=>by('spools',x.spool))||{},h=S.history.reduce((a,x)=>!a||x.at>a.at?x:a,null);
+  const s=by('spools',p.job?p.job.spool:p.spool)||h&&by('spools',h.spool)||S.spools[0],m=/^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(s&&s.col||'');
+  const off=()=>TV.forEach(v=>el.style.removeProperty(v));
+  if(!m){off();$('#ths').style.removeProperty('--bob');return}
+  const [r,g,b]=m.slice(1).map(x=>parseInt(x,16)/255),M=Math.max(r,g,b),n=Math.min(r,g,b),d=M-n,l=(M+n)/2,sat=d?d/(1-Math.abs(2*l-1)):0;
+  const H=d?(M===r?(g-b)/d+(g<b?6:0):M===g?(b-r)/d+2:(r-g)/d+4)*60:210,gris=d<.12; // noir, blanc et gris : accent argenté
+  const rgb=(h,s,l)=>[0,8,4].map(k=>{const q=(k+h/30)%12;return Math.round(255*(l-s*Math.min(l,1-l)*Math.max(-1,Math.min(q-3,9-q,1))))});
+  const lum=c=>c.map(x=>(x/=255)<=.03928?x/12.92:((x+.055)/1.055)**2.4).reduce((a,x,i)=>a+x*[.2126,.7152,.0722][i],0);
+  const sa=gris?.14:Math.min(.95,Math.max(.6,sat));let L=gris?.84:Math.max(.5,Math.min(.72,l));
+  while(L<.9&&lum(rgb(H,sa,L))<.3)L+=.01; // toujours assez clair pour rester lisible sur fond sombre
+  const c=rgb(H,sa,L),c2=rgb((H+(gris?0:14))%360,sa,Math.max(.42,L-.14)),hex=x=>`rgb(${x})`;
+  $('#ths').style.setProperty('--bob',hex(c));
+  if(el.dataset.theme!=='bobine'){off();return}
+  const v={'--th':Math.round(H),'--ts':gris?'5%':'18%','--cy':hex(c),'--cy2':hex(c2),'--cy3':hex(rgb(H,sa,Math.min(.94,L+.1))),'--ca':c+'','--cb':c+'','--cc':c2+'','--cd':c2+''};
+  for(const k in v)el.style.setProperty(k,v[k]);
+}
 function setTheme(t,save){
   if(!THEMES.some(x=>x[0]===t))t='';
   const el=document.documentElement;if(t)el.dataset.theme=t;else delete el.dataset.theme;
   document.querySelectorAll('#ths button').forEach(b=>{const on=b.dataset.t===t;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1});
+  teinte();
   try{localStorage.setItem('ph-theme',t)}catch(e){}
   if(save&&db)db.collection('prefs').doc('theme').set({t}).catch(fail); // suit le compte d'un appareil à l'autre
 }
-$('#ths').innerHTML=THEMES.map(([t,n,bg,a,b])=>`<button type="button" role="radio" data-t="${t}"><i style="background:linear-gradient(90deg,${bg} 45%,${a},${b})"></i><b>${n}</b></button>`).join('');
+$('#ths').innerHTML=THEMES.map(([t,n,d,bg])=>`<button type="button" role="radio" data-t="${t}"><i style="background:${bg}"></i><b>${n}</b><small>${d}</small></button>`).join('');
 function pick(el,set){ // clic et flèches du clavier
   el.addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(b.dataset.t,true)});
   el.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!d)return;e.preventDefault();
@@ -812,11 +866,12 @@ $('#prnew').addEventListener('click',newPrinter);
 function editPrinter(p){
   const q=S.queue.filter(x=>x.p===p.id);
   edit({title:`Modifier ${p.name}`,html:`<label>Nom<input name="name" required maxlength="60" value="${esc(p.name)}"></label><label>Buse (mm)<select name="noz">${nozs(p.noz)}</select></label>
+    ${!p.job&&S.spools.length?`<label class="w">Bobine montée<select name="spool"><option value="">Aucune</option>${S.spools.map(s=>`<option value="${esc(s.id)}"${s.id===p.spool?' selected':''}>${esc(s.name)} (${num(s.g)} g)</option>`).join('')}</select></label>`:''}
     ${RELAIS&&S.printers.length>1?`<label class="ck"><input type="checkbox" name="live"${p.live?' checked':''}>C'est l'imprimante suivie en direct par ce Mac</label>`:''}
     <p class="note">Supprimer l'imprimante garde son historique.${q.length?` Ses ${q.length} impression${q.length>1?'s':''} en attente ${q.length>1?'seront retirées':'sera retirée'}.`:''}</p>`,
     save:d=>{const name=d.get('name').trim();if(!name)return['name','À remplir'];
       if(d.get('live'))for(const o of S.printers)if(o.live&&o.id!==p.id)put('printers',{...o,live:false});
-      put('printers',{...by('printers',p.id),name,noz:+d.get('noz'),live:!!d.get('live')||(S.printers.length===1&&!!p.live)});toast('Imprimante modifiée')},
+      put('printers',{...by('printers',p.id),name,noz:+d.get('noz'),...(d.has('spool')?{spool:d.get('spool')||null}:{}),live:!!d.get('live')||(S.printers.length===1&&!!p.live)});toast('Imprimante modifiée')},
     del:()=>{if((by('printers',p.id)||{}).job){oops('Arrêtez d\'abord le suivi de l\'impression en cours');return false}withUndo(`${p.name} supprimée`,()=>{q.forEach(x=>del('queue',x.id));del('printers',p.id)})}});
 }
 const matInfo=m=>{const x=MATS[m]||MATS.PLA;return `${num(x.d,2)} g/cm³ · buse ${x.t[0]} °C · plateau ${x.t[1]} °C`};
@@ -891,6 +946,8 @@ function trackLive(){ // garde la progression réelle avec l'impression, même s
 const ALERT={109:'Plus de filament',1026:'Nivellement du plateau à refaire'};
 const alertsOf=m=>m&&m.alertes&&m.alertes.length?`<p class="al">⚠ ${m.alertes.map(c=>ALERT[c]||`Problème signalé, code ${num(c)}`).join(' · ')}. Regardez l'écran de l'imprimante.</p>`:'';
 const deg=a=>Array.isArray(a)&&a[0]!=null?`${num(a[0])} °C${a[1]?` / ${num(a[1])}`:''}`:'—';
+// dessin de l'imprimante quand elle est libre : cadre, rail, tête, plateau
+const MACH='<svg class="mach" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="6" width="48" height="52" rx="6"/><path d="M8 49h48"/><path class="d" d="M15 13v29M49 13v29"/><path d="M15 20h34"/><rect x="26" y="15" width="12" height="10" rx="2" fill="var(--pan2)"/><path class="a" d="M29 25h6l-1.6 4.5h-2.8z"/><path class="a" d="M19 42h26" stroke-width="3"/><rect class="f" x="14" y="52" width="9" height="3" rx="1.5"/><path class="d" d="M44 53.5h6"/></svg>';
 const cell=(k,v)=>`<div><span>${k}</span><strong>${v}</strong></div>`;
 function drawPrinters(){
   $('#nolive').hidden=!!liveM()||!S.printers.length;$('#prnew').hidden=!S.printers.length;
@@ -926,9 +983,11 @@ function drawPrinters(){
       btn=`<button class="act pri" data-track="${esc(p.id)}">Suivre dans PrintHub</button>`;
     }else{
       const nx=q[0],nf=nx&&by('files',nx.f);
-      body=`<div class="now">${nx?pic(nf,nx.name):'<span class="ph"></span>'}<div><small>${nx?'Prochaine dans la file':'Aucune impression'}</small><b>${nx?esc(nx.name):'Machine disponible'}</b>
-        <small>${nx?esc((by('spools',nx.spool)||{}).name||''):'File d\'attente vide'}${q.length>1?` · ${q.length} en attente`:''}${m?` · buse ${deg(m.buse)} · plateau ${deg(m.plateau)}`:''}</small></div></div>`;
-      btn=nx?`<button class="act pri" data-next="${esc(nx.id)}">Suivre cette impression</button>`:`<button class="ghost" data-start="${esc(p.id)}">Nouvelle impression</button>`;
+      body=`<div class="now">${nx?pic(nf,nx.name):MACH}<div><small>${nx?'Prochaine dans la file':'Aucune impression en cours'}</small><b>${nx?esc(nx.name):'Machine disponible'}</b>
+        <small>${nx?esc((by('spools',nx.spool)||{}).name||''):'File d\'attente vide'}${q.length>1?` · ${q.length} en attente`:''}</small></div></div>`;
+      const der=S.history.filter(h=>h.p===p.id).reduce((a,h)=>!a||h.at>a.at?h:a,null);
+      if(m||der)body+=`<div class="kv ${m?'lib':'k1'}">${m?cell('Buse',deg(m.buse))+cell('Plateau',deg(m.plateau)):''}${cell('Dernière impression',der?`${esc(der.name)} <small>${der.ok?'réussie':'échouée'} le ${new Date(der.at).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}</small>`:'Aucune')}</div>`;
+      btn=nx?`<button class="act pri" data-next="${esc(nx.id)}">Suivre cette impression</button>`:`<button class="${S.files.length&&S.spools.length?'act pri':'ghost'}" data-start="${esc(p.id)}">Nouvelle impression</button>`;
     }
     if((j||out)&&q.length)body+=`<p class="nxt"><span>Ensuite : <b>${esc(q[0].name)}</b> · ${q.length} en attente</span><button class="link" type="button" data-go="impressions">Voir la file</button></p>`;
     const prints=S.history.filter(h=>h.p===p.id),hrs=prints.reduce((a,h)=>a+h.min,0)/60;
@@ -1331,7 +1390,7 @@ $('#guide').addEventListener('click',e=>{const b=e.target.closest('[data-step]')
   if(k==='copie'){bkReset();listBk();$('#set').showModal();openBk(bkList[0].nom);return}
   if(k==='file'){show('fichiers');window.scrollTo(0,0);$('#up').click();return}
   if(k==='spool')newSpool();else newPrinter()});
-function drawAll(){drawGuide();drawOverview();drawPrinters();drawFiles();fillForm();drawQueue();drawHistory();drawSpools()}
+function drawAll(){teinte();drawGuide();drawOverview();drawPrinters();drawFiles();fillForm();drawQueue();drawHistory();drawSpools()}
 let view='';
 document.querySelectorAll('nav button').forEach(b=>{const s=$('#'+b.dataset.v);b.id='t-'+s.id;b.setAttribute('aria-controls',s.id);s.setAttribute('role','tabpanel');s.setAttribute('aria-labelledby',b.id)});
 function show(v){
