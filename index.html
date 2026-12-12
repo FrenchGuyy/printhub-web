@@ -216,6 +216,14 @@ button.ghost.sm{min-height:32px;font-size:14px;padding:0 12px;margin-inline-star
 .tag{display:inline-block;font-size:14px;font-weight:600;background:var(--pan2);color:var(--mut);border-radius:99px;padding:2px 9px;margin-right:4px}
 .tag.ex{background:var(--cyt);color:var(--cy)}
 
+/* ---- Recherche en ligne ---- */
+.net{padding:0;margin-bottom:16px}.net summary{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 18px;cursor:pointer;font:600 15.5px var(--hd);list-style:none}.net summary::-webkit-details-marker{display:none}
+.net summary::after{content:"";margin-inline-start:auto;width:8px;height:8px;border:solid var(--mut);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .15s}.net[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.net summary svg{width:19px;height:19px;flex:none;fill:none;stroke:var(--cy);stroke-width:1.7;stroke-linecap:round}.net summary:hover{color:var(--cy)}
+.net form{display:grid;gap:12px;padding:4px 18px 0}.net>.note{margin:0;padding:12px 18px 18px;line-height:1.5}
+.sites{display:flex;flex-wrap:wrap;gap:8px}.sites a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--pan2);color:var(--ink);font:600 14px var(--bd);text-decoration:none;transition:border-color .15s,background .15s}
+.sites a:hover{border-color:var(--n8);background:var(--n9)}.sites a.last{border-color:var(--cy);color:var(--cy);background:var(--cyt)}.sites a::after{content:"↗";color:var(--mut);font-size:13px}.sites a.last::after{color:inherit}.sites a.photo{background:none;margin-inline-start:auto}
+
 /* ---- Impressions ---- */
 form.plan{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));align-items:end}
 .est{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px}
@@ -329,7 +337,7 @@ tfoot td{font-weight:700;border-bottom:0;color:var(--cy)}
 [data-theme=term] :is(.bar b,.mb i){background:repeating-linear-gradient(90deg,var(--cy) 0 6px,transparent 6px 8px)}[data-theme=term] .bar.lo b{background:repeating-linear-gradient(90deg,var(--warn) 0 6px,transparent 6px 8px)}
 [data-theme=term] .cols div:not(.z) i{background:repeating-linear-gradient(0deg,var(--cy) 0 6px,transparent 6px 8px)}
 /* angles droits ; les ronds utiles (bobines, pastilles) restent ronds */
-:root:is([data-theme=plan],[data-theme=term]) :is(nav button,.sidef,.card,.kpi,.kpi i,.empty,.banner,.now,.now img,.now svg,.kv div,.nxt,.st,.bar,.bar b,.cols i,.rec>div,.rec img,.rec svg,button.act,label.act,button.ghost,button.x,.link,input,select,.file,.thumb,.tag,.est div,.stats div,.he,.he img,.he svg,dialog,.mb i,.toast,.menu summary,.menu>div,.menu>div button,.guide li,.ths button,.ths i,.bub,.al,#drop,td img,td svg){border-radius:0}
+:root:is([data-theme=plan],[data-theme=term]) :is(nav button,.sidef,.card,.kpi,.kpi i,.empty,.banner,.now,.now img,.now svg,.kv div,.nxt,.st,.bar,.bar b,.cols i,.rec>div,.rec img,.rec svg,button.act,label.act,button.ghost,button.x,.link,input,select,.file,.thumb,.tag,.est div,.stats div,.he,.he img,.he svg,dialog,.mb i,.toast,.menu summary,.menu>div,.menu>div button,.sites a,.guide li,.ths button,.ths i,.bub,.al,#drop,td img,td svg){border-radius:0}
 /* Ma bobine : teinte calculée d'après le filament utilisé (voir teinte()) */
 :root[data-theme=bobine]{--th:190;--err:#F78A93;--ts:10%;--bg:hsl(var(--th) var(--ts) 5%);--pan:hsl(var(--th) var(--ts) 10%);--pan2:hsl(var(--th) var(--ts) 16%);--well:hsl(var(--th) var(--ts) 7.5%);--line:hsl(var(--th) var(--ts) 24%);--ink:#F3F4F5;--mut:hsl(var(--th) 8% 68%);--trk:hsl(var(--th) var(--ts) 19%);--n1:hsl(var(--th) var(--ts) 16%);--n2:hsl(var(--th) var(--ts) 13%);--n3:hsl(var(--th) var(--ts) 12%);--n4:hsl(var(--th) var(--ts) 8%);--n5:hsl(var(--th) 8% 48%);--n6:hsl(var(--th) var(--ts) 18%);--n7:hsl(var(--th) var(--ts) 16%);--n8:hsl(var(--th) var(--ts) 36%);--n9:hsl(var(--th) var(--ts) 21%);--n10:hsl(var(--th) var(--ts) 14%);--n11:hsl(var(--th) 8% 44%);--n12:hsl(var(--th) var(--ts) 28%);--n13:hsl(var(--th) var(--ts) 14%);--cw:14,15,17;--cy:#D3DAE1;--cy2:#9AA5B0;--cy3:#EEF2F5;--oncy:#0B0D10;--ca:211,218,225;--cb:211,218,225;--cc:154,165,176;--cd:154,165,176}
 [data-theme=bobine] .pr::before{width:420px;height:420px;right:-150px;top:-230px;background:repeating-radial-gradient(circle,transparent 0 5px,rgba(var(--ca),.15) 5px 6.5px);-webkit-mask:radial-gradient(closest-side,transparent 30%,#000 31% 99%,transparent);mask:radial-gradient(closest-side,transparent 30%,#000 31% 99%,transparent)}
@@ -385,8 +393,13 @@ document.querySelectorAll('[data-logo]').forEach(el=>el.innerHTML=PrintHubLogo({
       <div><h2>Vos modèles</h2><p>Importez un STL, un OBJ ou un 3MF pour l'aperçu 3D, puis le G-code exporté d'Elegoo Slicer pour le poids exact : il est associé au modèle du même nom. Vous pouvez aussi glisser les fichiers sur la page.</p></div>
       <div class="btns" style="margin:0"><label class="act pri">+ Ajouter un fichier<input type="file" id="up" accept=".stl,.obj,.3mf,.gcode,.gco,.g" multiple hidden></label></div>
     </div>
+    <details class="card net" id="net"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c-4.6 5-4.6 12 0 17M12 3.5c4.6 5 4.6 12 0 17"/></svg>Chercher un modèle en ligne</summary>
+      <form id="netf"><label>Que cherchez-vous ?<input id="nq" type="search" maxlength="80" autocomplete="off" placeholder="Crochet sac à dos, boîte à vis…"></label>
+        <div class="sites" id="sites" role="group" aria-label="Ouvrir les résultats sur"></div></form>
+      <p class="note" id="netn"></p>
+    </details>
     <div class="fil">
-      <label>Rechercher<input id="q" type="search" placeholder="Nom ou tag…"></label>
+      <label>Rechercher dans vos modèles<input id="q" type="search" placeholder="Nom ou tag…"></label>
       <label>Tag<select id="ftag"></select></label>
       <label>Trier par<select id="fsort"><option value="added">Ajout récent</option><option value="name">Nom</option><option value="n">Plus imprimés</option><option value="min">Durée</option></select></label>
     </div>
@@ -1043,7 +1056,24 @@ function confirmX(b,id,redraw){ // premier clic : « Sûr ? », second clic dans
   pendingDel=null;return true;
 }
 const SORT={added:(a,b)=>(b.added||0)-(a.added||0),name:(a,b)=>a.name.localeCompare(b.name,'fr',{numeric:true}),n:(a,b)=>statsOf(b.id).n-statsOf(a.id).n||SORT.added(a,b),min:(a,b)=>estimate(a,spoolFor(a),20,3).min-estimate(b,spoolFor(b),20,3).min};
+/* ---------- Recherche en ligne : ouvre le site choisi, rien n'est chargé dans PrintHub ---------- */
+const SITES=[['printables','Printables',q=>`https://www.printables.com/search/models?q=${q}`],['makerworld','MakerWorld',q=>`https://makerworld.com/en/search/models?keyword=${q}`],['thingiverse','Thingiverse',q=>`https://www.thingiverse.com/search?q=${q}`],['cults','Cults3D',q=>`https://cults3d.com/fr/recherche?q=${q}`],['yeggi','Yeggi (plusieurs sites)',q=>`https://www.yeggi.com/q/${q}/`]];
+let site='printables';try{const x=localStorage.getItem('ph-site');if(SITES.some(s=>s[0]===x))site=x}catch(e){}
+const netQ=()=>$('#nq').value.trim().replace(/\s+/g,' '),netUrl=s=>s[2](encodeURIComponent(netQ()));
+function drawNet(){
+  $('#sites').innerHTML=SITES.map(s=>`<a data-s="${s[0]}" class="${s[0]===site?'last':''}" href="${esc(netUrl(s))}" target="_blank" rel="noopener noreferrer">${s[1]}</a>`).join('')+'<a class="photo" href="https://3dsearch.net/" target="_blank" rel="noopener noreferrer">Avec une photo</a>';
+  $('#netn').innerHTML=`La touche Entrée ouvre ${esc(SITES.find(s=>s[0]===site)[1].replace(/ \(.*/,''))}. Le site s'ouvre dans un nouvel onglet et reçoit seulement les mots cherchés. ${RELAIS?'Après le téléchargement, PrintHub vous proposera d\'ajouter le modèle.':'Après le téléchargement, ajoutez le modèle avec « + Ajouter un fichier ».'} Peu de résultats ? Essayez en anglais : hook, stand, holder.<br><b>Avec une photo</b> ouvre 3DSearch, où vous déposez l'image vous-même. Évitez les photos personnelles.`;
+}
+const netOk=()=>{if(netQ())return true;fieldErr($('#nq'),'Écrivez d\'abord ce que vous cherchez');$('#nq').focus();return false};
+const netKeep=s=>{site=s;try{localStorage.setItem('ph-site',s)}catch(e){}setTimeout(drawNet)}; // après l'ouverture du lien
+$('#nq').addEventListener('input',()=>document.querySelectorAll('#sites [data-s]').forEach(a=>a.href=netUrl(SITES.find(s=>s[0]===a.dataset.s))));
+$('#sites').addEventListener('click',e=>{const a=e.target.closest('[data-s]');if(!a)return;if(!netOk()){e.preventDefault();return}netKeep(a.dataset.s)});
+$('#netf').addEventListener('submit',e=>{e.preventDefault();if(netOk())window.open(netUrl(SITES.find(s=>s[0]===site)),'_blank','noopener,noreferrer')});
+$('#net summary').addEventListener('click',()=>$('#net').dataset.v=1); // ouvert tout seul tant que la bibliothèque est vide, puis au choix
+function openNet(q){const n=$('#net');n.dataset.v=1;n.open=true;$('#nq').value=q||'';drawNet();n.scrollIntoView({block:'nearest'});$('#nq').focus()}
+drawNet();
 function drawFiles(){
+  const n=$('#net');if(!n.dataset.v)n.open=!S.files.length;
   const q=$('#q').value.toLowerCase().trim(),keep=$('#ftag').value,tags=[...new Set(S.files.flatMap(f=>f.tags||[]))].sort((a,b)=>a.localeCompare(b,'fr'));
   $('#ftag').innerHTML='<option value="">Tous les tags</option>'+tags.map(t=>`<option>${esc(t)}</option>`).join('');$('#ftag').value=tags.includes(keep)?keep:'';
   const tg=$('#ftag').value;document.querySelector('.fil').hidden=!S.files.length;
@@ -1054,7 +1084,7 @@ function drawFiles(){
     <div><h3>${esc(f.name)}</h3><p>v${f.ver||1} · ${fmt(e.min)} · ${num(e.g,1)} g (${e.how})${f.L?` · ${f.L} couches`:''}</p>
     <div>${f.len||f.g?'<span class="tag ex">G-code</span>':''}${(f.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
     <div class="hist">${st.n?`Imprimé <b>${st.n} fois</b> · <b>${st.ok}</b> réussie${st.ok>1?'s':''} · dernière le ${dateFr(st.last.at)}`:'Jamais imprimé'}</div></div>
-    <div class="btns"><button class="act pri" data-plan="${esc(f.id)}">Imprimer</button><details class="menu"><summary aria-label="Autres actions pour ${esc(f.name)}" title="Autres actions">⋯</summary><div>${st.n?`<button type="button" data-hist="${esc(f.id)}">Voir l'historique</button>`:''}<button type="button" data-tags="${esc(f.id)}">Modifier les tags</button><button type="button" class="dng" data-delf="${esc(f.id)}">Supprimer</button></div></details></div></div>`}).join(''):'<p class="note">Aucun fichier ne correspond.</p>';
+    <div class="btns"><button class="act pri" data-plan="${esc(f.id)}">Imprimer</button><details class="menu"><summary aria-label="Autres actions pour ${esc(f.name)}" title="Autres actions">⋯</summary><div>${st.n?`<button type="button" data-hist="${esc(f.id)}">Voir l'historique</button>`:''}<button type="button" data-tags="${esc(f.id)}">Modifier les tags</button><button type="button" class="dng" data-delf="${esc(f.id)}">Supprimer</button></div></details></div></div>`}).join(''):`<div class="empty"><b>Aucun modèle ne correspond</b>${q?`Rien dans votre bibliothèque pour « ${esc($('#q').value.trim())} ».<div class="btns"><button class="act" type="button" data-net>Chercher en ligne</button></div>`:'Essayez un autre tag.'}</div>`;
 }
 const closeMenus=x=>document.querySelectorAll('.menu[open]').forEach(d=>{if(d!==x)d.open=false});
 addEventListener('click',e=>closeMenus(e.target.closest('.menu')));
@@ -1064,6 +1094,7 @@ $('#q').addEventListener('input',drawFiles);
 $('#files').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.plan){show('impressions');$('#pf').value=b.dataset.plan;update();window.scrollTo(0,0)}
+  if('net'in b.dataset){openNet($('#q').value.trim());return}
   if(b.dataset.view)openView(by('files',b.dataset.view));
   if(b.dataset.tags){closeMenus();editTags(by('files',b.dataset.tags))}
   if(b.dataset.hist){closeMenus();show('historique');hMax=15;$('#hr').value='';drawHistory();$('#hf').value=b.dataset.hist;drawHistory()}

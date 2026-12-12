@@ -11,7 +11,7 @@
 | Section | Contenu |
 | --- | --- |
 | **Tableau de bord** | Avancement estimé, heure de fin, filament, coût et temps machine du mois |
-| **Bibliothèque** | Import STL, OBJ, 3MF et G-code, avec poids et durée lus dans le G-code, par glisser-déposer ou par bouton, tags, tri et filtre |
+| **Bibliothèque** | Import STL, OBJ, 3MF et G-code, avec poids et durée lus dans le G-code, par glisser-déposer ou par bouton, tags, tri et filtre. Recherche en ligne sur Printables, MakerWorld, Thingiverse, Cults3D et Yeggi |
 | **Impressions** | Estimation du filament et du coût, électricité comprise, file d'attente à réordonner |
 | **Filament** | 25 matières et variantes (PETG rapide, PLA soie, TPU rapide…), stock par bobine, pesée sur balance, alerte quand il reste peu de fil |
 | **Historique** | Réussites et échecs avec leur raison, résumé par période |
@@ -42,7 +42,7 @@ Les **Paramètres** (icône crantée) changent l'apparence, et votre choix est m
 
 ## Vos données restent chez vous
 
-PrintHub enregistre tout dans votre navigateur, sur votre appareil. Vos données ne sont envoyées nulle part, et la page ne charge rien depuis d'autres sites. Dans les Paramètres, **Sauvegarde** exporte vos données dans un fichier et permet de les reprendre ailleurs : pensez à l'utiliser de temps en temps, car effacer les données du navigateur efface aussi celles de PrintHub.
+PrintHub enregistre tout dans votre navigateur, sur votre appareil. Vos données ne sont envoyées nulle part, et la page ne charge rien depuis d'autres sites. La recherche en ligne ouvre le site choisi dans un nouvel onglet : il reçoit seulement les mots cherchés. Dans les Paramètres, **Sauvegarde** exporte vos données dans un fichier et permet de les reprendre ailleurs : pensez à l'utiliser de temps en temps, car effacer les données du navigateur efface aussi celles de PrintHub.
 
 ## Compatibilité
 
