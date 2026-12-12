@@ -35,8 +35,15 @@ Les **Paramètres** (icône crantée) changent les couleurs, et votre choix est 
 
 ## Vos données restent chez vous
 
-PrintHub enregistre tout dans votre navigateur, sur votre appareil. Vos données ne sont envoyées nulle part. La page charge seulement ses polices depuis Google Fonts et l'affichage 3D depuis cdnjs et jsDelivr, qui voient votre adresse IP, comme tout site visité. Dans les Paramètres, **Sauvegarde** exporte vos données dans un fichier et permet de les reprendre ailleurs : pensez à l'utiliser de temps en temps, car effacer les données du navigateur efface aussi celles de PrintHub.
+PrintHub enregistre tout dans votre navigateur, sur votre appareil. Vos données ne sont envoyées nulle part, et la page ne charge rien depuis d'autres sites. Dans les Paramètres, **Sauvegarde** exporte vos données dans un fichier et permet de les reprendre ailleurs : pensez à l'utiliser de temps en temps, car effacer les données du navigateur efface aussi celles de PrintHub.
 
 ## Compatibilité
 
 Fonctionne sur ordinateur (Mac, Windows, Linux), dans un navigateur récent. Conçu pour l'**Elegoo Centauri 2**, utilisable avec d'autres imprimantes. Lit les G-codes d'Elegoo Slicer, OrcaSlicer, PrusaSlicer et Cura. PrintHub ne se connecte pas à l'imprimante : l'avancement est calculé à partir de l'heure de lancement et de la durée prévue.
+
+## Composants utilisés
+
+PrintHub contient une copie de ces projets libres, dans le dossier `lib/`, avec leurs licences :
+
+- [three.js](https://threejs.org) r128 pour l'affichage 3D (licence MIT)
+- Les polices Sora, Manrope, Chakra Petch, Space Grotesk et IBM Plex Sans (SIL Open Font License)

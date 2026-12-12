@@ -9,13 +9,9 @@
 <meta property="og:title" content="PrintHub"><meta property="og:description" content="Vos impressions 3D, bien suivies : filament, coûts, modèles et historique.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://frenchguyy.github.io/printhub-web/"><meta property="og:image" content="https://frenchguyy.github.io/printhub-web/assets/partage.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="lib/fonts/polices.css" rel="stylesheet">
 <script>try{const t=localStorage.getItem('ph-theme');if(['neon','nuit','synth'].includes(t))document.documentElement.dataset.theme=t}catch(e){}
-/* Polices au choix : chargées seulement si elles servent */
-const FONTCSS={futur:'Chakra+Petch:wght@400;500;600;700',tech:'Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700'};
-function loadFont(f){if(!FONTCSS[f]||document.getElementById('font-'+f))return;const l=document.createElement('link');l.id='font-'+f;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+FONTCSS[f]+'&display=swap';document.head.append(l)}
-try{const f=localStorage.getItem('ph-police');if(['futur','tech','sys'].includes(f)){document.documentElement.dataset.font=f;loadFont(f)}}catch(e){}
+try{const f=localStorage.getItem('ph-police');if(['futur','tech','sys'].includes(f)){document.documentElement.dataset.font=f}}catch(e){}
 /* Taille de l'interface : calculée à l'ouverture, et quand la fenêtre change. Agrandit sur les écrans 2K et 4K, jamais sous 1.
    Si seul le zoom du navigateur change, on garde la taille pour ne pas annuler le choix de l'utilisateur. */
 {let dpr=devicePixelRatio,z=1;
@@ -433,9 +429,9 @@ document.querySelectorAll('[data-logo]').forEach(el=>el.innerHTML=PrintHubLogo({
 </dialog>
 <div class="toast" id="toast"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/OBJLoader.js"></script>
+<script src="lib/three/three.min.js"></script>
+<script src="lib/three/STLLoader.js"></script>
+<script src="lib/three/OBJLoader.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -528,14 +524,13 @@ setTheme(document.documentElement.dataset.theme||'');
 const FONTS=[['','Origine','Ronde et moderne','Sora,sans-serif'],['futur','Futuriste','Anguleuse, esprit cyberpunk',"'Chakra Petch',sans-serif"],['tech','Technique','Nette, pour lire les chiffres',"'Space Grotesk',sans-serif"],['sys','Système','Celle de votre ordinateur','system-ui,sans-serif']];
 function setFont(f,save){
   if(!FONTS.some(x=>x[0]===f))f='';
-  loadFont(f);if(f)document.documentElement.dataset.font=f;else delete document.documentElement.dataset.font;
+  if(f)document.documentElement.dataset.font=f;else delete document.documentElement.dataset.font;
   document.querySelectorAll('#pol button').forEach(b=>{const on=b.dataset.t===f;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1});
   try{localStorage.setItem('ph-police',f)}catch(e){}
   if(save&&db)db.collection('prefs').doc('police').set({f}).catch(fail);
 }
 $('#pol').innerHTML=FONTS.map(([t,n,d,ff])=>`<button type="button" role="radio" data-t="${t}"><span class="fs" style="font-family:${ff}" aria-hidden="true">Benchy 24 g</span><b>${n}</b><small>${d}</small></button>`).join('');
 pick($('#pol'),setFont);setFont(document.documentElement.dataset.font||'');
-$('#cog').addEventListener('click',()=>Object.keys(FONTCSS).forEach(loadFont)); // pour les exemples
 
 /* ---------- Paramètres ---------- */
 function setCosts(kwh,watt,save){ // kwh en €, watt en W ; renvoie false si une valeur est absurde
