@@ -11,7 +11,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link href="lib/fonts/polices.css" rel="stylesheet">
 <script>try{const t=localStorage.getItem('ph-theme');if(['neon','nuit','synth','jour','plan','term','bobine'].includes(t))document.documentElement.dataset.theme=t}catch(e){}
-try{const f=localStorage.getItem('ph-police');if(['futur','tech','sys'].includes(f)){document.documentElement.dataset.font=f}}catch(e){}
+try{const f=localStorage.getItem('ph-police');if(['futur','tech','rond','clair','atelier','affiche','livre','code','sys'].includes(f)){document.documentElement.dataset.font=f}}catch(e){}
 /* Taille de l'interface : calculée à l'ouverture, et quand la fenêtre change. Agrandit sur les écrans 2K et 4K, jamais sous 1.
    Si seul le zoom du navigateur change, on garde la taille pour ne pas annuler le choix de l'utilisateur. */
 {let dpr=devicePixelRatio,z=1;
@@ -27,6 +27,12 @@ fit();addEventListener('resize',fit)}</script><style>
 html{background:var(--bg)}
 :root[data-font=futur]{--hd:'Chakra Petch',system-ui,sans-serif;--bd:'Chakra Petch',system-ui,sans-serif}
 :root[data-font=tech]{--hd:'Space Grotesk',system-ui,sans-serif;--bd:'IBM Plex Sans',system-ui,sans-serif}
+:root[data-font=rond]{--hd:Nunito,sans-serif;--bd:Nunito,sans-serif}
+:root[data-font=clair]{--hd:'Atkinson Hyperlegible Next',sans-serif;--bd:'Atkinson Hyperlegible Next',sans-serif}
+:root[data-font=atelier]{--hd:'Barlow Semi Condensed',sans-serif;--bd:Barlow,sans-serif}
+:root[data-font=affiche]{--hd:Unbounded,sans-serif;--bd:Figtree,sans-serif}
+:root[data-font=livre]{--hd:Fraunces,serif;--bd:'Source Serif 4',serif}
+:root[data-font=code]{--hd:'JetBrains Mono',monospace;--bd:'JetBrains Mono',monospace}
 :root[data-font=sys]{--hd:system-ui,sans-serif;--bd:system-ui,sans-serif}
 body{margin:0;min-width:640px;color:var(--ink);font:16px/1.55 var(--bd);overflow-x:clip;min-height:100vh;background:radial-gradient(1000px 520px at 88% -12%,rgba(var(--cb),.13),transparent 62%),radial-gradient(700px 480px at -10% 110%,rgba(var(--cc),.10),transparent 60%),var(--bg);background-attachment:fixed}
 h1,h2,h3{font-family:var(--hd);margin:0;line-height:1.1;font-weight:600;letter-spacing:-.01em}
@@ -337,12 +343,23 @@ tfoot td{font-weight:700;border-bottom:0;color:var(--cy)}
 [data-theme=term] :is(.bar b,.mb i){background:repeating-linear-gradient(90deg,var(--cy) 0 6px,transparent 6px 8px)}[data-theme=term] .bar.lo b{background:repeating-linear-gradient(90deg,var(--warn) 0 6px,transparent 6px 8px)}
 [data-theme=term] .cols div:not(.z) i{background:repeating-linear-gradient(0deg,var(--cy) 0 6px,transparent 6px 8px)}
 /* angles droits ; les ronds utiles (bobines, pastilles) restent ronds */
-:root:is([data-theme=plan],[data-theme=term]) :is(nav button,.sidef,.card,.kpi,.kpi i,.empty,.banner,.now,.now img,.now svg,.kv div,.nxt,.st,.bar,.bar b,.cols i,.rec>div,.rec img,.rec svg,button.act,label.act,button.ghost,button.x,.link,input,select,.file,.thumb,.tag,.est div,.stats div,.he,.he img,.he svg,dialog,.mb i,.toast,.menu summary,.menu>div,.menu>div button,.sites a,.guide li,.ths button,.ths i,.bub,.al,#drop,td img,td svg){border-radius:0}
+:root:is([data-theme=plan],[data-theme=term]) :is(nav button,.sidef,.card,.kpi,.kpi i,.empty,.banner,.now,.now img,.now svg,.kv div,.nxt,.st,.bar,.bar b,.cols i,.rec>div,.rec img,.rec svg,button.act,label.act,button.ghost,button.x,.link,input,select,.file,.thumb,.tag,.est div,.stats div,.he,.he img,.he svg,dialog,.mb i,.toast,.menu summary,.menu>div,.menu>div button,.sites a,.chip,.star,.guide li,.ths button,.ths i,.bub,.al,#drop,td img,td svg){border-radius:0}
 /* Ma bobine : teinte calculée d'après le filament utilisé (voir teinte()) */
 :root[data-theme=bobine]{--th:190;--err:#F78A93;--ts:10%;--bg:hsl(var(--th) var(--ts) 5%);--pan:hsl(var(--th) var(--ts) 10%);--pan2:hsl(var(--th) var(--ts) 16%);--well:hsl(var(--th) var(--ts) 7.5%);--line:hsl(var(--th) var(--ts) 24%);--ink:#F3F4F5;--mut:hsl(var(--th) 8% 68%);--trk:hsl(var(--th) var(--ts) 19%);--n1:hsl(var(--th) var(--ts) 16%);--n2:hsl(var(--th) var(--ts) 13%);--n3:hsl(var(--th) var(--ts) 12%);--n4:hsl(var(--th) var(--ts) 8%);--n5:hsl(var(--th) 8% 48%);--n6:hsl(var(--th) var(--ts) 18%);--n7:hsl(var(--th) var(--ts) 16%);--n8:hsl(var(--th) var(--ts) 36%);--n9:hsl(var(--th) var(--ts) 21%);--n10:hsl(var(--th) var(--ts) 14%);--n11:hsl(var(--th) 8% 44%);--n12:hsl(var(--th) var(--ts) 28%);--n13:hsl(var(--th) var(--ts) 14%);--cw:14,15,17;--cy:#D3DAE1;--cy2:#9AA5B0;--cy3:#EEF2F5;--oncy:#0B0D10;--ca:211,218,225;--cb:211,218,225;--cc:154,165,176;--cd:154,165,176}
 [data-theme=bobine] .pr::before{width:420px;height:420px;right:-150px;top:-230px;background:repeating-radial-gradient(circle,transparent 0 5px,rgba(var(--ca),.15) 5px 6.5px);-webkit-mask:radial-gradient(closest-side,transparent 30%,#000 31% 99%,transparent);mask:radial-gradient(closest-side,transparent 30%,#000 31% 99%,transparent)}
 :root:is([data-theme=jour],[data-theme=plan]) .act.pri{box-shadow:none}:root:is([data-theme=jour],[data-theme=plan]) .brand svg{filter:none}
 .ths b+small{margin-top:-6px}
+/* filtres : plusieurs tags à la fois */
+.fil.f2{grid-template-columns:minmax(0,3fr) minmax(0,1fr)}
+.flt{display:grid;gap:10px;margin-bottom:14px}.flt>div{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding-inline-start:70px}.flt>div>span{font-size:14px;font-weight:600;color:var(--mut);flex:0 0 62px;margin-inline-start:-70px}
+.chip{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 12px;border:1px solid var(--line);border-radius:99px;background:none;color:var(--ink);font:600 14px var(--bd);cursor:pointer;transition:border-color .15s,background .15s}
+.chip:hover{border-color:var(--n8);background:var(--n10)}.chip em{font-style:normal;font-weight:500;color:var(--mut);font-variant-numeric:tabular-nums}.chip[aria-pressed=true]{background:var(--cyt);border-color:var(--cy);color:var(--cy)}.chip[aria-pressed=true]::before{content:"✓";font-weight:700}.chip[aria-pressed=true] em{color:inherit}
+.fres{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;font-size:14px;color:var(--mut);min-height:36px;margin:0 0 6px}
+button.tag{border:0;font-family:inherit;min-height:28px;cursor:pointer}button.tag:hover{color:var(--ink);background:var(--n9)}button.tag[aria-pressed=true]{background:var(--cyt);color:var(--cy)}
+.star{width:44px;height:44px;flex:none;border:0;background:none;border-radius:12px;cursor:pointer;display:grid;place-items:center}.star svg{width:21px;height:21px;fill:none;stroke:var(--mut);stroke-width:1.7;stroke-linejoin:round}.star:hover{background:var(--n10)}.star:hover svg{stroke:var(--ink)}.star[aria-pressed=true] svg{fill:var(--cy);stroke:var(--cy)}
+.file .btns{flex-wrap:nowrap}
+/* polices larges : chiffres et mots gardés à l'intérieur des anneaux */
+:root[data-font=affiche] .ring b{transform:scale(.76)}:root[data-font=code] .ring b{letter-spacing:-.06em}:root[data-font=code] .ring small{letter-spacing:-.07em}
 </style>
 </head>
 <body>
@@ -398,11 +415,12 @@ document.querySelectorAll('[data-logo]').forEach(el=>el.innerHTML=PrintHubLogo({
         <div class="sites" id="sites" role="group" aria-label="Ouvrir les résultats sur"></div></form>
       <p class="note" id="netn"></p>
     </details>
-    <div class="fil">
-      <label>Rechercher dans vos modèles<input id="q" type="search" placeholder="Nom ou tag…"></label>
-      <label>Tag<select id="ftag"></select></label>
+    <div class="fil f2">
+      <label>Rechercher dans vos modèles<input id="q" type="search" placeholder="Nom, tag, ou plusieurs mots…"></label>
       <label>Trier par<select id="fsort"><option value="added">Ajout récent</option><option value="name">Nom</option><option value="n">Plus imprimés</option><option value="min">Durée</option></select></label>
     </div>
+    <div class="flt" id="flt" hidden></div>
+    <p class="fres" id="fres" role="status" hidden></p>
     <div class="files" id="files"></div>
   </section>
 
@@ -672,7 +690,7 @@ function pick(el,set){ // clic et flèches du clavier
 pick($('#ths'),setTheme);
 setTheme(document.documentElement.dataset.theme||'');
 /* ---------- Police ---------- */
-const FONTS=[['','Origine','Ronde et moderne','Sora,sans-serif'],['futur','Futuriste','Anguleuse, esprit cyberpunk',"'Chakra Petch',sans-serif"],['tech','Technique','Nette, pour lire les chiffres',"'Space Grotesk',sans-serif"],['sys','Système','Celle de votre ordinateur','system-ui,sans-serif']];
+const FONTS=[['','Origine','Ronde et moderne','Sora,sans-serif'],['futur','Futuriste','Anguleuse, esprit cyberpunk',"'Chakra Petch',sans-serif"],['tech','Technique','Nette, pour lire les chiffres',"'Space Grotesk',sans-serif"],['rond','Ronde','Douce et chaleureuse',"Nunito,sans-serif"],['clair','Très lisible','Pensée pour les yeux fatigués',"'Atkinson Hyperlegible Next',sans-serif"],['atelier','Atelier','Étroite, style machine-outil',"'Barlow Semi Condensed',sans-serif"],['affiche','Affiche','Large, titres qui claquent',"Unbounded,sans-serif"],['livre','Livre','Classique, avec empattements',"Fraunces,serif"],['code','Code','Lettres de même largeur',"'JetBrains Mono',monospace"],['sys','Système','Celle de votre ordinateur','system-ui,sans-serif']];
 function setFont(f,save){
   if(!FONTS.some(x=>x[0]===f))f='';
   if(f)document.documentElement.dataset.font=f;else delete document.documentElement.dataset.font;
@@ -910,15 +928,33 @@ function editSpool(s){
     <p class="note">Le poids restant ne change pas : pour le corriger, pesez la bobine. Les coûts déjà dans l'historique sont conservés.</p>`,
     save:d=>{const name=d.get('name').trim();if(!name)return['name','À remplir'];put('spools',{...by('spools',s.id),name,mat:d.get('mat'),col:d.get('col'),eur:+d.get('eur'),net:+d.get('net')});toast('Bobine modifiée')}});
 }
-function editTags(f){
-  const used=[...new Set(S.files.flatMap(x=>x.tags||[]))].filter(t=>t!=='sans aperçu').slice(0,12);
-  edit({title:`Tags de ${f.name}`,html:`<label class="w">Tags, séparés par des virgules<input name="tags" maxlength="200" placeholder="PETG, cadeau, support" value="${esc((f.tags||[]).join(', '))}"></label>
-    ${used.length?`<div class="w">${used.map(t=>`<button class="tag" type="button" data-tag="${esc(t)}">+ ${esc(t)}</button>`).join('')}</div>`:''}<p class="note">Avec une matière comme PETG, PrintHub choisit la bonne bobine pour l'estimation.</p>`,
-    save:d=>{const l=[];for(const t of d.get('tags').split(',').map(x=>x.trim().slice(0,30)))if(t&&!l.some(x=>x.toLowerCase()===t.toLowerCase()))l.push(t);put('files',{...by('files',f.id),tags:l.slice(0,10)});toast('Tags enregistrés')}});
+/* Tags : même écriture pour tous (« petg » devient « PETG »), suggestions tirées du nom du fichier */
+const norm=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/gi,'oe').replace(/æ/gi,'ae').toLowerCase().trim();
+const allTags=sauf=>{const m=new Map();for(const f of S.files)if(f.id!==sauf)for(const t of f.tags||[]){const k=norm(t),x=m.get(k);if(x)x.n++;else m.set(k,{t,n:1})}return m};
+const spell=(t,sauf)=>{const k=norm(t),x=allTags(sauf).get(k);return [...Object.keys(MATS),...Object.keys(FAMS)].find(m=>norm(m)===k)||x&&x.t||t};
+const IDEES=[['crochet',/crochet|hook|patere|hanger/],['support',/support|stand|holder|socle|mount/],['boîte',/boite|box|case|coffret/],['câbles',/cable|wire|cord/],['rangement',/rangement|organi[sz]|storage|tiroir|drawer|bac\b|bin\b/],['déco',/deco|vase|pot\b|planter|lamp/],['test',/test|benchy|calib|tower|cube/],['outil',/outil|tool|cle\b|wrench/],['jouet',/jouet|toy|figur|dragon|puzzle/],['porte-clés',/porte.?cle|keychain|keyring/],['bureau',/bureau|desk|casque|headphone|clavier|keyboard/],['sac',/\bsac\b|backpack|\bbag\b|mousqueton|carabiner/],['cuisine',/cuisine|kitchen|cuillere|spoon/]];
+const VIDES=new Set('the and for with pour avec sans des les une sur dans final finale version copy copie new model part piece stl obj plate'.split(' '));
+function idees(f){ // d'abord les idées reconnues, puis les mots du nom, puis les tags les plus utilisés
+  const nom=f.name.replace(/\.\w+$/,''),k=norm(nom).replace(/[_\-.]+/g,' '),a=new Set((f.tags||[]).map(norm)),l=[];
+  const add=t=>{if(!a.has(norm(t))&&norm(t)!=='sans apercu'){a.add(norm(t));l.push(spell(t))}};
+  for(const [t,r] of IDEES)if(r.test(k))add(t);
+  for(const m of nom.split(/[^\p{L}]+/u))if(m.length>3&&!VIDES.has(norm(m)))add(m.toLowerCase());
+  const n=Math.min(l.length,6);l.length=n;
+  for(const x of [...allTags().values()].sort((x,y)=>y.n-x.n))if(l.length<n+10)add(x.t);
+  return l;
 }
+function editTags(f){
+  const l=idees(f);
+  edit({title:`Tags de ${f.name}`,html:`<label class="w">Tags, séparés par des virgules<input name="tags" maxlength="200" placeholder="PETG, cadeau, support" value="${esc((f.tags||[]).join(', '))}"></label>
+    ${l.length?`<div class="w"><p class="note" style="margin:0 0 8px">Suggestions, cliquez pour ajouter ou retirer :</p>${l.map(t=>`<button class="tag" type="button" aria-pressed="false" data-tag="${esc(t)}">${esc(t)}</button>`).join('')}</div>`:''}<p class="note">Avec une matière comme PETG, PrintHub choisit la bonne bobine pour l'estimation.</p>`,
+    save:d=>{const l=[];for(const t of tagList(d.get('tags')).map(x=>spell(x.slice(0,30),f.id)))if(!l.some(x=>norm(x)===norm(t)))l.push(t);put('files',{...by('files',f.id),tags:l.slice(0,10)});toast('Tags enregistrés')}});
+}
+const tagList=v=>String(v).split(',').map(x=>x.trim()).filter(Boolean);
+const tagMarks=()=>{const i=$('#edb [name=tags]');if(!i)return;const l=tagList(i.value).map(norm);document.querySelectorAll('#edb [data-tag]').forEach(b=>b.setAttribute('aria-pressed',l.includes(norm(b.dataset.tag))))};
+$('#edb').addEventListener('input',tagMarks);
 $('#edb').addEventListener('input',e=>{const x=$('#edb [data-matinfo]');if(e.target.name==='mat'&&x)x.textContent=matInfo(e.target.value);
   if(e.target.name==='res')for(const l of document.querySelectorAll('#edb [data-ko]'))l.hidden=e.target.value==='1'});
-$('#edb').addEventListener('click',e=>{const b=e.target.closest('[data-tag]');if(!b)return;const i=$('#edb [name=tags]');i.value=[...i.value.split(',').map(x=>x.trim()).filter(Boolean),b.dataset.tag].join(', ');i.focus()});
+$('#edb').addEventListener('click',e=>{const b=e.target.closest('[data-tag]');if(!b)return;const i=$('#edb [name=tags]'),l=tagList(i.value),k=norm(b.dataset.tag);i.value=(l.some(x=>norm(x)===k)?l.filter(x=>norm(x)!==k):[...l,b.dataset.tag]).join(', ');tagMarks()});
 const WHY=['Décollée du plateau','Filament emmêlé ou terminé','Buse bouchée','Couches décalées','Mauvaise qualité','Arrêtée par moi','Autre'];
 const failF=p=>`<label data-ko>Arrêtée à (%)<input name="pct" type="number" min="0" max="100" step="1" required value="${Math.floor(jobPct(p))}"></label><label data-ko>Raison<select name="why"><option value="">Non précisée</option>${WHY.map(w=>`<option>${w}</option>`).join('')}</select></label>`;
 const koPct=d=>Math.min(100,Math.max(0,Math.floor(+d.get('pct'))));
@@ -1056,6 +1092,31 @@ function confirmX(b,id,redraw){ // premier clic : « Sûr ? », second clic dans
   pendingDel=null;return true;
 }
 const SORT={added:(a,b)=>(b.added||0)-(a.added||0),name:(a,b)=>a.name.localeCompare(b.name,'fr',{numeric:true}),n:(a,b)=>statsOf(b.id).n-statsOf(a.id).n||SORT.added(a,b),min:(a,b)=>estimate(a,spoolFor(a),20,3).min-estimate(b,spoolFor(b),20,3).min};
+/* ---------- Filtres : chaque mot cherché et chaque tag choisi doivent correspondre ---------- */
+const flt={q:new Set(),t:new Set(),more:false}; // filtres rapides et tags choisis
+const est=f=>estimate(f,spoolFor(f),20,3);
+const spoolsFor=f=>{const t=f.tags||[],l=S.spools.filter(s=>t.includes(s.mat)||t.includes(famOf(s.mat)));return l.length?l:S.spools};
+const QUICK=[['fav','★ Favoris',f=>!!f.fav],['neuf','Jamais imprimé',f=>!statsOf(f.id).n],['ok','Déjà réussi',f=>statsOf(f.id).ok>0],['court','Moins d\'1 h',f=>{const e=est(f);return e.min>0&&e.min<60}],['leger','Moins de 20 g',f=>{const e=est(f);return e.g>0&&e.g<20}],['fil','Assez de filament',f=>spoolsFor(f).some(s=>{const g=estimate(f,s,20,3).g;return g>0&&s.g>=g})],['sans','Sans tag',f=>!(f.tags||[]).some(t=>t!=='sans aperçu')]];
+const mots=v=>norm(v).split(/[\s,;]+/).filter(Boolean);
+const foin=f=>norm([f.name.replace(/[_\-]+/g,' '),f.name,...(f.tags||[])].join(' '));
+const trouve=(h,m)=>h.includes(m)||m.length>3&&/[sx]$/.test(m)&&h.includes(m.slice(0,-1)); // « crochets » trouve « crochet »
+function filtrer(q,qs,ts){return S.files.filter(f=>{const h=foin(f),t=(f.tags||[]).map(norm);return q.every(m=>trouve(h,m))&&[...ts].every(x=>t.includes(x))&&QUICK.every(x=>!qs.has(x[0])||x[2](f))})}
+function drawFlt(list,q){
+  const all=allTags();for(const t of flt.t)if(!all.has(t))flt.t.delete(t);
+  const on=flt.q.size+flt.t.size,chip=(a,k,l,n,p)=>`<button type="button" class="chip" data-${a}="${esc(k)}" aria-pressed="${p}">${esc(l)} <em>${n}</em></button>`;
+  const qk=QUICK.map(x=>{const p=flt.q.has(x[0]),n=list.filter(x[2]).length;return p||n?chip('fq',x[0],x[1],n,p):''}).join('');
+  const cnt=new Map();for(const f of list)for(const t of new Set((f.tags||[]).map(norm)))cnt.set(t,(cnt.get(t)||0)+1);
+  const l=[...all].map(([k,x])=>({k,t:x.t,n:cnt.get(k)||0,p:flt.t.has(k)})).filter(x=>x.p||x.n).sort((a,b)=>b.p-a.p||b.n-a.n||a.t.localeCompare(b.t,'fr')),vis=flt.more?l:l.slice(0,12);
+  const a=document.activeElement,key=a&&a.closest('.flt')&&(a.dataset.fq?`[data-fq="${a.dataset.fq}"]`:a.dataset.ft?`[data-ft="${CSS.escape(a.dataset.ft)}"]`:'[data-more]');
+  $('#flt').hidden=S.files.length<2;
+  setHtml($('#flt'),`${qk?`<div role="group" aria-label="Filtres"><span>Filtres</span>${qk}</div>`:''}${l.length?`<div role="group" aria-label="Tags"><span>Tags</span>${vis.map(x=>chip('ft',x.k,x.t,x.n,x.p)).join('')}${l.length>12?`<button type="button" class="link" data-more>${flt.more?'Moins de tags':`+ ${l.length-12} autres`}</button>`:''}</div>`:''}`);
+  if(key){const b=$('#flt '+key);if(b)b.focus()}
+  const f=$('#fres');f.hidden=!(on||q.length);setHtml(f,`<span>${list.length} modèle${list.length>1?'s':''} sur ${S.files.length}</span><button type="button" class="link" data-raz>Tout effacer</button>`);
+}
+const raz=()=>{flt.q.clear();flt.t.clear();$('#q').value='';drawFiles()};
+const bascule=(s,k)=>{if(!s.delete(k))s.add(k);drawFiles()};
+$('#flt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.fq)bascule(flt.q,b.dataset.fq);else if(b.dataset.ft)bascule(flt.t,b.dataset.ft);else{flt.more=!flt.more;drawFiles()}});
+$('#fres').addEventListener('click',e=>{if(e.target.closest('[data-raz]')){raz();$('#q').focus()}});
 /* ---------- Recherche en ligne : ouvre le site choisi, rien n'est chargé dans PrintHub ---------- */
 const SITES=[['printables','Printables',q=>`https://www.printables.com/search/models?q=${q}`],['makerworld','MakerWorld',q=>`https://makerworld.com/en/search/models?keyword=${q}`],['thingiverse','Thingiverse',q=>`https://www.thingiverse.com/search?q=${q}`],['cults','Cults3D',q=>`https://cults3d.com/fr/recherche?q=${q}`],['yeggi','Yeggi (plusieurs sites)',q=>`https://www.yeggi.com/q/${q}/`]];
 let site='printables';try{const x=localStorage.getItem('ph-site');if(SITES.some(s=>s[0]===x))site=x}catch(e){}
@@ -1074,26 +1135,27 @@ function openNet(q){const n=$('#net');n.dataset.v=1;n.open=true;$('#nq').value=q
 drawNet();
 function drawFiles(){
   const n=$('#net');if(!n.dataset.v)n.open=!S.files.length;
-  const q=$('#q').value.toLowerCase().trim(),keep=$('#ftag').value,tags=[...new Set(S.files.flatMap(f=>f.tags||[]))].sort((a,b)=>a.localeCompare(b,'fr'));
-  $('#ftag').innerHTML='<option value="">Tous les tags</option>'+tags.map(t=>`<option>${esc(t)}</option>`).join('');$('#ftag').value=tags.includes(keep)?keep:'';
-  const tg=$('#ftag').value;document.querySelector('.fil').hidden=!S.files.length;
+  const q=mots($('#q').value);document.querySelector('.fil').hidden=!S.files.length;
+  const list=filtrer(q,flt.q,flt.t).sort(SORT[$('#fsort').value]||SORT.added);drawFlt(list,q);
   if(!S.files.length){$('#files').innerHTML=`<div class="empty"><b>Bibliothèque vide</b>Importez un STL, un OBJ, un 3MF ou un G-code d'Elegoo Slicer avec « Ajouter un fichier ».</div>`;return}
-  const list=S.files.filter(f=>(!q||f.name.toLowerCase().includes(q)||(f.tags||[]).some(t=>t.toLowerCase().includes(q)))&&(!tg||(f.tags||[]).includes(tg))).sort(SORT[$('#fsort').value]||SORT.added);
   $('#files').innerHTML=list.length?list.map(f=>{const e=estimate(f,spoolFor(f),20,3),st=statsOf(f.id);
     return `<div class="file"><button class="thumb" data-view="${esc(f.id)}" aria-label="Aperçu de ${esc(f.name)}">${pic(f)}</button>
     <div><h3>${esc(f.name)}</h3><p>v${f.ver||1} · ${fmt(e.min)} · ${num(e.g,1)} g (${e.how})${f.L?` · ${f.L} couches`:''}</p>
-    <div>${f.len||f.g?'<span class="tag ex">G-code</span>':''}${(f.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
+    <div>${f.len||f.g?'<span class="tag ex">G-code</span>':''}${(f.tags||[]).map(t=>`<button type="button" class="tag" data-ft="${esc(norm(t))}" aria-pressed="${flt.t.has(norm(t))}" title="Filtrer avec ce tag">${esc(t)}</button>`).join('')}</div>
     <div class="hist">${st.n?`Imprimé <b>${st.n} fois</b> · <b>${st.ok}</b> réussie${st.ok>1?'s':''} · dernière le ${dateFr(st.last.at)}`:'Jamais imprimé'}</div></div>
-    <div class="btns"><button class="act pri" data-plan="${esc(f.id)}">Imprimer</button><details class="menu"><summary aria-label="Autres actions pour ${esc(f.name)}" title="Autres actions">⋯</summary><div>${st.n?`<button type="button" data-hist="${esc(f.id)}">Voir l'historique</button>`:''}<button type="button" data-tags="${esc(f.id)}">Modifier les tags</button><button type="button" class="dng" data-delf="${esc(f.id)}">Supprimer</button></div></details></div></div>`}).join(''):`<div class="empty"><b>Aucun modèle ne correspond</b>${q?`Rien dans votre bibliothèque pour « ${esc($('#q').value.trim())} ».<div class="btns"><button class="act" type="button" data-net>Chercher en ligne</button></div>`:'Essayez un autre tag.'}</div>`;
+    <div class="btns"><button type="button" class="star" data-fav="${esc(f.id)}" aria-pressed="${!!f.fav}" aria-label="Favori : ${esc(f.name)}" title="${f.fav?'Retirer des favoris':'Ajouter aux favoris'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg></button><button class="act pri" data-plan="${esc(f.id)}">Imprimer</button><details class="menu"><summary aria-label="Autres actions pour ${esc(f.name)}" title="Autres actions">⋯</summary><div>${st.n?`<button type="button" data-hist="${esc(f.id)}">Voir l'historique</button>`:''}<button type="button" data-tags="${esc(f.id)}">Modifier les tags</button><button type="button" class="dng" data-delf="${esc(f.id)}">Supprimer</button></div></details></div></div>`}).join(''):`<div class="empty"><b>Aucun modèle ne correspond</b>${q.length?`Rien dans votre bibliothèque pour « ${esc($('#q').value.trim())} »${flt.q.size+flt.t.size?' avec ces filtres':''}.`:'Retirez un filtre ou un tag.'}<div class="btns">${flt.q.size+flt.t.size?'<button class="act" type="button" data-raz>Tout effacer</button>':''}${q.length?'<button class="act" type="button" data-net>Chercher en ligne</button>':''}</div></div>`;
 }
 const closeMenus=x=>document.querySelectorAll('.menu[open]').forEach(d=>{if(d!==x)d.open=false});
 addEventListener('click',e=>closeMenus(e.target.closest('.menu')));
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;const d=document.querySelector('.menu[open]');if(d){d.open=false;d.querySelector('summary').focus()}});
-for(const i of['#ftag','#fsort'])$(i).addEventListener('input',drawFiles);
+$('#fsort').addEventListener('input',drawFiles);
 $('#q').addEventListener('input',drawFiles);
 $('#files').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.plan){show('impressions');$('#pf').value=b.dataset.plan;update();window.scrollTo(0,0)}
+  if('raz'in b.dataset){raz();$('#q').focus();return}
+  if(b.dataset.ft){const k=b.dataset.ft,r=b.closest('.file').querySelector('[data-fav]').dataset.fav;bascule(flt.t,k);const s=$(`#files [data-fav="${CSS.escape(r)}"]`),n=s&&s.closest('.file').querySelector(`[data-ft="${CSS.escape(k)}"]`);if(n)n.focus({preventScroll:true});return}
+  if(b.dataset.fav){if(!canWrite())return;const f=by('files',b.dataset.fav);put('files',{...f,fav:!f.fav});drawFiles();const n=$(`#files [data-fav="${CSS.escape(f.id)}"]`);if(n)n.focus();return}
   if('net'in b.dataset){openNet($('#q').value.trim());return}
   if(b.dataset.view)openView(by('files',b.dataset.view));
   if(b.dataset.tags){closeMenus();editTags(by('files',b.dataset.tags))}

@@ -11,14 +11,14 @@
 | Section | Contenu |
 | --- | --- |
 | **Tableau de bord** | Avancement estimé, heure de fin, filament, coût et temps machine du mois |
-| **Bibliothèque** | Import STL, OBJ, 3MF et G-code, avec poids et durée lus dans le G-code, par glisser-déposer ou par bouton, tags, tri et filtre. Recherche en ligne sur Printables, MakerWorld, Thingiverse, Cults3D et Yeggi |
+| **Bibliothèque** | Import STL, OBJ, 3MF et G-code, avec poids et durée lus dans le G-code, par glisser-déposer ou par bouton. Recherche par mots et par tags combinés, filtres (favoris, moins d'une heure, moins de 20 g, assez de filament…) et tags suggérés. Recherche en ligne sur Printables, MakerWorld, Thingiverse, Cults3D et Yeggi |
 | **Impressions** | Estimation du filament et du coût, électricité comprise, file d'attente à réordonner |
 | **Filament** | 25 matières et variantes (PETG rapide, PLA soie, TPU rapide…), stock par bobine, pesée sur balance, alerte quand il reste peu de fil |
 | **Historique** | Réussites et échecs avec leur raison, résumé par période |
 
 ## Huit ambiances
 
-Les **Paramètres** (icône crantée) changent l'apparence, et votre choix est mémorisé. **Ma bobine** prend toute seule la couleur du filament utilisé. La police se choisit à part, parmi quatre.
+Les **Paramètres** (icône crantée) changent l'apparence, et votre choix est mémorisé. **Ma bobine** prend toute seule la couleur du filament utilisé. La police se choisit à part, parmi dix : Origine, Futuriste, Technique, Ronde, Très lisible, Atelier, Affiche, Livre, Code et celle de votre système.
 
 | Cyan | Néon |
 | --- | --- |
@@ -53,7 +53,7 @@ Fonctionne sur ordinateur (Mac, Windows, Linux), dans un navigateur récent. Con
 PrintHub contient une copie de ces projets libres, dans le dossier `lib/`, avec leurs licences :
 
 - [three.js](https://threejs.org) r128 pour l'affichage 3D (licence MIT)
-- Les polices Sora, Manrope, Chakra Petch, Space Grotesk et IBM Plex Sans (SIL Open Font License)
+- Les polices Sora, Manrope, Chakra Petch, Space Grotesk, IBM Plex Sans, Nunito, Atkinson Hyperlegible Next, Barlow, Unbounded, Figtree, Fraunces, Source Serif 4 et JetBrains Mono (SIL Open Font License)
 
 ## Licence
 
