@@ -199,6 +199,7 @@ form label,.lbl{font-size:14px;font-weight:600;color:var(--mut);display:grid;gap
 
 button.ghost.sm{min-height:32px;font-size:14px;padding:0 12px;margin-inline-start:4px}
 .lk{margin:12px 0 0;font-size:14px;color:var(--mut)}.lk .link{font-size:14px;min-height:28px}
+.he small.hzq{color:var(--warn);font-weight:600}.al.hz{background:color-mix(in srgb,var(--warn) 13%,transparent);color:var(--ink);font-weight:500;line-height:1.45}.al.hz .link{margin-inline-start:6px;min-height:28px;color:var(--ink);text-decoration:underline}.file .al.hz{margin:8px 0 2px}
 .al{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--errt);color:var(--err);font-weight:600;font-size:14px}
 .spec .on{color:var(--ok);font-weight:600}
 .kv.k4{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:1180px){.kv.k4{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -221,6 +222,33 @@ button.ghost.sm{min-height:32px;font-size:14px;padding:0 12px;margin-inline-star
 .file .btns{margin:0;align-items:center}
 .tag{display:inline-block;font-size:14px;font-weight:600;background:var(--pan2);color:var(--mut);border-radius:99px;padding:2px 9px;margin-right:4px}
 .tag.ex{background:var(--cyt);color:var(--cy)}
+
+/* ---- Réglages de découpe ---- */
+.file p.rl{margin:7px 0 2px;font-size:14px;color:var(--mut)}.rl .link{margin-inline-start:6px;min-height:28px}
+#reg .in>label{margin:12px 0 4px}#reg .note{padding:12px 0 2px;line-height:1.5}#reg .note b{color:var(--ink);font-weight:600}
+.rg{margin:0}.rg>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 18px;padding:11px 0;border-top:1px solid var(--line)}.rg>div:first-child{border-top:0}
+.rg dt{font-weight:600;font-size:15px;color:var(--ink)}.rg dt .tag{margin-inline-start:6px}.rg dd{margin:0;grid-column:1/-1;font-size:14px;line-height:1.45;color:var(--mut)}.rg dd.v{grid-column:2;grid-row:1;max-width:260px;font-weight:700;font-size:15px;color:var(--cy);text-align:end}
+
+.cos{list-style:none;margin:0;padding:0;display:grid;gap:8px}.cos li{display:grid;gap:3px;padding:11px 14px;background:var(--well);border:1px solid var(--line);border-radius:12px;font-size:14px;line-height:1.45}.cos li.avis{background:color-mix(in srgb,var(--warn) 13%,transparent);border-color:color-mix(in srgb,var(--warn) 34%,transparent)}
+.cos b{font-size:15px;font-weight:600;color:var(--ink)}.cos span{color:var(--ink)}.cos small{font-size:14px;color:var(--mut)}.cos li.avis small{color:var(--ink)}
+#reg .ck{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);cursor:pointer}#reg .ck input{width:20px;min-height:20px;height:20px;margin:0;flex:none;accent-color:var(--cy)}#reg .cns .note{padding:0}#reg .note.ok{color:var(--ok)}
+#cons .note{margin:8px 0 0}#cons .al+.al{margin-top:8px}
+
+/* ---- Plaques ---- */
+.pt{display:inline-block;width:14px;height:14px;flex:none;border-radius:50%;border:1px solid var(--mut)}
+.pls{list-style:none;margin:8px 0 4px;padding:0;display:grid;gap:5px;font-size:14px;color:var(--mut)}.pls li{display:flex;gap:9px;align-items:flex-start;line-height:1.4}.pls .pt{margin-top:3px}.pls b{color:var(--ink);font-weight:600}
+.plq{display:grid;gap:8px;margin-top:14px}.plr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:10px 16px;align-items:center;padding:8px 10px 8px 14px;background:var(--well);border:1px solid var(--line);border-radius:12px}
+.plr label{display:flex;align-items:center;gap:11px;min-height:44px;cursor:pointer}.plr label span{display:grid;gap:2px}.plr b{font-weight:600;color:var(--ink);font-size:15px}.plr small{font-size:14px;color:var(--mut)}.plr input{width:20px;height:20px;min-height:0;margin:0;padding:0;flex:none;accent-color:var(--cy)}.plr select{width:100%}.plr select:disabled{opacity:.6}
+.plq .note{margin:2px 0 0}
+.plr .fln{display:flex;align-items:center;gap:11px;min-height:44px}.plr .fln>span{display:grid;gap:2px}.plr.sub{margin-inline-start:31px}
+
+/* ---- Comparaison et profils ---- */
+#cmp{width:min(1080px,calc(96 * var(--vw,1vw)))}#cmp .in{gap:14px}#cmp .in>label{max-width:420px}#cmp .note{padding:0;line-height:1.5}#cmp .note b{color:var(--ink)}
+.cmp{overflow-x:auto;border:1px solid var(--line);border-radius:12px}.cmp table{table-layout:fixed}.cmp :is(th,td){padding:10px 12px;text-align:start;vertical-align:top;border:0;border-top:1px solid var(--line);font-size:14px;line-height:1.4;overflow-wrap:anywhere;letter-spacing:0;text-transform:none;white-space:normal;color:var(--ink)}
+.cmp thead th{border-top:0;background:var(--well);font-weight:600}.cmp thead th b{display:block;font-size:15px;font-weight:600}.cmp thead small{display:block;color:var(--mut);font-size:14px;font-weight:400}.cmp .k{width:190px;font-weight:500;color:var(--mut)}.cmp .g th{background:var(--pan2);font-weight:600}
+.cmp .cb{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}.cmp .cb button{margin:0;min-height:36px;padding:0 12px;font-size:14px}.cmp td.d{font-weight:700;color:var(--cy)}.cmp td small{display:block;color:var(--ok);font-size:14px;font-weight:600}.cmp td .no{color:var(--mut);font-weight:400}
+#cmp .ck{display:flex;align-items:center;gap:10px;min-height:44px;max-width:none;color:var(--ink);cursor:pointer}#cmp .ck input{width:20px;min-height:20px;height:20px;margin:0;flex:none;accent-color:var(--cy)}
+.pfs{display:grid;gap:8px;padding:4px 18px 0}.pfr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:10px 10px 10px 14px;background:var(--well);border:1px solid var(--line);border-radius:12px}.pfr b{display:block;font-weight:600;overflow-wrap:anywhere}.pfr small{display:block;font-size:14px;color:var(--mut);line-height:1.4}.pfr .btns{margin:0}
 
 /* ---- Recherche en ligne ---- */
 .net{padding:0;margin-bottom:16px}.net summary{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 18px;cursor:pointer;font:600 15.5px var(--hd);list-style:none}.net summary::-webkit-details-marker{display:none}
@@ -343,7 +371,7 @@ tfoot td{font-weight:700;border-bottom:0;color:var(--cy)}
 [data-theme=term] :is(.bar b,.mb i){background:repeating-linear-gradient(90deg,var(--cy) 0 6px,transparent 6px 8px)}[data-theme=term] .bar.lo b{background:repeating-linear-gradient(90deg,var(--warn) 0 6px,transparent 6px 8px)}
 [data-theme=term] .cols div:not(.z) i{background:repeating-linear-gradient(0deg,var(--cy) 0 6px,transparent 6px 8px)}
 /* angles droits ; les ronds utiles (bobines, pastilles) restent ronds */
-:root:is([data-theme=plan],[data-theme=term]) :is(nav button,.sidef,.card,.kpi,.kpi i,.empty,.banner,.now,.now img,.now svg,.kv div,.nxt,.st,.bar,.bar b,.cols i,.rec>div,.rec img,.rec svg,button.act,label.act,button.ghost,button.x,.link,input,select,.file,.thumb,.tag,.est div,.stats div,.he,.he img,.he svg,dialog,.mb i,.toast,.menu summary,.menu>div,.menu>div button,.sites a,.chip,.star,.guide li,.ths button,.ths i,.bub,.al,#drop,td img,td svg){border-radius:0}
+:root:is([data-theme=plan],[data-theme=term]) :is(nav button,.sidef,.card,.kpi,.kpi i,.empty,.banner,.now,.now img,.now svg,.kv div,.nxt,.st,.bar,.bar b,.cols i,.rec>div,.rec img,.rec svg,button.act,label.act,button.ghost,button.x,.link,input,select,.file,.thumb,.tag,.est div,.stats div,.he,.he img,.he svg,dialog,.mb i,.toast,.menu summary,.menu>div,.menu>div button,.sites a,.chip,.star,.plr,.pfr,.cmp,.cos li,.guide li,.ths button,.ths i,.bub,.al,#drop,td img,td svg){border-radius:0}
 /* Ma bobine : teinte calculée d'après le filament utilisé (voir teinte()) */
 :root[data-theme=bobine]{--th:190;--err:#F78A93;--ts:10%;--bg:hsl(var(--th) var(--ts) 5%);--pan:hsl(var(--th) var(--ts) 10%);--pan2:hsl(var(--th) var(--ts) 16%);--well:hsl(var(--th) var(--ts) 7.5%);--line:hsl(var(--th) var(--ts) 24%);--ink:#F3F4F5;--mut:hsl(var(--th) 8% 68%);--trk:hsl(var(--th) var(--ts) 19%);--n1:hsl(var(--th) var(--ts) 16%);--n2:hsl(var(--th) var(--ts) 13%);--n3:hsl(var(--th) var(--ts) 12%);--n4:hsl(var(--th) var(--ts) 8%);--n5:hsl(var(--th) 8% 48%);--n6:hsl(var(--th) var(--ts) 18%);--n7:hsl(var(--th) var(--ts) 16%);--n8:hsl(var(--th) var(--ts) 36%);--n9:hsl(var(--th) var(--ts) 21%);--n10:hsl(var(--th) var(--ts) 14%);--n11:hsl(var(--th) 8% 44%);--n12:hsl(var(--th) var(--ts) 28%);--n13:hsl(var(--th) var(--ts) 14%);--cw:14,15,17;--cy:#D3DAE1;--cy2:#9AA5B0;--cy3:#EEF2F5;--oncy:#0B0D10;--ca:211,218,225;--cb:211,218,225;--cc:154,165,176;--cd:154,165,176}
 [data-theme=bobine] .pr::before{width:420px;height:420px;right:-150px;top:-230px;background:repeating-radial-gradient(circle,transparent 0 5px,rgba(var(--ca),.15) 5px 6.5px);-webkit-mask:radial-gradient(closest-side,transparent 30%,#000 31% 99%,transparent);mask:radial-gradient(closest-side,transparent 30%,#000 31% 99%,transparent)}
@@ -408,12 +436,16 @@ document.querySelectorAll('[data-logo]').forEach(el=>el.innerHTML=PrintHubLogo({
   <section id="fichiers" hidden>
     <div class="top">
       <div><h2>Vos modèles</h2><p>Importez un STL, un OBJ ou un 3MF pour l'aperçu 3D, puis le G-code exporté d'Elegoo Slicer pour le poids exact : il est associé au modèle du même nom. Vous pouvez aussi glisser les fichiers sur la page.</p></div>
-      <div class="btns" style="margin:0"><label class="act pri">+ Ajouter un fichier<input type="file" id="up" accept=".stl,.obj,.3mf,.gcode,.gco,.g" multiple hidden></label></div>
+      <div class="btns" style="margin:0"><label class="act pri">+ Ajouter un fichier<input type="file" id="up" accept=".stl,.obj,.3mf,.gcode,.gco,.g,.json,.zip" multiple hidden></label></div>
     </div>
     <details class="card net" id="net"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c-4.6 5-4.6 12 0 17M12 3.5c4.6 5 4.6 12 0 17"/></svg>Chercher un modèle en ligne</summary>
       <form id="netf"><label>Que cherchez-vous ?<input id="nq" type="search" maxlength="80" autocomplete="off" placeholder="Crochet sac à dos, boîte à vis…"></label>
         <div class="sites" id="sites" role="group" aria-label="Ouvrir les résultats sur"></div></form>
       <p class="note" id="netn"></p>
+    </details>
+    <details class="card net" id="profs"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg><span id="pfn">Profils Elegoo Slicer</span></summary>
+      <div class="pfs" id="pfs"></div>
+      <p class="note">Importez vos profils pour lire et comparer leurs réglages. PrintHub ne les modifie pas. Dans Elegoo Slicer : menu Fichier, Exporter, « Exporter l'ensemble des préréglages », puis « Présélections de traitement (.zip) ». Le .zip peut être importé tel quel, ou un profil .json seul.</p>
     </details>
     <div class="fil f2">
       <label>Rechercher dans vos modèles<input id="q" type="search" placeholder="Nom, tag, ou plusieurs mots…"></label>
@@ -429,13 +461,17 @@ document.querySelectorAll('[data-logo]').forEach(el=>el.innerHTML=PrintHubLogo({
     <div class="card">
       <form class="plan" id="plan">
         <label>Fichier<select id="pf"></select></label>
+        <label id="lpd" hidden>Découpage<select id="pd"></select></label>
         <label>Imprimante<select id="pp"></select></label>
-        <label>Bobine<select id="ps"></select></label>
+        <label id="lps">Bobine<select id="ps"></select></label>
         <label id="lin">Remplissage %<select id="pi"><option>10</option><option>15</option><option selected>20</option><option>30</option><option>40</option><option>60</option><option>100</option></select></label>
         <label id="lwa">Parois<select id="pw"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
       </form>
+      <div class="plq" id="plq" role="group" aria-label="Plaques à imprimer" hidden></div>
       <div class="est" id="est"></div>
       <div class="chk" id="chk"></div>
+      <p class="al hz" id="hchk" role="status" hidden></p>
+      <div id="cons" role="status" hidden></div>
       <div class="btns">
         <button class="act pri" type="button" id="go">Suivre cette impression</button>
         <button class="act" type="button" id="queue">Ajouter à la file</button>
@@ -474,7 +510,7 @@ document.querySelectorAll('[data-logo]').forEach(el=>el.innerHTML=PrintHubLogo({
   <div class="edb" id="edb"></div>
   <div class="edn"><button class="act pri" id="edok"></button><button class="ghost" type="button" id="eddel">Supprimer</button></div>
 </form></dialog>
-<div id="drop" hidden><b>Déposez vos fichiers ici</b><span>STL, OBJ, 3MF ou G-code</span></div>
+<div id="drop" hidden><b>Déposez vos fichiers ici</b><span>STL, OBJ, 3MF, G-code ou profil d'Elegoo Slicer</span></div>
 <dialog id="sum" class="sumd">
   <div class="dh"><h3>Résumé des impressions</h3><button class="ghost" id="sx">Fermer</button></div>
   <div class="in">
@@ -487,6 +523,14 @@ document.querySelectorAll('[data-logo]').forEach(el=>el.innerHTML=PrintHubLogo({
     <p class="note" id="swhy" style="padding:0"></p>
     <div class="scroll"><table class="stack" id="stable"></table></div>
   </div>
+</dialog>
+<dialog id="reg" class="sumd set" aria-labelledby="regt">
+  <div class="dh"><h3 id="regt"></h3><button class="ghost" id="regx" type="button">Fermer</button></div>
+  <div class="in" id="regb"></div>
+</dialog>
+<dialog id="cmp" class="sumd set" aria-labelledby="cmpt">
+  <div class="dh"><h3 id="cmpt">Comparer</h3><button class="ghost" id="cmpx" type="button">Fermer</button></div>
+  <div class="in" id="cmpb"></div>
 </dialog>
 <dialog id="set" class="sumd set" aria-labelledby="sett">
   <div class="dh"><h3 id="sett">Paramètres <button class="inf" type="button" aria-label="Aide : Paramètres" aria-expanded="false" aria-controls="i-set">i</button></h3><button class="ghost" id="setx" type="button">Fermer</button></div>
@@ -511,7 +555,7 @@ document.querySelectorAll('[data-logo]').forEach(el=>el.innerHTML=PrintHubLogo({
       <p id="cex"></p></section>
     <section><h4>Sauvegarde <button class="inf" type="button" aria-label="Aide : Sauvegarde" aria-expanded="false" aria-controls="i-bk">i</button></h4>
       <div class="bub" id="i-bk" hidden>
-        <p><b>Exporter</b> crée un fichier avec vos imprimantes, modèles, bobines, historique, file d'attente et coût de l'électricité. Rangez-le dans un endroit sûr. Les fichiers STL et G-code eux-mêmes n'y sont pas.</p>
+        <p><b>Exporter</b> crée un fichier avec vos imprimantes, modèles, bobines, historique, file d'attente, profils et coût de l'électricité. Rangez-le dans un endroit sûr. Les fichiers STL et G-code eux-mêmes n'y sont pas.</p>
         <p><b>Importer</b> reprend ce fichier, par exemple sur un autre ordinateur. PrintHub vous montre son contenu avant de continuer. Les éléments déjà présents sont remplacés, les autres sont conservés.</p>
       </div>
       <div class="hrow"><button class="act" type="button" id="bexp">Exporter</button><label class="act" style="flex:0 0 auto">Importer<input type="file" id="bimp" accept=".json,application/json" hidden></label></div>
@@ -530,7 +574,8 @@ document.querySelectorAll('[data-logo]').forEach(el=>el.innerHTML=PrintHubLogo({
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let KWH=0.25,WATT=0.15; // €/kWh et kW moyen, modifiables dans Paramètres
-const LINE=0.45,GPH=15; // largeur de ligne (mm), débit moyen (g/h) pour les estimations sans G-code
+const LINE=0.45,GPH=32; // largeur de ligne (mm), débit moyen (g/h) sans G-code : 31 à 34 g/h sur quatre découpages réels, buse de 0,4 mm
+const LENT={TPU:12,'PAHT-CF':21}; // matières que la buse doit pousser plus lentement (g/h), d'après les profils Elegoo Centauri 2
 const T=typeof THREE!=='undefined'?THREE:null;
 // d : densité en g/cm³, t : [buse, plateau] en °C. Variantes : profils Elegoo Centauri 2 d'OrcaSlicer.
 const FAMS={
@@ -541,9 +586,10 @@ const FAMS={
   Techniques:{PC:{d:1.25,t:[270,100]},'PET-CF':{d:1.25,t:[270,100]},'PAHT-CF':{d:1.25,t:[290,100]}}};
 const MATS=Object.assign({},...Object.values(FAMS));
 const famOf=m=>Object.keys(FAMS).find(k=>Object.hasOwn(FAMS[k],m));
+const famDe=m=>famOf(m)||Object.keys(FAMS).find(k=>String(m||'').toUpperCase().startsWith(k))||Object.keys(FAMS).find(k=>Object.keys(FAMS[k]).some(x=>String(m||'').toUpperCase().startsWith(x))); // famille d'une matière, même écrite autrement
 const matOpts=cur=>(cur&&!Object.hasOwn(MATS,cur)?`<option selected>${esc(cur)}</option>`:'')+Object.entries(FAMS).map(([k,l])=>`<optgroup label="${k}">${Object.keys(l).map(m=>`<option${m===cur?' selected':''}>${m}</option>`).join('')}</optgroup>`).join('');
-const C=['printers','files','spools','history','queue'];
-const S={printers:[],files:[],spools:[],history:[],queue:[]};
+const C=['printers','files','spools','history','queue','profils'];
+const S={printers:[],files:[],spools:[],history:[],queue:[],profils:[]};
 const hueOf=n=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return h};
 const pad=n=>String(Math.floor(n)).padStart(2,'0');
 const fmt=m=>{if(!(m>0))return'—';m=Math.round(m);return `${Math.floor(m/60)} h ${pad(m%60)}`};
@@ -648,7 +694,7 @@ function del(c,id){S[c]=S[c].filter(x=>x.id!==id);if(local)return store(c);if(db
     S[c]=snap.docs.map(x=>({...x.data(),id:x.id}));
     if(!snap.metadata.fromCache&&!loaded.has(c)){loaded.add(c);if(loaded.size===C.length){ready=true;clearTimeout(timer);banner('');sync('ok','Sauvegardé')}}
     drawAll();
-  },e=>{clearTimeout(timer);ready=true;sync('warn','Sauvegarde interrompue');banner('La connexion à la sauvegarde a été perdue : rechargez la page plus tard pour retrouver vos données.')});
+  },e=>{if(c==='profils'&&!loaded.has(c)){loaded.add(c);if(loaded.size===C.length){ready=true;clearTimeout(timer);banner('');sync('ok','Sauvegardé');drawAll()}return}clearTimeout(timer);ready=true;sync('warn','Sauvegarde interrompue');banner('La connexion à la sauvegarde a été perdue : rechargez la page plus tard pour retrouver vos données.')});
 })();
 
 /* ---------- Ambiance ---------- */
@@ -723,7 +769,8 @@ $('#setx').addEventListener('click',()=>$('#set').close());
 $('#set').addEventListener('click',e=>{const b=e.target.closest('.inf');if(!b)return;const on=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',on);$('#'+b.getAttribute('aria-controls')).hidden=!on});
 
 /* ---------- Export et import ---------- */
-const NUMK=new Set(['g','min','len','L','ver','vol','area','hgt','added','at','pct','cost','eur','net','tare','dia','since','weighed','noz','maint','infill','walls','start','rank','dur']);
+const NUMK=new Set(['g','min','len','L','ver','vol','area','hgt','added','at','pct','cost','eur','net','tare','dia','since','weighed','noz','maint','infill','walls','start','rank','dur','dx','dz','gz','gzok','pl','npl','nf','dat','fi','ht','la','pr','chg']);
+const LISTES=new Set(['plates','decs','fils','pcs','seqs','parts']); // listes d'objets : plaques, découpages, filaments, pièces, alertes « Par objet », parts de bobine
 function clean(o){ // ne garde que des valeurs simples, nombres forcés là où la page en attend
   const out={};
   for(const[k,v]of Object.entries(o)){
@@ -731,6 +778,7 @@ function clean(o){ // ne garde que des valeurs simples, nombres forcés là où 
     if(NUMK.has(k)){const n=v===null||v===''?null:Number(v);out[k]=Number.isFinite(n)?n:null}
     else if(v===null||typeof v==='boolean'||typeof v==='string')out[k]=v;
     else if(typeof v==='number')out[k]=String(v);
+    else if(LISTES.has(k)&&Array.isArray(v))out[k]=v.filter(x=>x&&typeof x==='object'&&!Array.isArray(x)).slice(0,99).map(clean).filter(x=>k!=='plates'||x.pl>0);
     else if(Array.isArray(v))out[k]=v.filter(x=>typeof x==='string');
     else if(k==='job')out[k]=clean(v);
   }
@@ -779,7 +827,7 @@ $('#bimp').addEventListener('change',async e=>{
 function showPend(){
   const all=C.flatMap(c=>pend.d[c].map(x=>!!by(c,x.id))),rep=all.filter(Boolean).length,n=k=>pend.d[k].length;
   if(!all.length){bkReset();oops('Cette sauvegarde est vide');return}
-  $('#binfo').textContent=`Sauvegarde${pend.at?` du ${dateFr(pend.at)}`:''} : imprimantes ${n('printers')}, modèles ${n('files')}, bobines ${n('spools')}, impressions ${n('history')}, en attente ${n('queue')}. `+(rep?`${rep} élément${rep>1?'s':''} déjà présent${rep>1?'s':''} ici ${rep>1?'seront remplacés':'sera remplacé'} par la version du fichier. `:'')+(pend.couts?'Le coût de l\'électricité sera repris aussi. ':'')+'Rien n\'est supprimé.';
+  $('#binfo').textContent=`Sauvegarde${pend.at?` du ${dateFr(pend.at)}`:''} : imprimantes ${n('printers')}, modèles ${n('files')}, bobines ${n('spools')}, impressions ${n('history')}, en attente ${n('queue')}, profils ${n('profils')}. `+(rep?`${rep} élément${rep>1?'s':''} déjà présent${rep>1?'s':''} ici ${rep>1?'seront remplacés':'sera remplacé'} par la version du fichier. `:'')+(pend.couts?'Le coût de l\'électricité sera repris aussi. ':'')+'Rien n\'est supprimé.';
   $('#bask').hidden=false;$('#bask').scrollIntoView({block:'nearest'});
 }
 $('#bok').addEventListener('click',async()=>{
@@ -830,7 +878,7 @@ function measure(obj){
       v+=a.dot(u.copy(b).cross(c))/6;area+=u.subVectors(b,a).cross(w.subVectors(c,a)).length()/2}
     vol+=Math.abs(v)});
   obj.updateMatrixWorld(true);
-  return{vol,area,hgt:new T.Box3().setFromObject(obj).getSize(new T.Vector3()).y};
+  const d=new T.Box3().setFromObject(obj).getSize(new T.Vector3());return{vol,area,hgt:d.y,dx:d.x,dz:d.z};
 }
 const fallback=n=>{const h=hueOf(n||'?');return `<svg viewBox="0 0 56 56"><path d="M28 12 44 21v14L28 44 12 35V21z" fill="hsl(${h} 30% 45%)"/><path d="M28 12 44 21 28 30 12 21z" fill="hsl(${h} 30% 62%)"/></svg>`};
 const safeImg=u=>typeof u==='string'&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(u);
@@ -849,6 +897,8 @@ function parseGcode(txt){
   else if(x=txt.match(/;TIME:(\d+)/))r.min=x[1]/60;
   if(x=txt.match(/;LAYER_COUNT:(\d+)/)||txt.match(/total layers? count\s*[:=]\s*(\d+)/i))r.L=+x[1];
   else{const n=(txt.match(/;LAYER_CHANGE/g)||[]).length;if(n)r.L=n}
+  if(x=txt.match(/; max_z_height:\s*([\d.]+)/)||txt.match(/;MAXZ:([\d.]+)/))r.z=+x[1];
+  else{let z=0;for(const l of txt.matchAll(/^;Z:([\d.]+)/gm))z=Math.max(z,+l[1]);if(z)r.z=z}
   if(!r.len&&!r.g){ // pas de commentaire du trancheur : on additionne les extrusions
     let rel=false,last=0,sum=0;
     for(const line of txt.split('\n')){
@@ -858,6 +908,17 @@ function parseGcode(txt){
         if(rel){if(v>0)sum+=v}else{if(v>last)sum+=v-last;last=v}}
     }
     if(sum)r.len=sum;
+  }
+  const ls=k=>{const m=txt.match(new RegExp(`^; ${k} = ([^\\n]+)`,'m'));return m?m[1].split(';').map(s=>s.trim().replace(/^"|"$/g,'')):[]};
+  const us=(txt.match(/^; filament used \[(?:g|mm)\] = ([^\n]+)/m)||['',''])[1].split(',').map(Number),cs=ls('filament_colour'),ms=ls('filament_type');
+  const ids=us.length===cs.length?us.map((_,i)=>i):((txt.match(/^; filament: ([\d, ]+)/m)||['',''])[1].split(',').map(n=>n-1).sort((a,b)=>a-b)); // numéros des filaments utilisés
+  const fs=us.map((v,i)=>({v,i:ids[i],c:cs[ids[i]],m:ms[ids[i]]})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
+  if(fs.length){r.nf=fs.length;if(/^#[0-9a-f]{6}/i.test(fs[0].c))r.col=fs[0].c.slice(0,7);if(fs[0].m)r.mat=fs[0].m.slice(0,20)}
+  r.cfg=reglages(txt,fs.length&&fs[0].i||0);
+  if(fs.length>1){ // plusieurs filaments : poids, longueur, couleur et matière de chacun
+    const li=u=>(txt.match(new RegExp(`^; filament used \\[${u}\\] = ([^\\n]+)`,'m'))||['',''])[1].split(',').map(Number),mm=li('mm'),gr=li('g');
+    r.fils=us.map((v,i)=>({fi:ids[i]+1,len:mm[i]||null,g:gr[i]||null,col:/^#[0-9a-f]{6}/i.test(cs[ids[i]])?cs[ids[i]].slice(0,7):'',mat:(ms[ids[i]]||'').slice(0,20)})).filter(x=>x.fi>0&&(x.g>0||x.len>0));
+    if(x=txt.match(/^; total filament change = (\d+)/m))r.chg=+x[1];
   }
   let best=null;const re=/; thumbnail(?:_PNG|_JPG)? begin (\d+)x(\d+)[^\n]*\n([\s\S]*?); thumbnail(?:_PNG|_JPG)? end/g;
   while(x=re.exec(txt)){if(!best||+x[1]>best.w)best={w:+x[1],b:x[3].replace(/^;\s?/gm,'').replace(/\s/g,''),jpg:x[0].includes('_JPG')}}
@@ -870,16 +931,235 @@ const DEF={mat:'PLA',dia:1.75,eur:20,net:1000};
 const dens=s=>(MATS[s.mat]||MATS.PLA).d;
 const gPerM=s=>Math.PI*(s.dia/2)**2*dens(s); // grammes par mètre de fil
 const cost=(g,min,s)=>g*((s&&s.eur||20)/(s&&s.net||1000))+min/60*WATT*KWH;
+const minutes=(g,hgt,s)=>g>0?Math.max(g/(LENT[s.mat]||GPH)*60,(hgt||0)/0.2*0.1):0; // jamais moins de 6 s par couche de 0,2 mm
 function estimate(f,s,infill,walls){
   s=s||DEF;
-  if(f.len){const g=f.len/1000*gPerM(s);return{g,min:f.min||g/GPH*60,how:'précis, G-code'}}
-  if(f.g&&!f.vol)return{g:f.g,min:f.min||f.g/GPH*60,how:'G-code'};
+  if(f.len){const g=f.len/1000*gPerM(s);return{g,min:f.min||minutes(g,f.hgt,s),how:'précis, G-code'}}
+  if(f.g&&!f.vol)return{g:f.g,min:f.min||minutes(f.g,f.hgt,s),how:'G-code'};
   if(f.vol){const shell=Math.min(f.vol,f.area*walls*LINE),g=(shell+(f.vol-shell)*infill/100)/1000*dens(s)*1.02;
-    return{g,min:g/GPH*60+(f.hgt||0)/0.2*0.1,how:'± 8 %, depuis le modèle'}}
+    return{g,min:minutes(g,f.hgt,s),how:'± 8 %, depuis le modèle'}}
   return{g:0,min:0,how:'inconnu'};
+}
+function hauteur(f){ // hauteur du G-code (gz) différente de celle du modèle (hgt) : pièce tournée, mise à l'échelle ou mauvais fichier
+  const a=+f.hgt,b=+f.gz;if(!(a>0&&b>0)||+f.gzok===b)return null;
+  if(f.plates&&b<a&&(!(f.npl>1)||f.plates.length<f.npl))return null; // la pièce la plus haute est peut-être sur une plaque pas encore importée
+  const eq=x=>x>0&&Math.abs(b-x)<=Math.max(.5,x*.01),cote=eq(+f.dx)||eq(+f.dz); // tolérance : arrondi des couches
+  if(eq(a)||(cote&&/\.obj$/i.test(f.name)))return null; // OBJ : l'axe vertical dépend du logiciel
+  return{cote,txt:`Le G-code fait ${num(b,1)} mm de haut, le modèle ${num(a,1)} mm. ${cote?'La pièce semble posée sur un autre côté : vérifiez son orientation et les supports.':`Vérifiez le fichier, l'orientation et l'échelle (${Math.round(b/a*100)} %), ou si une autre pièce est sur la plaque.`}`};
 }
 const ring=(pct,label,cls='')=>{const c=2*Math.PI*52;return `<div class="ring ${cls}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="t" cx="60" cy="60" r="52"/><circle class="v" cx="60" cy="60" r="52" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c*(1-pct/100)).toFixed(1)}"/></svg><div><b>${Math.floor(pct)} %</b><small>${label}</small></div></div>`};
 const pctOf=j=>j&&j.min>0?Math.min(100,Math.max(0,(Date.now()-j.start)/(j.min*6e4)*100)):0;
+
+/* ---------- Réglages de découpe : lus dans le G-code (Elegoo Slicer, OrcaSlicer) ; liste fermée, rien d'autre n'est gardé ---------- */
+const CLES='layer_height initial_layer_print_height nozzle_diameter ironing_type seam_position elefant_foot_compensation xy_contour_compensation xy_hole_compensation wall_loops outer_wall_line_width inner_wall_line_width top_shell_layers bottom_shell_layers sparse_infill_density sparse_infill_pattern sparse_infill_line_width curr_bed_type brim_type brim_width skirt_loops raft_layers enable_support support_type support_threshold_angle print_sequence enable_prime_tower outer_wall_speed inner_wall_speed sparse_infill_speed initial_layer_speed travel_speed print_settings_id'.split(' ');
+const CLESF='filament_settings_id filament_type nozzle_temperature nozzle_temperature_initial_layer fan_min_speed fan_max_speed filament_max_volumetric_speed hot_plate_temp textured_plate_temp cool_plate_temp textured_cool_plate_temp eng_plate_temp supertack_plate_temp'.split(' '); // une valeur par filament
+function reglages(txt,i=0){ // i : filament le plus utilisé ; rend une liste « clé=valeur », ou null
+  const d=txt.lastIndexOf('; CONFIG_BLOCK_START'),out=[];
+  for(const[,k,v]of txt.slice(d<0?-2e5:d).matchAll(/^; ([a-z_]+) = ([^\r\n]*)/gm)){
+    if(k==='different_settings_to_system'){const l=v.replace(/"/g,'').split(';').filter(x=>CLES.includes(x)||CLESF.includes(x));if(l.length)out.push('modif='+[...new Set(l)].join(' '));continue}
+    const f=CLESF.includes(k);if(!f&&!CLES.includes(k))continue;
+    const l=f?v.split(/[";]/.test(v)?';':','):k==='print_settings_id'?[v]:v.split(','),x=(l[f?i:0]??l[0]).trim().replace(/^"|"$/g,'').slice(0,80);
+    if(x&&!out.some(y=>y.startsWith(k+'=')))out.push(k+'='+x);
+  }
+  return out.some(x=>!x.startsWith('modif='))?out:null;
+}
+const MOTIFS={grid:['Grille','lignes croisées, rapide et solide'],gyroid:['Gyroïde','vagues souples, solide dans tous les sens'],rectilinear:['Rectiligne','lignes droites, croisées d\'une couche à l\'autre'],alignedrectilinear:['Rectiligne Aligné','lignes toutes dans le même sens'],line:['Ligne','lignes simples, léger et rapide'],cubic:['Cubique','cubes penchés, solide dans tous les sens'],adaptivecubic:['Cubique adaptatif','cubes plus serrés près des parois, plus larges au centre : économise du filament'],supportcubic:['Support Cubique','cubes surtout sous le dessus de la pièce : très léger'],honeycomb:['Nid d\'abeille','hexagones, solide mais lent'],'3dhoneycomb':['Nid d\'abeille 3D','hexagones en volume, solide mais lent'],triangles:['Triangles','triangles, rigide à plat'],'tri-hexagon':['Tri-hexagone','triangles et hexagones, rigide à plat'],concentric:['Concentrique','suit le contour de la pièce : souple'],crosshatch:['Quadrillage','lignes qui tournent peu à peu, régulier'],lightning:['Éclair','soutient seulement le dessus : très léger, mais trop fragile pour une pièce qui porte']};
+const PLATEAUX={'High Temp Plate':['Plaque lisse haute température','hot_plate_temp'],'Textured PEI Plate':['Plaque PEI texturée','textured_plate_temp'],'Cool Plate':['Plaque Cool plate lisse','cool_plate_temp'],'Textured Cool Plate':['Plaque Cool plate texturée','textured_cool_plate_temp'],'Engineering Plate':['Plaque Engineering','eng_plate_temp'],'Supertack Plate':['Plaque SuperTack','supertack_plate_temp']};
+const config=c=>Object.fromEntries((Array.isArray(c)?c:[]).map(x=>{const i=x.indexOf('=');return[x.slice(0,i),x.slice(i+1)]}));
+const nb=v=>(+v).toLocaleString('fr-FR',{maximumFractionDigits:2}).replace('-','−');
+const nombre=(o,k)=>o[k]!==undefined&&o[k]!==''&&Number.isFinite(+o[k])?+o[k]:null; // nombre, ou null
+const largeur=(o,k)=>{const p=/^([\d.]+)%$/.exec(o[k]||''),bu=nombre(o,'nozzle_diameter');return p?bu?bu*p[1]/100:null:nombre(o,k)||null};
+const permise=(o,k)=>{const h=nombre(o,'layer_height'),d=nombre(o,'filament_max_volumetric_speed'),w=largeur(o,k);return h&&d&&w?d/(h*(w-h*(1-Math.PI/4))):null}; // mm/s permis par le débit du filament, pour un trait de largeur w et de hauteur h
+function expliquer(c){ // rend des groupes {t:titre, l:[{k:clé, n:nom dans Elegoo Slicer, v:valeur, x:explication, m:modifié}]} ; un réglage absent n'est pas affiché
+  const o=config(c),modif=(o.modif||'').split(' '),g=[];
+  const N=k=>nombre(o,k),larg=k=>largeur(o,k),lim=k=>permise(o,k);
+  const grp=t=>g.push({t,l:[]}),row=(k,n,v,x,...ks)=>g[g.length-1].l.push({k,n,v,x,m:[k,...ks].some(y=>modif.includes(y))});
+  const h=N('layer_height'),bu=N('nozzle_diameter'),deb=N('filament_max_volumetric_speed');
+  const ms=k=>/^[\d.]+%$/.test(o[k]||'')?o[k].replace('%',' %'):N(k)!==null?nb(o[k])+' mm/s':null;
+  const oui=(k,n,a,b,...ks)=>{if(/^[01]$/.test(o[k]||''))row(k,n,o[k]==='1'?'Oui':'Non',o[k]==='1'?a:b,...ks)};
+
+  grp('Qualité');
+  if(h)row('layer_height','Hauteur de couche',nb(h)+' mm',`La pièce est construite par tranches de cette épaisseur. Plus elles sont fines, plus les pentes sont lisses et plus c'est long ; le poids ne change presque pas.${bu?` Ici, c'est ${Math.round(h/bu*100)} % de la buse de ${nb(bu)} mm ; la limite conseillée est d'environ 70 %.`:''}`);
+  if(N('initial_layer_print_height'))row('initial_layer_print_height','Hauteur de couche initiale',nb(o.initial_layer_print_height)+' mm','La toute première tranche, celle qui colle au plateau.');
+  const IR={'no ironing':['Pas de lissage','La buse ne repasse pas sur le dessus de la pièce.'],top:['Surfaces supérieures','La buse repasse sur toutes les surfaces du dessus pour les lisser. C\'est plus long.'],topmost:['Surface la plus élevée','La buse repasse sur la surface la plus haute pour la lisser. C\'est un peu plus long.'],solid:['Toutes les couches pleines','La buse repasse sur toutes les couches pleines. C\'est nettement plus long.']}[o.ironing_type];
+  if(IR)row('ironing_type','Type de lissage',...IR);
+  const SE={nearest:['La plus proche','au point le plus proche, pour aller vite'],aligned:['Alignée','toujours au même endroit : elle forme une ligne verticale'],aligned_back:['Aligné à l\'arrière','en ligne, à l\'arrière de la pièce'],back:['Arrière','à l\'arrière de la pièce'],random:['Aléatoire','dispersée : pas de ligne, mais des petits points']}[o.seam_position];
+  if(SE)row('seam_position','Position de la couture',SE[0],`La couture est la petite marque laissée au début de chaque tour. Ici : ${SE[1]}.`);
+  const el=N('elefant_foot_compensation');if(el!==null)row('elefant_foot_compensation','Compensation de l\'effet patte d\'éléphant',nb(el)+' mm',el?'Le bas de la pièce s\'écrase un peu sur le plateau. Il est donc imprimé légèrement plus petit pour garder la bonne taille.':'Le bas de la pièce n\'est pas corrigé : il peut être un peu plus large que prévu.');
+  const xy=N('xy_contour_compensation'),xt=N('xy_hole_compensation');
+  if(xy)row('xy_contour_compensation','Compensation de contour X-Y',nb(xy)+' mm',`Le tour de la pièce est ${xy<0?'rétréci : utile quand un emboîtement est trop serré':'agrandi : utile quand un emboîtement a trop de jeu'}.`);
+  if(xt)row('xy_hole_compensation','Compensation de trou X-Y',nb(xt)+' mm',`Les trous sont ${xt<0?'rétrécis':'agrandis'}.`);
+
+  grp('Solidité et poids');
+  const p=N('wall_loops');if(p!==null){const e=larg('outer_wall_line_width'),i=larg('inner_wall_line_width');row('wall_loops','Nombre de parois',nb(p),p?`Nombre de traits qui forment le contour de la pièce${e&&(i||p<2)?`, soit environ ${nb(e+(p-1)*(i||0))} mm d'épaisseur`:''}. C'est surtout lui qui rend la pièce solide.`:'La pièce n\'a pas de contour.')}
+  if(N('top_shell_layers')!==null)row('top_shell_layers','Couches de coque supérieures',nb(o.top_shell_layers),'Couches pleines qui ferment le dessus. Moins il y a de remplissage dessous, plus il en faut pour éviter que le dessus s\'affaisse.');
+  if(N('bottom_shell_layers')!==null)row('bottom_shell_layers','Couches inférieures de la coque',nb(o.bottom_shell_layers),'Couches pleines qui ferment le dessous.');
+  const de=/^([\d.]+)%?$/.exec(o.sparse_infill_density||'');if(de){const d=+de[1];row('sparse_infill_density','Densité de remplissage',nb(d)+' %',d<=0?'L\'intérieur est vide.':d>=100?'L\'intérieur est entièrement plein.':`L'intérieur contient ${nb(d)} % de plastique, le reste est vide. Sur une pièce fine, faite surtout de parois, baisser ce chiffre allège peu.`)}
+  if(o.sparse_infill_pattern){const m=MOTIFS[o.sparse_infill_pattern];row('sparse_infill_pattern','Motif de remplissage',m?m[0]:o.sparse_infill_pattern,m?`Le dessin à l'intérieur de la pièce : ${m[1]}.`:'Le dessin à l\'intérieur de la pièce.')}
+  if(larg('sparse_infill_line_width'))row('sparse_infill_line_width','Largeur de ligne du remplissage',nb(larg('sparse_infill_line_width'))+' mm','Des lignes plus larges se posent plus vite et adhèrent mieux, pour le même poids.');
+
+  grp('Plateau et supports');
+  const PB=PLATEAUX[o.curr_bed_type];if(o.curr_bed_type)row('curr_bed_type','Type de plateau',PB?PB[0]:o.curr_bed_type,'Le plateau choisi pour la découpe. Vérifiez que c\'est bien celui posé sur l\'imprimante : il fixe la température.');
+  const bw=N('brim_width'),BR={auto_brim:['Auto','Le logiciel décide seul s\'il faut une bordure autour de la pièce pour qu\'elle colle mieux.'],no_brim:['Sans bordure','Rien n\'est ajouté autour de la pièce.'],outer_only:['Bordure extérieure uniquement'],inner_only:['Bordure intérieure uniquement'],outer_and_inner:['Bordure extérieure et intérieure'],brim_ears:['Oreille de souris','De petits ronds aux coins aident la pièce à coller. Ils se retirent après.'],painted:['Peint','Une bordure seulement aux endroits choisis à la main.']}[o.brim_type];
+  if(BR)row('brim_type','Type de bordure',BR[0],BR[1]||`Une bande${bw?` de ${nb(bw)} mm`:''} à plat aide la pièce à coller. Elle se retire après.`,'brim_width');
+  const ju=N('skirt_loops');if(ju!==null)row('skirt_loops','Boucles de la jupe',nb(ju),ju?'Tours tracés autour de la pièce, sans la toucher, pour amorcer la buse.':'Aucun tour n\'est tracé autour de la pièce avant de commencer.');
+  if(N('raft_layers'))row('raft_layers','Couches du radeau',nb(o.raft_layers),'La pièce est posée sur un socle jetable, à retirer après.');
+  const an=N('support_threshold_angle'),man=/manual/.test(o.support_type||'');
+  oui('enable_support','Activer les supports',man?'Des supports sont ajoutés seulement aux endroits choisis à la main. Ils se retirent après.':`Des supports${/^tree/.test(o.support_type||'')?' en forme d\'arbre':''} sont ajoutés sous les parties qui avancent dans le vide${an?` (pente de moins de ${nb(an)}°)`:''}. Ils se retirent après.`,'Rien ne soutient les parties qui avancent dans le vide : la pièce doit pouvoir s\'en passer.','support_type','support_threshold_angle');
+  const SQ={'by layer':['Par couche','Toutes les pièces du plateau montent ensemble.'],'by object':['Par objet','Les pièces sont imprimées l\'une après l\'autre. Elles doivent être assez basses et assez espacées pour que la tête ne les touche pas.']}[o.print_sequence];
+  if(SQ)row('print_sequence','Séquence d\'impression',...SQ);
+  oui('enable_prime_tower','Tour de purge','Un bloc à part sert à nettoyer la buse à chaque changement de filament. Il consomme du filament et du temps.','Pas de bloc de nettoyage : il ne sert que si une même plaque utilise plusieurs filaments.');
+
+  grp('Filament et températures');
+  if(o.filament_settings_id)row('filament_settings_id','Profil du filament',o.filament_settings_id.replace(/ @.*$/,''),'Le filament choisi pour la découpe. Comparez-le à la bobine montée sur l\'imprimante.');
+  const t=N('nozzle_temperature'),t1=N('nozzle_temperature_initial_layer');if(t)row('nozzle_temperature','Température de la buse',nb(t)+' °C',`La chaleur qui fait fondre le filament.${t1&&t1!==t?` La première couche est à ${nb(t1)} °C.`:''}`,'nozzle_temperature_initial_layer');
+  const tp=PB?N(PB[1]):null;if(tp!==null)row('plateau','Température du plateau',nb(tp)+' °C',tp?'La chaleur qui aide la pièce à rester collée.':'Le plateau n\'est pas chauffé.',PB[1]);
+  const v1=N('fan_min_speed'),v2=N('fan_max_speed');if(v1!==null&&v2!==null)row('ventilateur','Vitesse du ventilateur',v1===v2?nb(v1)+' %':`${nb(v1)} à ${nb(v2)} %`,'Plus il souffle, plus les détails sont nets. Moins il souffle, mieux les couches tiennent entre elles.','fan_min_speed','fan_max_speed');
+  if(deb)row('filament_max_volumetric_speed','Vitesse volumétrique maximale',nb(deb)+' mm³/s','La quantité de plastique que la buse peut fondre chaque seconde avec ce filament. Elle limite les vitesses, même si un chiffre plus grand est demandé.');
+
+  grp('Vitesses demandées');
+  const vit=(k,n,x,w)=>{const s=ms(k),l=w&&N(k)&&lim(w);if(s)row(k,n,s,x+(l&&l<N(k)*.98?` En réalité, environ ${nb(Math.round(l/5)*5)} mm/s au plus, à cause du débit du filament.`:''))};
+  vit('outer_wall_speed','Paroi extérieure','Le côté visible de la pièce.','outer_wall_line_width');
+  vit('inner_wall_speed','Paroi intérieure','Les traits cachés derrière le côté visible.','inner_wall_line_width');
+  vit('sparse_infill_speed','Remplissage','L\'intérieur de la pièce.','sparse_infill_line_width');
+  vit('initial_layer_speed','Couche initiale','Plus lente, pour bien coller au plateau.');
+  vit('travel_speed','Déplacement','Quand la buse se déplace sans imprimer.');
+  return g.filter(x=>x.l.length);
+}
+/* Conseils : « avis » = à vérifier avant d'imprimer, « idee » = facultatif. Ils viennent du cas réel (docs/) ou d'une comparaison avec la bobine et l'imprimante ; ce qui est inconnu ne donne aucun conseil. */
+const VARS=[['rapide',/rapid|high.?speed/i],['translucide',/translu/i],['mat',/\bmatt?e?\b/i],['soie',/silk|soie/i],['HF',/\bHF\b/],['fibre de carbone',/\bCF\b|carbon/i],['fibre de verre',/\bGF\b/]];
+const variante=n=>(VARS.find(v=>v[1].test(n||''))||[])[0];
+function conseils(c,x={}){ // x : {force, nf, gz, large, bob:{mat,name}, noz, plat}
+  const o=config(c),out=[],N=k=>nombre(o,k),modif=(o.modif||'').split(' ');if(!Array.isArray(c))return out;
+  const add=(g,k,t,txt,ou)=>out.push({g,k,t,x:txt,ou:'Dans Elegoo Slicer : '+ou}),tr=(tab,n)=>`Traitement > ${tab} > « ${n} »`;
+  const h=N('layer_height'),bu=N('nozzle_diameter'),d=parseFloat(o.sparse_infill_density),top=N('top_shell_layers'),pa=N('wall_loops');
+  if(x.bob){
+    const a=famDe(o.filament_type),b=famDe(x.bob.mat),prof=(o.filament_settings_id||'').replace(/ @.*$/,''),vb=variante(x.bob.mat+' '+x.bob.name),vp=variante(prof);
+    if(a&&b&&a!==b)add('avis','matiere','Mauvaise matière',`Le G-code est prévu pour du ${o.filament_type}, mais la bobine choisie est du ${x.bob.mat}. Les températures ne conviendront pas : choisissez l'autre bobine, ou refaites la découpe.`,'section Filament');
+    else if(a&&b&&prof&&vb&&vb!==vp)add('avis','profil','Profil de filament à vérifier',`La bobine choisie est du ${x.bob.mat}, mais la découpe utilise le profil « ${prof} »${N('filament_max_volumetric_speed')?`, limité à ${nb(o.filament_max_volumetric_speed)} mm³/s`:''}. Le profil de votre bobine donnera la bonne température et la bonne vitesse.`,'section Filament');
+  }
+  if(x.noz>0&&bu&&Math.abs(x.noz-bu)>.01)add('avis','buse','Buse différente',`Le G-code est prévu pour une buse de ${nb(bu)} mm, mais l'imprimante est notée avec une buse de ${nb(x.noz)} mm. Refaites la découpe, ou corrigez la buse dans PrintHub.`,'section Imprimante');
+  const pg=PLATEAUX[o.curr_bed_type],pi=PLATEAUX[x.plat];
+  if(pg&&pi&&pg!==pi){const t1=N(pg[1]),t2=N(pi[1]),memes=t1!==null&&t1===t2;add(memes?'idee':'avis','plateau','Plateau différent',`Le G-code est prévu pour : ${pg[0]}. Votre imprimante a : ${pi[0]}.${memes?` Ici, c'est la même température (${nb(t1)} °C), mais choisissez le bon pour les prochaines fois.`:t1!==null&&t2!==null?` Le plateau chauffera à ${nb(t1)} °C au lieu de ${nb(t2)} °C.`:''}`,'section Imprimante > « Type de plateau »')}
+  if(h&&bu&&h/bu>.705)add('avis','couche','Couches trop épaisses',`${nb(h)} mm, c'est ${Math.round(h/bu*100)} % de la buse de ${nb(bu)} mm. Restez à ${nb(Math.floor(bu*70+.001)/100)} mm au plus, sinon les couches tiennent mal entre elles.`,tr('Qualité','Hauteur de couche'));
+  if(o.sparse_infill_pattern==='lightning')add(x.force?'avis':'idee','eclair','Remplissage « Éclair » fragile',x.force?'Il soutient seulement le dessus de la pièce. Pour une pièce qui force, choisissez un autre motif, par exemple Gyroïde.':'Il convient à un objet décoratif, pas à une pièce qui porte quelque chose.',tr('Solidité','Motif de remplissage'));
+  if(x.force&&d<40)add('avis','densite','Remplissage faible pour une pièce qui force',`Il est à ${nb(d)} %. Pour une pince ou une vis en PETG, comptez au moins 40 %.`,tr('Solidité','Densité de remplissage'));
+  if(x.force&&pa!==null&&pa<=2)add('avis','parois','Parois fines pour une pièce qui force',`Elle a ${nb(pa)} paroi${pa>1?'s':''}. Ajoutez-en : ce sont surtout elles qui rendent la pièce solide.`,tr('Solidité','Nombre de parois'));
+  if(!x.force&&d>0&&d<10&&top!==null&&top<5)add('avis','dessus','Le dessus peut s\'affaisser',`Avec ${nb(d)} % de remplissage, les ${nb(top)} couches du dessus sont peu soutenues. Passez à 10 % en Gyroïde, ou ajoutez des couches pleines sur le dessus.`,tr('Solidité','Couches de coque supérieures'));
+  if(o.brim_type==='no_brim'&&x.gz>0&&x.large>0&&x.gz>x.large)add('avis','bordure','Pièce haute sans bordure',`Elle fait ${nb(x.gz)} mm de haut pour ${nb(x.large)} mm de large : elle peut se décoller. Mettez la bordure sur « Auto ».`,tr('Autres (mode avancé)','Type de bordure'));
+  if(x.nf>1)add('idee','couleurs','Plusieurs filaments sur la même plaque',(x.chg?`Cette plaque change ${nb(x.chg)} fois de filament. `:'')+'Chaque changement gaspille du plastique et du temps. Si chaque pièce a une seule couleur, faites plutôt une plaque par couleur.','ajoutez une plaque, puis déplacez-y les pièces de l\'autre couleur');
+  const pe=largeur(o,'outer_wall_line_width');if(pe&&bu&&Math.abs(bu-.4)<.01&&pe>.445)add('idee','paroi','Paroi extérieure large',`Elle est tracée à ${nb(pe)} mm. Pour des dimensions précises, gardez 0,42 mm ; seul le remplissage gagne à être plus large.`,tr('Qualité','Largeur de ligne'));
+  const l=permise(o,'sparse_infill_line_width'),vi=N('sparse_infill_speed');
+  if(l&&vi&&l<vi*.9)add('idee','debit','Le filament limite déjà la vitesse',`Le profil du filament accepte ${nb(o.filament_max_volumetric_speed)} mm³/s : le remplissage ne dépasse pas environ ${nb(Math.round(l/5)*5)} mm/s, même si ${nb(vi)} est demandé. Augmenter les vitesses ne ferait rien gagner.`,'section Filament. Choisissez le profil de votre bobine, sans augmenter ce chiffre à la main');
+  if(modif.some(k=>['outer_wall_speed','inner_wall_speed','sparse_infill_speed'].includes(k)))add('idee','vitesse','Vitesses modifiées','Vous avez changé les vitesses du profil. Évitez de dépasser celles prévues par le constructeur.',`Traitement > Vitesse`);
+  if(h&&h<=.201&&bu&&Math.abs(bu-.4)<.01)add('idee','temps','Pour aller plus vite','Des couches de 0,28 mm réduisent le temps d\'environ 30 % par rapport à 0,2 mm, pour le même poids. Les pentes seront un peu moins lisses.',tr('Qualité','Hauteur de couche'));
+  return out.filter(y=>y.g==='avis').concat(out.filter(y=>y.g==='idee'));
+}
+function comparer(l){ // réglages de plusieurs G-code ou profils, côte à côte ; v[i] vaut null si le réglage est absent, d dit si une valeur change
+  const g=[];l.forEach((c,i)=>{for(const x of expliquer(c)){let y=g.find(z=>z.t===x.t);if(!y)g.push(y={t:x.t,l:[]});for(const z of x.l){let w=y.l.find(a=>a.k===z.k);if(!w)y.l.push(w={k:z.k,n:z.n,v:l.map(()=>null)});w.v[i]=z.v}}});
+  for(const y of g)for(const w of y.l)w.d=new Set(w.v.filter(v=>v!==null)).size>1;
+  return g;
+}
+function lireProfil(j){ // profil .json d'Elegoo Slicer : réglages d'impression ou filament ; null si ce n'en est pas un
+  if(!j||typeof j!=='object'||Array.isArray(j)||j.app||/^machine/.test(j.type||''))return null; // les profils d'imprimante peuvent contenir des données de connexion
+  const u=v=>String(Array.isArray(v)?v[0]??'':v??'').replace(/\s+/g,' ').trim(),cfg=reglages(Object.entries(j).map(([k,v])=>`; ${k} = ${(Array.isArray(v)?v:[v]).filter(x=>typeof x!=='object').join(CLESF.includes(k)?';':',').replace(/\s+/g,' ')}`).join('\n'));
+  if(!cfg)return null;const fil=j.type==='filament'||!j.type&&cfg.every(x=>CLESF.includes(x.split('=')[0]));
+  return{name:u(j.name).slice(0,80)||'Profil sans nom',kind:fil?'filament':'process',inh:u(j.inherits).slice(0,80)||null,cfg};
+}
+function resume(c){ // une ligne pour la bibliothèque
+  const l=expliquer(c).flatMap(g=>g.l),v=k=>(l.find(x=>x.k===k)||{}).v,p=v('wall_loops'),s=v('enable_support');
+  return[v('layer_height')&&`couches de ${v('layer_height')}`,p&&`${p} paroi${+p>1?'s':''}`,v('sparse_infill_density')&&`remplissage ${v('sparse_infill_density')}`,s&&(s==='Oui'?'avec supports':'sans supports')].filter(Boolean).join(' · ');
+}
+
+/* ---------- Plaques : un projet découpé en plusieurs G-code, imprimés l'un après l'autre ---------- */
+function plaqueDe(n){const m=n.normalize('NFC').replace(/^E[A-Za-z0-9]*_\d(?:\.\d+)?_/,'').match(/^(.*[^ _-])[ _-]+(?:plate|plaque)[ _-]*(\d{1,2})(?=[ _.-]|$)/i);return m&&+m[2]?{proj:m[1],n:+m[2]}:null}
+function plaqueNommee(n){ // plaque renommée dans Elegoo Slicer : « projet_nom de la plaque.gcode »
+  const g=gName(n),t=g.exact||g.all;for(const f of S.files){const k=flat(base(f.name));if(!f.pnoms||!k||!starts(t,k))continue;
+    const q=t.slice(k.length).trim(),i=f.pnoms.findIndex(x=>x&&flat(x)&&starts(q,flat(x)));if(i>=0)return{proj:f.name.replace(/\.[^.]+$/,''),n:i+1}}return null}
+const projetDe=p=>{const l=S.files.filter(f=>flat(base(f.name))===flat(p));return l.find(f=>!isG(f.name))||l.find(f=>f.plates)||l[0]||null}; // nom exact, pour ne jamais mélanger deux projets
+function poser(f,l,tout){ // ajoute ou remplace des plaques ; les totaux du projet restent dans les champs habituels
+  const old=f.plates||[],a=(tout?[]:old).filter(p=>!l.some(x=>x.pl===p.pl)).concat(l.map(x=>{const o=old.find(p=>p.pl===x.pl);return o&&o.spool?{...x,spool:o.spool}:x})).sort((x,y)=>x.pl-y.pl);
+  const sum=k=>a.every(p=>p[k]>0)?a.reduce((n,p)=>n+ +p[k],0):null;
+  return{...f,plates:a,npl:Math.max(tout?0:+f.npl||0,...a.map(p=>p.pl)),len:sum('len'),g:sum('g'),min:sum('min'),L:sum('L'),gz:Math.max(...a.map(p=>+p.gz||0))||null,gfile:null,cfg:null,nf:null,fils:null,chg:null};
+}
+const multi=f=>!!(f&&f.plates&&f.npl>1);
+function vue(f,n){ // une plaque vue comme un fichier ordinaire ; null si elle n'existe plus
+  if(!f||!n)return f||null;const p=(f.plates||[]).find(x=>x.pl===+n);if(!p)return null;
+  return{...f,...p,id:f.id,name:f.npl>1?`${f.name} · plaque ${p.pl}/${f.npl}`:f.name,img:p.img||f.img,vol:null,hgt:null,plates:f.plates,pl:p.pl};
+}
+const vueDe=x=>x?vue(avecDec(by('files',x.f),x.dec),x.pl):null; // fichier ou plaque d'une impression, de la file ou de l'historique
+const rgb=c=>/^#[0-9a-f]{6}/i.test(c||'')?[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)):null;
+const ecart=(a,b)=>{a=rgb(a);b=rgb(b);return a&&b?Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]):0};
+function bobinePour(p,l){ // celle choisie avant, sinon même matière et couleur la plus proche
+  const k=famDe(p.mat),m=l.filter(s=>k&&famOf(s.mat)===k);
+  return l.find(s=>s.id===p.spool)||[...(m.length?m:l)].sort((a,b)=>ecart(a.col,p.col)-ecart(b.col,p.col)||b.g-a.g)[0];
+}
+const pareil=(a,b)=>!!a&&!!b&&flat(base(a))===flat(base(b));
+function plaqueSur(f,n){if(!f||!f.plates||!n)return undefined;const d=plaqueDe(n)||plaqueNommee(n);if(d&&f.plates.some(p=>p.pl===d.n))return d.n;return(f.plates.find(p=>pareil(p.gfile,n))||{}).pl}
+function sameFile(f,n){ // ce fichier (ou cette plaque) est-il celui que l'imprimante nomme n ?
+  if(!f||!n)return false;const on=plaqueSur(f,n);if(f.pl&&on&&on!==f.pl)return false;
+  const d=plaqueDe(n)||plaqueNommee(n);
+  return pareil(f.gfile||f.name,n)||!!decNomme(f,n)||(modelFor(n)||{}).id===f.id||!!d&&(projetDe(d.proj)||{}).id===f.id;
+}
+
+/* ---------- Découpages : plusieurs G-code pour un même modèle ; celui qui sert est dans les champs habituels, les autres dans « decs » ---------- */
+const CHD=['did','dat','len','g','min','L','gz','gfile','cfg','nf','plates','npl','fils','chg'],MAXD=8;
+const prendre=f=>Object.fromEntries(CHD.map(k=>[k,f[k]??null]));
+const aDec=f=>!!(f&&(f.len||f.g||f.plates));
+const decoupages=f=>(aDec(f)?[{...prendre(f),did:f.did||'d0'}]:[]).concat(f&&f.decs||[]); // le premier est celui qui sert
+const fichiersDec=d=>d.gfile||(d.plates||[]).map(p=>p.gfile).join('|');
+const cfgDec=d=>{const l=d.plates?d.plates.map(p=>p.cfg):[d.cfg];return l.every(Boolean)?JSON.stringify(l):null}; // null : réglages inconnus
+function ajouterDec(f,d){ // même nom de fichier et mêmes réglages : remplacé ; sinon l'ancien est gardé pour comparer
+  const l=decoupages(f),n=fichiersDec(d),c=cfgDec(d),m=n?l.filter(x=>fichiersDec(x)===n):[],same=m.find(x=>cfgDec(x)===c)||m.find(x=>!c||!cfgDec(x));
+  return{...f,...prendre(d),did:same?same.did:nid(),dat:Date.now(),decs:l.filter(x=>x!==same).slice(0,MAXD-1)};
+}
+function choisirDec(f,did){const l=decoupages(f),x=l.find(y=>y.did===did);return x?{...f,...x,decs:l.filter(y=>y!==x)}:f}
+function oterDec(f,did){
+  const l=decoupages(f).filter(x=>x.did!==did);if(aDec(f)&&(f.did||'d0')!==did||!aDec(f))return{...f,decs:l.slice(aDec(f)?1:0)};
+  return l.length?{...f,...l[0],decs:l.slice(1)}:{...f,...prendre({}),npl:f.pnoms?f.npl:null,L:f.hgt?Math.max(1,Math.round(f.hgt/.2)):null,decs:[]};
+}
+const avecDec=(f,did)=>f&&did&&did!==(f.did||'d0')&&(f.decs||[]).some(d=>d.did===did)?choisirDec(f,did):f;
+const nomDec=d=>d.gfile?d.gfile.replace(/\.[^.]+$/,''):`${(d.plates||[]).length} plaque${(d.plates||[]).length>1?'s':''}`;
+const decNomme=(f,n)=>decoupages(f).find(d=>pareil(d.gfile,n)||(d.plates||[]).some(p=>pareil(p.gfile,n)));
+
+/* ---------- Filament par objet : une bobine par filament ---------- */
+function parFilament(f,ch,l){ // ch : bobine choisie pour chaque numéro de filament ; null si un seul filament
+  if(!f||!f.fils||f.fils.length<2)return null;
+  return f.fils.map(x=>{const s=l.find(y=>y.id===(ch||{})[x.fi])||bobinePour(x,l);return{fi:x.fi,x,s,e:estimate({len:x.len,g:x.g,min:1},s)}});
+}
+const besoins=l=>{const m=new Map(),add=(s,g)=>m.set(s,(m.get(s)||0)+g);for(const x of l)if(x.fs)x.fs.forEach(y=>add(y.s,y.e.g));else add(x.s,x.e.g);return m}; // grammes demandés à chaque bobine
+const partsDe=(j,pct)=>(j.parts&&j.parts.length?j.parts:[{spool:j.spool,g:j.g}]).map(x=>({spool:x.spool,g:x.g,used:x.g*pct/100}));
+function piecesDe(tx){ // Metadata/model_settings.config : nom, plaque et numéro de filament de chaque pièce ; séquence choisie pour chaque plaque
+  const ent=s=>s.replace(/&(lt|gt|quot|apos|#39);/g,(_,e)=>({lt:'<',gt:'>',quot:'"',apos:"'",'#39':"'"}[e])).replace(/&amp;/g,'&'),val=(s,k)=>(s.match(new RegExp(`key="${k}" value="([^"]*)"`))||[])[1]||'';
+  const ob={},pcs=[],seq={};
+  for(const[,id,b]of tx.matchAll(/<object id="(\d+)"[^>]*>([\s\S]*?)<\/object>/g)){const h=b.split('<part')[0];ob[id]={n:ent(val(h,'name')).slice(0,80),fi:+val(h,'extruder')||1}}
+  for(const[,b]of tx.matchAll(/<plate>([\s\S]*?)<\/plate>/g)){const pl=+val(b,'plater_id');if(!(pl>0))continue;const q=val(b,'print_sequence');if(q)seq[pl]=q;
+    for(const[,i]of b.matchAll(/<model_instance>([\s\S]*?)<\/model_instance>/g)){const id=val(i,'object_id'),o=ob[id];if(o)pcs.push({id,inst:+val(i,'instance_id')||0,n:o.n,fi:o.fi,pl})}}
+  return{pcs,seq};
+}
+
+/* ---------- Mode « Par objet » : la tête peut heurter les pièces déjà finies. Règle mesurée sur 22 essais dans Elegoo Slicer 1.5.3.5 (voir tests/) ---------- */
+function contour(p){ // enveloppe convexe, vue de dessus
+  const l=[...p].sort((a,b)=>a[0]-b[0]||a[1]-b[1]),x=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),demi=q=>{const h=[];for(const c of q){while(h.length>1&&x(h[h.length-2],h[h.length-1],c)<=0)h.pop();h.push(c)}h.pop();return h};
+  return l.length<3?l:demi(l).concat(demi(l.reverse()));
+}
+function distance(a,b){ // entre deux contours convexes ; 0 s'ils se touchent
+  const ar=p=>p.map((q,i)=>[q,p[(i+1)%p.length]]),pro=(p,n)=>{const v=p.map(q=>q[0]*n[0]+q[1]*n[1]);return[Math.min(...v),Math.max(...v)]};
+  if(!ar(a).concat(ar(b)).some(([p,q])=>{const n=[q[1]-p[1],p[0]-q[0]],u=pro(a,n),v=pro(b,n);return u[1]<v[0]||v[1]<u[0]}))return 0;
+  const ps=(c,[p,q])=>{const dx=q[0]-p[0],dy=q[1]-p[1],t=Math.max(0,Math.min(1,((c[0]-p[0])*dx+(c[1]-p[1])*dy)/(dx*dx+dy*dy||1)));return Math.hypot(c[0]-p[0]-t*dx,c[1]-p[1]-t*dy)};
+  return Math.min(...a.flatMap(c=>ar(b).map(s=>ps(c,s))),...b.flatMap(c=>ar(a).map(s=>ps(c,s))));
+}
+function parObjet(l,m){ // l : pièces d'une plaque, dans l'ordre d'impression ; m : {rod, lid, rad}, dégagements de l'imprimante en mm
+  if(l.length<2||!(m.rod>0&&m.lid>0&&m.rad>0))return null;
+  const ys=p=>p.hull.map(q=>q[1]),ecartY=(a,b)=>Math.max(Math.min(...ys(a))-Math.max(...ys(b)),Math.min(...ys(b))-Math.max(...ys(a)));
+  const juge=l=>{for(let i=0;i<l.length;i++)for(let j=i+1;j<l.length;j++){const d=distance(l[i].hull,l[j].hull);if(d<m.rad-.01)return{t:'pres',a:l[i],b:l[j],d}}
+    for(let i=0;i<l.length-1;i++){const max=l.slice(i+1).some(p=>ecartY(l[i],p)<m.rad/2)?m.rod:m.lid;if(l[i].ht>max+.01)return{t:'haut',a:l[i],max}}return null};
+  const v=juge(l);if(!v)return null;
+  const nom=p=>p.n?`« ${p.n} »`:'une pièce',plaques=l.length>2?'plusieurs plaques':'2 plaques';
+  if(v.t==='pres')return{t:'pres',x:`${nom(v.a)} et ${nom(v.b)} sont à ${nb(Math.round(v.d))} mm l'une de l'autre, il faut ${nb(m.rad)} mm pour que la tête passe. Écartez-les, repassez en « Par couche », ou utilisez ${plaques}.`};
+  const range=!juge([...l].sort((a,b)=>a.ht-b.ht));
+  return{t:'haut',x:`${nom(v.a)} fait ${nb(Math.round(v.a.ht*10)/10)} mm de haut et n'est pas imprimée en dernier : la tête ne laisse que ${nb(v.max)} mm. ${range?'Placez la pièce la plus haute en dernier dans la liste des objets, ou repassez en « Par couche ».':`Repassez en « Par couche », ou utilisez ${plaques}.`}`};
+}
 
 /* ---------- Fenêtre de modification ---------- */
 let edc=null;
@@ -888,21 +1168,22 @@ $('#edx').addEventListener('click',()=>$('#ed').close());
 $('#edf').addEventListener('submit',e=>{e.preventDefault();const bad=[...e.target.elements].find(x=>x.willValidate&&!x.closest('[hidden]')&&!x.checkValidity());if(bad){fieldErr(bad,why(bad));return}
   if(!canWrite())return;const x=edc.save(new FormData(e.target));if(Array.isArray(x)){fieldErr($(`#edb [name=${x[0]}]`),x[1]);return}if(x!==false){$('#ed').close();drawAll()}});
 $('#eddel').addEventListener('click',e=>{if(!canWrite()||!confirmX(e.target,'ed',()=>{$('#eddel').textContent='Supprimer'}))return;if(edc.del()!==false){$('#ed').close();drawAll()}});
+const platOpts=v=>`<option value="">Je ne sais pas</option>${Object.entries(PLATEAUX).map(([k,x])=>`<option value="${k}"${k===v?' selected':''}>${x[0]}</option>`).join('')}`;
 const nozs=n=>[.2,.4,.6,.8].map(x=>`<option${x===n?' selected':''}>${x}</option>`).join('');
 function newPrinter(){
-  edit({title:'Ajouter une imprimante',ok:'Ajouter',html:`<label>Nom<input name="name" required maxlength="60" placeholder="Elegoo Centauri 2"></label><label>Buse (mm)<select name="noz">${nozs(.4)}</select></label>`,
-    save:d=>{const name=d.get('name').trim();if(!name)return['name','À remplir'];put('printers',{id:nid(),name,noz:+d.get('noz'),maint:null,spool:null,job:null});toast('Imprimante ajoutée')}});
+  edit({title:'Ajouter une imprimante',ok:'Ajouter',html:`<label>Nom<input name="name" required maxlength="60" placeholder="Elegoo Centauri 2"></label><label>Buse (mm)<select name="noz">${nozs(.4)}</select></label><label class="w">Plateau posé<select name="plat">${platOpts()}</select></label>`,
+    save:d=>{const name=d.get('name').trim();if(!name)return['name','À remplir'];put('printers',{id:nid(),name,noz:+d.get('noz'),plat:d.get('plat')||null,maint:null,spool:null,job:null});toast('Imprimante ajoutée')}});
 }
 $('#prnew').addEventListener('click',newPrinter);
 function editPrinter(p){
   const q=S.queue.filter(x=>x.p===p.id);
-  edit({title:`Modifier ${p.name}`,html:`<label>Nom<input name="name" required maxlength="60" value="${esc(p.name)}"></label><label>Buse (mm)<select name="noz">${nozs(p.noz)}</select></label>
+  edit({title:`Modifier ${p.name}`,html:`<label>Nom<input name="name" required maxlength="60" value="${esc(p.name)}"></label><label>Buse (mm)<select name="noz">${nozs(p.noz)}</select></label><label class="w">Plateau posé<select name="plat">${platOpts(p.plat)}</select></label>
     ${!p.job&&S.spools.length?`<label class="w">Bobine montée<select name="spool"><option value="">Aucune</option>${S.spools.map(s=>`<option value="${esc(s.id)}"${s.id===p.spool?' selected':''}>${esc(s.name)} (${num(s.g)} g)</option>`).join('')}</select></label>`:''}
     ${RELAIS&&S.printers.length>1?`<label class="ck"><input type="checkbox" name="live"${p.live?' checked':''}>C'est l'imprimante suivie en direct par ce Mac</label>`:''}
     <p class="note">Supprimer l'imprimante garde son historique.${q.length?` Ses ${q.length} impression${q.length>1?'s':''} en attente ${q.length>1?'seront retirées':'sera retirée'}.`:''}</p>`,
     save:d=>{const name=d.get('name').trim();if(!name)return['name','À remplir'];
       if(d.get('live'))for(const o of S.printers)if(o.live&&o.id!==p.id)put('printers',{...o,live:false});
-      put('printers',{...by('printers',p.id),name,noz:+d.get('noz'),...(d.has('spool')?{spool:d.get('spool')||null}:{}),live:!!d.get('live')||(S.printers.length===1&&!!p.live)});toast('Imprimante modifiée')},
+      put('printers',{...by('printers',p.id),name,noz:+d.get('noz'),plat:d.get('plat')||null,...(d.has('spool')?{spool:d.get('spool')||null}:{}),live:!!d.get('live')||(S.printers.length===1&&!!p.live)});toast('Imprimante modifiée')},
     del:()=>{if((by('printers',p.id)||{}).job){oops('Arrêtez d\'abord le suivi de l\'impression en cours');return false}withUndo(`${p.name} supprimée`,()=>{q.forEach(x=>del('queue',x.id));del('printers',p.id)})}});
 }
 const matInfo=m=>{const x=MATS[m]||MATS.PLA;return `${num(x.d,2)} g/cm³ · buse ${x.t[0]} °C · plateau ${x.t[1]} °C`};
@@ -977,11 +1258,10 @@ const liveM=()=>live&&live.liaison==='connectee'?live.machine:null;
 const active=m=>!!m&&m.impression&&!m.finie&&!m.arretee;
 function liveP(){if(!RELAIS)return null;const l=S.printers;if(l.length===1)return l[0];const a=l.filter(p=>p.live);if(a.length)return a[0];
   const m=String(live&&live.modele||'').toLowerCase(),b=m?l.filter(p=>p.name.toLowerCase().includes(m)):[];return b.length===1?b[0]:null}
-const sameFile=(f,n)=>!!f&&!!n&&(flat(base(f.gfile||f.name))===flat(base(n))||(modelFor(n)||{}).id===f.id);
 /* Où en est l'impression notée dans PrintHub, vue par l'imprimante : direct, over (finie) ou wait (pas encore commencée) */
 function liveJob(p){
   const m=liveM(),j=p.job;if(!m||!j||liveP()!==p)return null;
-  if(active(m)){if(j.live?(!j.task||!m.tache||j.task===m.tache):sameFile(by('files',j.f),m.fichier))return{k:'direct',m,pct:Math.min(100,Math.max(0,+m.pct||0))};if(!j.live)return{k:'other',m}}
+  if(active(m)){if(j.live?(!j.task||!m.tache||j.task===m.tache):sameFile(vueDe(j),m.fichier))return{k:'direct',m,pct:Math.min(100,Math.max(0,+m.pct||0))};if(!j.live)return{k:'other',m}}
   if(!j.live)return m.impression?{k:'other',m}:{k:'wait',m};
   const d=live.derniere,e=d&&(!j.task||d.tache===j.task)?d:m.impression&&(!j.task||m.tache===j.task)?{fin:m.finie?'terminee':'arretee',pct:m.finie?100:m.pct}:{fin:'inconnue',pct:j.pct};
   if(e.fin==='inconnue'&&!m.impression&&+m.etat>1&&+m.etat!==14)return{k:'direct',m,pct:+j.pct||0}; // état passager, par exemple un changement de filament
@@ -1003,13 +1283,13 @@ function drawPrinters(){
   if(!S.printers.length){setHtml($('#printers'),`<div class="empty"><b>Aucune imprimante</b>Ajoutez-la pour suivre vos impressions.<div class="btns"><button class="act" data-newp>Ajouter une imprimante</button></div></div>`);return}
   const lp=liveP();
   setHtml($('#printers'),S.printers.map(p=>{
-    const j=p.job,sp=by('spools',j?j.spool:p.spool),f=j&&by('files',j.f),q=qSort(S.queue.filter(x=>x.p===p.id));
+    const j=p.job,sp=by('spools',j?j.spool:p.spool),f=j&&(vueDe(j)||by('files',j.f)),q=qSort(S.queue.filter(x=>x.p===p.id));
     const isL=p===lp,m=isL?liveM():null,l=liveJob(p),dir=l&&l.k==='direct',over=l&&l.k==='over';
     const pct=jobPct(p),done=j&&(over||(!dir&&pct>=100)),out=!j&&active(m);
     const end={terminee:'Terminée',arretee:'Arrêtée',inconnue:'À vérifier'};
     const st=m&&m.etat===14?['fail',m.libelle]:over?[l.fin==='arretee'?'fail':'done',end[l.fin]]:dir||out?[m.pause?'idle':'run',m.libelle]:!j?['idle',m&&m.etat!==1&&!m.impression?m.libelle:'Libre']:done?['done','Durée écoulée']:['run',l&&l.k==='wait'?'En attente':'En impression'];
     const [tn,tb]=j&&!done&&sp?(MATS[sp.mat]||MATS.PLA).t:['—','—'];
-    const spec=`Buse ${num(p.noz,1)} mm · ${sp?`${esc(sp.name)} (${num(sp.g)} g)`:'aucune bobine'} · ${m?'<b class="on">connectée</b>':'non connectée'}`;
+    const spec=`Buse ${num(p.noz,1)} mm · ${j&&j.parts&&j.parts.length?esc(nomBobs(j)):sp?`${esc(sp.name)} (${num(sp.g)} g)`:'aucune bobine'} · ${m?'<b class="on">connectée</b>':'non connectée'}`;
     let body,btn='';
     if(j){
       const el=dir&&m.ecoule!=null?m.ecoule/60:over?l.dur:j.min*pct/100,left=dir?m.reste!=null?m.reste/60:null:j.min-el;
@@ -1020,25 +1300,26 @@ function drawPrinters(){
         <div class="fin">${t}<small>${over?'Réussie ou échouée ? Indiquez-le ci-dessous':done?'La durée estimée est atteinte':dir?'Selon l\'imprimante':'Heure de fin estimée (24 h)'}</small></div></div></div>
       <div class="kv">${cell('Écoulé',fmt(el))}${cell('Restant',over?'—':left==null?'—':fmt(left))}${cell('Filament',`${num(j.g*pct/100,1)} / ${num(j.g,1)} g`)}
         ${m?cell('Buse',deg(m.buse))+cell('Plateau',deg(m.plateau)):cell('Buse (consigne)',tn+(tn==='—'?'':' °C'))+cell('Plateau (consigne)',tb+(tb==='—'?'':' °C'))}
-        ${cell('Coût',eur(cost(j.g,j.min,sp)))}</div>
+        ${cell('Coût',eur(j.parts&&j.parts.length?j.parts.reduce((a,x)=>a+cost(x.g,0,by('spools',x.spool)),cost(0,j.min)):cost(j.g,j.min,sp)))}</div>
       ${l&&l.k==='wait'?'<p class="lk">L\'imprimante n\'imprime pas en ce moment. Si ce n\'est pas fait, lancez l\'impression depuis Elegoo Slicer ou sur son écran.</p>':''}
       ${l&&l.k==='other'?`<p class="lk">L'imprimante travaille sur « ${esc(m.fichier||'fichier sans nom')} »${active(m)?` (${num(m.pct)} %)`:''}. ${active(m)?`<button class="link" data-link="${esc(p.id)}">C'est cette impression</button>`:''}</p>`:''}`;
       btn=over||(!dir&&pct>=90)?`<div class="btns"><button class="act okb" data-end="${esc(p.id)}" data-ok="1">Terminée</button><button class="ghost" data-end="${esc(p.id)}" data-ok="0">Échouée</button></div>`:`<button class="ghost" data-stop="${esc(p.id)}">Arrêter le suivi…</button>`;
     }else if(out){
-      const o=S.files.find(x=>sameFile(x,m.fichier));
+      const o0=S.files.find(x=>sameFile(x,m.fichier)),o=multi(o0)&&vue(o0,plaqueSur(o0,m.fichier))||o0;
       body=`<div class="run">${ring(Math.min(100,Math.max(0,+m.pct||0)),'en direct')}<div><div class="now">${pic(o,m.fichier)}<div><small>Lancée hors de PrintHub</small><b>${esc(m.fichier||'Fichier sans nom')}</b>${m.couches?`<small>couche ${num(m.couche)} / ${num(m.couches)}</small>`:''}</div></div>
         <div class="fin">${m.reste!=null?'Fin prévue '+clock(m.reste/60):'Fin inconnue'}<small>Selon l'imprimante</small></div></div></div>
       <div class="kv k4">${cell('Écoulé',m.ecoule!=null?fmt(m.ecoule/60):'—')}${cell('Restant',m.reste!=null?fmt(m.reste/60):'—')}${cell('Buse',deg(m.buse))}${cell('Plateau',deg(m.plateau))}</div>`;
       btn=`<button class="act pri" data-track="${esc(p.id)}">Suivre dans PrintHub</button>`;
     }else{
-      const nx=q[0],nf=nx&&by('files',nx.f);
+      const nx=q[0],nf=nx&&(vueDe(nx)||by('files',nx.f)),ns=nx&&by('spools',nx.spool);
       body=`<div class="now">${nx?pic(nf,nx.name):MACH}<div><small>${nx?'Prochaine dans la file':'Aucune impression en cours'}</small><b>${nx?esc(nx.name):'Machine disponible'}</b>
-        <small>${nx?esc((by('spools',nx.spool)||{}).name||''):'File d\'attente vide'}${q.length>1?` · ${q.length} en attente`:''}</small></div></div>`;
+        <small>${nx?esc(nomBobs(nx)):'File d\'attente vide'}${q.length>1?` · ${q.length} en attente`:''}</small></div></div>`;
       const der=S.history.filter(h=>h.p===p.id).reduce((a,h)=>!a||h.at>a.at?h:a,null);
       if(m||der)body+=`<div class="kv ${m?'lib':'k1'}">${m?cell('Buse',deg(m.buse))+cell('Plateau',deg(m.plateau)):''}${cell('Dernière impression',der?`${esc(der.name)} <small>${der.ok?'réussie':'échouée'} le ${new Date(der.at).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}</small>`:'Aucune')}</div>`;
+      if(nx)body+=`<p class="nxt"><span>Avant de lancer : <b>videz le plateau</b>${nx.parts&&nx.parts.length?` et <b>vérifiez les bobines : ${esc(nx.parts.map(x=>`filament ${x.fi}, ${(by('spools',x.spool)||{}).name||'?'}`).join(' ; '))}</b>`:ns&&ns.id!==p.spool?` et <b>montez la bobine ${esc(ns.name)}</b>`:''}.</span></p>`;
       btn=nx?`<button class="act pri" data-next="${esc(nx.id)}">Suivre cette impression</button>`:`<button class="${S.files.length&&S.spools.length?'act pri':'ghost'}" data-start="${esc(p.id)}">Nouvelle impression</button>`;
     }
-    if((j||out)&&q.length)body+=`<p class="nxt"><span>Ensuite : <b>${esc(q[0].name)}</b> · ${q.length} en attente</span><button class="link" type="button" data-go="impressions">Voir la file</button></p>`;
+    if((j||out)&&q.length)body+=`<p class="nxt"><span>Ensuite : <b>${esc(q[0].name)}</b>${q[0].spool!==(j?j.spool:p.spool)&&by('spools',q[0].spool)?` avec ${esc(nomBobs(q[0]))}`:''} · ${q.length} en attente</span><button class="link" type="button" data-go="impressions">Voir la file</button></p>`;
     const prints=S.history.filter(h=>h.p===p.id),hrs=prints.reduce((a,h)=>a+h.min,0)/60;
     const mt=p.maint?`entretien le ${new Date(p.maint).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}`:'entretien non noté';
     return `<article class="card pr"><header><div><h2>${esc(p.name)}</h2><div class="spec">${spec}</div></div><span class="st ${st[0]}">${esc(st[1])}</span></header>
@@ -1047,10 +1328,11 @@ function drawPrinters(){
 }
 function endJob(p,ok,pf,why){
   if(!canWrite())return;
-  const j=p.job,lj=liveJob(p),dur=lj&&lj.k==='over'&&lj.dur||j.dur,s=by('spools',j.spool),pct=ok?100:pf??Math.floor(jobPct(p)),used=j.g*pct/100;
+  const j=p.job,lj=liveJob(p),dur=lj&&lj.k==='over'&&lj.dur||j.dur,pct=ok?100:pf??Math.floor(jobPct(p)),used=j.g*pct/100;
   withUndo(ok?`${j.name} : réussite enregistrée`:`${j.name} : échec enregistré à ${pct} % (${num(used,1)} g consommés)`,()=>{
-    if(s)put('spools',{...s,g:Math.max(0,s.g+(j.g-used)),since:(s.since||0)+(j.g-used)}); // tout le poids avait été réservé au lancement
-    put('history',{id:nid(),at:Date.now(),f:j.f,name:j.name,p:p.id,pname:p.name,spool:j.spool,sname:s?s.name:'',ok,pct,...(why?{why}:{}),g:used,min:j.live&&dur>0?dur:Math.min(j.min,(Date.now()-j.start)/6e4),cost:cost(used,j.min*pct/100,s)});
+    const ps=partsDe(j,pct),sn=nomBobs(j);let c=0;
+    for(const x of ps){const s=by('spools',x.spool);c+=cost(x.used,0,s);if(s)put('spools',{...s,g:Math.max(0,s.g+(x.g-x.used)),since:(s.since||0)+(x.g-x.used)})} // tout le poids avait été réservé au lancement
+    put('history',{id:nid(),at:Date.now(),f:j.f,name:j.name,...(j.pl?{pl:j.pl}:{}),p:p.id,pname:p.name,...(j.dec?{dec:j.dec}:{}),...(j.parts&&j.parts.length?{parts:j.parts.map(x=>({fi:x.fi,spool:x.spool,g:x.g*pct/100}))}:{}),spool:j.spool,sname:sn,ok,pct,...(why?{why}:{}),g:used,min:j.live&&dur>0?dur:Math.min(j.min,(Date.now()-j.start)/6e4),cost:c+cost(0,j.min*pct/100)});
     put('printers',{...p,job:null})});
 }
 $('#printers').addEventListener('click',e=>{
@@ -1060,11 +1342,12 @@ $('#printers').addEventListener('click',e=>{
   if(b.dataset.stop){const p=by('printers',b.dataset.stop);if(p&&p.job)askStop(p)}
   if(b.dataset.edit)editPrinter(by('printers',b.dataset.edit));
   if(b.dataset.link&&canWrite()){const p=by('printers',b.dataset.link),m=liveM();if(p&&p.job&&active(m)){put('printers',{...p,job:{...p.job,live:true,task:m.tache||'',pct:+m.pct||0,dur:m.ecoule!=null?m.ecoule/60:null}});drawPrinters()}}
-  if(b.dataset.track){const m=liveM(),f=m&&S.files.find(x=>sameFile(x,m.fichier));
+  if(b.dataset.track){const m=liveM();let f=m&&S.files.find(x=>sameFile(x,m.fichier));
     if(!f){show('fichiers');oops('Ajoutez d\'abord le G-code de cette impression à la bibliothèque');return}
-    show('impressions');$('#pf').value=f.id;$('#pp').value=b.dataset.track;update();window.scrollTo(0,0);toast('Choisissez la bobine, puis cliquez sur « Suivre cette impression »')}
-  if(b.dataset.next){const q=by('queue',b.dataset.next),f=q&&by('files',q.f),p=q&&by('printers',q.p);if(!f||!p){oops('Fichier ou imprimante introuvable');return}
-    launch(p,f,q.spool,q.infill,q.walls,q.id)}
+    const d=decNomme(f,m.fichier);if(d&&d.did!==(f.did||'d0')&&canWrite()){put('files',f=choisirDec(f,d.did));drawAll()}
+    if(multi(f))chPlaque(f,plaqueSur(f,m.fichier));show('impressions');$('#pf').value=f.id;$('#pp').value=b.dataset.track;update();window.scrollTo(0,0);toast(`Choisissez la bobine, puis cliquez sur « ${$('#go').textContent} »`)}
+  if(b.dataset.next){const q=by('queue',b.dataset.next),f=q&&vueDe(q),p=q&&by('printers',q.p);if(!f||!p){oops('Fichier ou imprimante introuvable');return}
+    launch(p,f,q.spool,q.infill,q.walls,q.id,[],q.parts)}
   if(b.dataset.start){show('impressions');$('#pp').value=b.dataset.start;update()}
   if(b.dataset.maint&&canWrite()){const p=by('printers',b.dataset.maint);withUndo('Entretien noté',()=>{put('printers',{...p,maint:Date.now()})})}
 });
@@ -1091,12 +1374,14 @@ function confirmX(b,id,redraw){ // premier clic : « Sûr ? », second clic dans
   if(pendingDel!==id){pendingDel=id;b.textContent='Sûr ?';setTimeout(()=>{if(pendingDel===id){pendingDel=null;redraw()}},3000);return false}
   pendingDel=null;return true;
 }
-const SORT={added:(a,b)=>(b.added||0)-(a.added||0),name:(a,b)=>a.name.localeCompare(b.name,'fr',{numeric:true}),n:(a,b)=>statsOf(b.id).n-statsOf(a.id).n||SORT.added(a,b),min:(a,b)=>estimate(a,spoolFor(a),20,3).min-estimate(b,spoolFor(b),20,3).min};
+const SORT={added:(a,b)=>(b.added||0)-(a.added||0),name:(a,b)=>a.name.localeCompare(b.name,'fr',{numeric:true}),n:(a,b)=>statsOf(b.id).n-statsOf(a.id).n||SORT.added(a,b),min:(a,b)=>est(a).min-est(b).min};
 /* ---------- Filtres : chaque mot cherché et chaque tag choisi doivent correspondre ---------- */
 const flt={q:new Set(),t:new Set(),more:false}; // filtres rapides et tags choisis
-const est=f=>estimate(f,spoolFor(f),20,3);
+const estP=(f,p)=>estimate(vue(f,p.pl),bobinePour(p,S.spools)||DEF,20,3);
+const est=f=>{if(!multi(f))return estimate(f,spoolFor(f),20,3);const l=f.plates.map(p=>estP(f,p));return{g:l.reduce((a,e)=>a+e.g,0),min:l.reduce((a,e)=>a+e.min,0),how:l[0].how}}; // projet : somme de ses plaques
+const plOk=(f,n)=>S.history.filter(h=>h.f===f.id&&h.ok&&+h.pl===n).length;
 const spoolsFor=f=>{const t=f.tags||[],l=S.spools.filter(s=>t.includes(s.mat)||t.includes(famOf(s.mat)));return l.length?l:S.spools};
-const QUICK=[['fav','★ Favoris',f=>!!f.fav],['neuf','Jamais imprimé',f=>!statsOf(f.id).n],['ok','Déjà réussi',f=>statsOf(f.id).ok>0],['court','Moins d\'1 h',f=>{const e=est(f);return e.min>0&&e.min<60}],['leger','Moins de 20 g',f=>{const e=est(f);return e.g>0&&e.g<20}],['fil','Assez de filament',f=>spoolsFor(f).some(s=>{const g=estimate(f,s,20,3).g;return g>0&&s.g>=g})],['sans','Sans tag',f=>!(f.tags||[]).some(t=>t!=='sans aperçu')]];
+const QUICK=[['fav','★ Favoris',f=>!!f.fav],['neuf','Jamais imprimé',f=>!statsOf(f.id).n],['ok','Déjà réussi',f=>statsOf(f.id).ok>0],['court','Moins d\'1 h',f=>{const e=est(f);return e.min>0&&e.min<60}],['leger','Moins de 20 g',f=>{const e=est(f);return e.g>0&&e.g<20}],['fil','Assez de filament',f=>multi(f)?f.plates.every(p=>S.spools.some(s=>s.g>=estP(f,p).g)):spoolsFor(f).some(s=>{const g=estimate(f,s,20,3).g;return g>0&&s.g>=g})],['sans','Sans tag',f=>!(f.tags||[]).some(t=>t!=='sans aperçu')]];
 const mots=v=>norm(v).split(/[\s,;]+/).filter(Boolean);
 const foin=f=>norm([f.name.replace(/[_\-]+/g,' '),f.name,...(f.tags||[])].join(' '));
 const trouve=(h,m)=>h.includes(m)||m.length>3&&/[sx]$/.test(m)&&h.includes(m.slice(0,-1)); // « crochets » trouve « crochet »
@@ -1138,12 +1423,113 @@ function drawFiles(){
   const q=mots($('#q').value);document.querySelector('.fil').hidden=!S.files.length;
   const list=filtrer(q,flt.q,flt.t).sort(SORT[$('#fsort').value]||SORT.added);drawFlt(list,q);
   if(!S.files.length){$('#files').innerHTML=`<div class="empty"><b>Bibliothèque vide</b>Importez un STL, un OBJ, un 3MF ou un G-code d'Elegoo Slicer avec « Ajouter un fichier ».</div>`;return}
-  $('#files').innerHTML=list.length?list.map(f=>{const e=estimate(f,spoolFor(f),20,3),st=statsOf(f.id);
+  $('#files').innerHTML=list.length?list.map(f=>{const e=est(f),st=statsOf(f.id),mu=multi(f);
     return `<div class="file"><button class="thumb" data-view="${esc(f.id)}" aria-label="Aperçu de ${esc(f.name)}">${pic(f)}</button>
-    <div><h3>${esc(f.name)}</h3><p>v${f.ver||1} · ${fmt(e.min)} · ${num(e.g,1)} g (${e.how})${f.L?` · ${f.L} couches`:''}</p>
+    <div><h3>${esc(f.name)}</h3><p>v${f.ver||1} · ${fmt(e.min)} · ${num(e.g,1)} g (${e.how})${f.npl>1?f.plates&&f.plates.length<f.npl?` · ${f.plates.length} plaque${f.plates.length>1?'s':''} sur ${f.npl} seulement`:` · ${f.npl} plaques`:f.L?` · ${f.L} couches`:''}</p>
     <div>${f.len||f.g?'<span class="tag ex">G-code</span>':''}${(f.tags||[]).map(t=>`<button type="button" class="tag" data-ft="${esc(norm(t))}" aria-pressed="${flt.t.has(norm(t))}" title="Filtrer avec ce tag">${esc(t)}</button>`).join('')}</div>
-    <div class="hist">${st.n?`Imprimé <b>${st.n} fois</b> · <b>${st.ok}</b> réussie${st.ok>1?'s':''} · dernière le ${dateFr(st.last.at)}`:'Jamais imprimé'}</div></div>
-    <div class="btns"><button type="button" class="star" data-fav="${esc(f.id)}" aria-pressed="${!!f.fav}" aria-label="Favori : ${esc(f.name)}" title="${f.fav?'Retirer des favoris':'Ajouter aux favoris'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg></button><button class="act pri" data-plan="${esc(f.id)}">Imprimer</button><details class="menu"><summary aria-label="Autres actions pour ${esc(f.name)}" title="Autres actions">⋯</summary><div>${st.n?`<button type="button" data-hist="${esc(f.id)}">Voir l'historique</button>`:''}<button type="button" data-tags="${esc(f.id)}">Modifier les tags</button><button type="button" class="dng" data-delf="${esc(f.id)}">Supprimer</button></div></details></div></div>`}).join(''):`<div class="empty"><b>Aucun modèle ne correspond</b>${q.length?`Rien dans votre bibliothèque pour « ${esc($('#q').value.trim())} »${flt.q.size+flt.t.size?' avec ces filtres':''}.`:'Retirez un filtre ou un tag.'}<div class="btns">${flt.q.size+flt.t.size?'<button class="act" type="button" data-raz>Tout effacer</button>':''}${q.length?'<button class="act" type="button" data-net>Chercher en ligne</button>':''}</div></div>`;
+    ${f.npl>1?`<ul class="pls">${Array.from({length:f.npl},(_,i)=>{const p=(f.plates||[]).find(x=>x.pl===i+1),nom=(f.pnoms||[])[i],k=p&&plOk(f,p.pl),x=p&&estP(f,p);return`<li>${p?`<i class="pt" style="background:${rgb(p.col)?p.col:'transparent'}"></i>`:'<i class="pt"></i>'}<span><b>Plaque ${i+1}</b>${nom?` « ${esc(nom)} »`:''} · ${p?`${num(x.g,1)} g · ${fmt(x.min)}${p.mat?` · ${esc(p.mat)}`:''}${p.nf>1?` · ${num(p.nf)} filaments`:''}${k?` · réussie ${k} fois`:''}`:'G-code à importer'}</span></li>`}).join('')}</ul>`:''}
+    ${ligneFils(f)}${ligneReg(f)}${ligneDecs(f)}${(aDec(f)?[]:f.seqs||[]).map(x=>`<p class="al hz"><b>⚠ Mode « Par objet »${f.npl>1?`, plaque ${num(x.pl)}`:''}.</b> ${esc(x.x)}</p>`).join('')}<div class="hist">${st.n&&mu?`Projet complet imprimé <b>${Math.min(...Array.from({length:f.npl},(_,i)=>plOk(f,i+1)))} fois</b> · ${st.n} impression${st.n>1?'s':''} · dernière le ${dateFr(st.last.at)}`:st.n?`Imprimé <b>${st.n} fois</b> · <b>${st.ok}</b> réussie${st.ok>1?'s':''} · dernière le ${dateFr(st.last.at)}`:'Jamais imprimé'}</div>${hauteur(f)?`<p class="al hz"><b>⚠ Hauteur à vérifier.</b> ${esc(hauteur(f).txt)} <button type="button" class="link" data-hok="${esc(f.id)}">C'est normal</button></p>`:''}</div>
+    <div class="btns"><button type="button" class="star" data-fav="${esc(f.id)}" aria-pressed="${!!f.fav}" aria-label="Favori : ${esc(f.name)}" title="${f.fav?'Retirer des favoris':'Ajouter aux favoris'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg></button><button class="act pri" data-plan="${esc(f.id)}">Imprimer</button><details class="menu"><summary aria-label="Autres actions pour ${esc(f.name)}" title="Autres actions">⋯</summary><div>${st.n?`<button type="button" data-hist="${esc(f.id)}">Voir l'historique</button>`:''}${cfgs(f).length?`<button type="button" data-reg="${esc(f.id)}">Réglages de découpe</button>`:''}${decoupages(f).length?`<button type="button" data-cmp="${esc(f.id)}">${decoupages(f).length>1?'Comparer les découpages':'Comparer…'}</button>`:''}<button type="button" data-tags="${esc(f.id)}">Modifier les tags</button><button type="button" class="dng" data-delf="${esc(f.id)}">Supprimer</button></div></details></div></div>`}).join(''):`<div class="empty"><b>Aucun modèle ne correspond</b>${q.length?`Rien dans votre bibliothèque pour « ${esc($('#q').value.trim())} »${flt.q.size+flt.t.size?' avec ces filtres':''}.`:'Retirez un filtre ou un tag.'}<div class="btns">${flt.q.size+flt.t.size?'<button class="act" type="button" data-raz>Tout effacer</button>':''}${q.length?'<button class="act" type="button" data-net>Chercher en ligne</button>':''}</div></div>`;
+}
+/* Réglages de découpe : une ligne dans la bibliothèque, le détail dans une fenêtre */
+const cfgs=f=>f.plates?f.plates.map(p=>({pl:p.pl,c:p.cfg})):f.len||f.g?[{c:f.cfg}]:[];
+const seule=()=>S.printers.length===1?S.printers[0]:null; // imprimante à comparer quand rien n'est choisi
+function ctxDe(f,pl,bob,p){const v=vue(f,pl)||f;return{force:!!f.force,nf:v.nf,chg:v.chg,gz:v.gz,large:!pl&&f.hgt&&f.dx&&f.dz&&!hauteur(f)?Math.min(f.dx,f.dz):null,bob:bob||by('spools',v.spool)||null,noz:p&&+p.noz,plat:p&&p.plat}}
+const pluri=(n,m)=>`${n} ${m}${n>1?'s':''}`;
+function ligneReg(f){const l=cfgs(f).filter(x=>x.c),r=[...new Set(l.map(x=>resume(x.c)))],nc=new Set(l.flatMap(x=>conseils(x.c,ctxDe(f,x.pl,null,seule())).map(y=>y.k+y.x))).size;return l.length?`<p class="rl">${r.length>1?'Réglages différents selon la plaque':esc(r[0].charAt(0).toUpperCase()+r[0].slice(1))} <button type="button" class="link" data-reg="${esc(f.id)}" aria-label="Voir les réglages de ${esc(f.name)}">Voir les réglages${nc?` et ${pluri(nc,'conseil')}`:''}</button></p>`:''}
+const listeCons=l=>`<ul class="cos">${l.map(y=>`<li class="${y.g}"><b>${y.g==='avis'?'⚠ ':''}${esc(y.t)}</b><span>${esc(y.x)}</span><small>${esc(y.ou)}</small></li>`).join('')}</ul>`;
+const ligneDecs=f=>{const n=decoupages(f).length;return n>1||n&&!aDec(f)?`<p class="rl">${aDec(f)?`${n} découpages gardés`:`${pluri(n,'découpage')} d'avant, aucun utilisé`} <button type="button" class="link" data-cmp="${esc(f.id)}" aria-label="Comparer les découpages de ${esc(f.name)}">${aDec(f)?'Comparer':'Voir'}</button></p>`:''};
+function ligneFils(f){ // quelles pièces avec quel filament, d'après le projet 3MF
+  const l=f.pcs||[],n=[...new Set(l.map(p=>p.fi))].sort((a,b)=>a-b);if(n.length<2)return'';
+  return`<ul class="pls">${n.map(i=>{const m=l.filter(p=>p.fi===i),k=new Map();for(const p of m){const t=(p.n||'pièce')+(f.npl>1?` (plaque ${num(p.pl)})`:'');k.set(t,(k.get(t)||0)+1)}const c=m[0].col;return`<li><i class="pt" style="background:${rgb(c)?c:'transparent'}"></i><span><b>Filament ${num(i)}</b> · ${esc([...k].map(([t,x])=>x>1?`${t} × ${x}`:t).join(', '))}</span></li>`}).join('')}</ul>`;
+}
+const listeReg=g=>g.map(y=>`<section><h4>${esc(y.t)}</h4><dl class="rg">${y.l.map(z=>`<div><dt>${esc(z.n)}${z.m?' <span class="tag">modifié</span>':''}</dt><dd class="v">${esc(z.v)}</dd><dd>${esc(z.x)}</dd></div>`).join('')}</dl></section>`).join('');
+let regB=null; // bobines et imprimante choisies dans « Nouvelle impression », à comparer
+function openReg(f,n,b=regB){regB=b;
+  const l=cfgs(f),x=l.find(y=>y.pl===n)||l[0];if(!x)return;
+  const p=b?b.p:seule(),cx=ctxDe(f,x.pl,b&&b.bob(x.pl),p),cl=conseils(x.c,cx);
+  const o=config(x.c),g=expliquer(x.c),m=g.flatMap(y=>y.l).filter(y=>y.m).length;
+  $('#regt').textContent=`Réglages de ${f.name}`;
+  $('#regb').innerHTML=`${l.length>1?`<label>Plaque<select id="regp">${l.map(y=>`<option value="${y.pl}"${y===x?' selected':''}>Plaque ${y.pl}${(f.pnoms||[])[y.pl-1]?` « ${esc(f.pnoms[y.pl-1])} »`:''}</option>`).join('')}</select></label>`:''}
+    ${g.length?`<section class="cns"><h4>Conseils</h4>
+      <label class="ck"><input type="checkbox" id="regf"${f.force?' checked':''}>Cette pièce doit résister à un effort (pince, vis, crochet…)</label>
+      ${cl.length?listeCons(cl):'<p class="note ok">✓ Rien à signaler avec ces réglages.</p>'}
+      <p class="note">${cx.bob||p?`Comparés à ${[cx.bob&&`la bobine ${esc(cx.bob.name)}`,p&&`l'imprimante ${esc(p.name)}`].filter(Boolean).join(' et à ')}. `:''}${p&&!p.plat?'Pour comparer aussi le plateau, indiquez-le avec le bouton « Modifier » de l\'imprimante. ':''}${cx.bob?'':'La bobine est comparée dans « Nouvelle impression ». '}PrintHub ne change aucun réglage.</p></section>
+    <section><h4>Réglages du G-code</h4><p class="note">Lus dans le G-code, avec en général les mêmes noms que dans Elegoo Slicer.${o.print_settings_id?` Profil de départ : <b>${esc(o.print_settings_id.replace(/ @.*$/,''))}</b>${m?`, avec ${m} réglage${m>1?'s modifiés':' modifié'} ci-dessous`:''}.`:''}</p></section>
+    ${listeReg(g)}`
+    :'<p class="note">PrintHub n\'a pas les réglages de ce G-code. S\'il vient d\'Elegoo Slicer ou d\'OrcaSlicer, importez-le à nouveau pour les voir. Les autres logiciels ne les écrivent pas de la même façon.</p>'}`;
+  if(!$('#reg').open)$('#reg').showModal();$('#reg').scrollTop=0;
+  const k=$('#regf');if(k)k.addEventListener('input',()=>{if(!canWrite()){k.checked=!k.checked;return}const t=$('#reg').scrollTop;put('files',{...by('files',f.id),force:k.checked});drawAll();openReg(by('files',f.id),x.pl);$('#reg').scrollTop=t;$('#regf').focus({preventScroll:true})});
+  const s=$('#regp');if(s)s.addEventListener('input',()=>{openReg(f,+s.value);$('#regp').focus()});
+}
+$('#regx').addEventListener('click',()=>$('#reg').close());
+
+/* ---------- Comparer : découpages d'un modèle, autres modèles et profils, côte à côte ---------- */
+let cmp=[],cmpAll=false; // colonnes {f,did} ou {p}
+const prixDe=f=>multi(f)?f.plates.reduce((a,p)=>{const e=estP(f,p);return a+cost(e.g,e.min,bobinePour(p,S.spools)||DEF)},0):(e=>cost(e.g,e.min,spoolFor(f)))(est(f));
+function colonne(r){
+  if(r.p){const p=by('profils',r.p);return p&&{r,t:p.name,s:p.kind==='filament'?'Profil de filament':'Profil d\'impression',inh:p.inh,cfg:p.cfg||[]}}
+  const f=by('files',r.f),d=f&&decoupages(f).find(x=>x.did===r.did);if(!d)return null;
+  const v=avecDec(f,r.did),e=est(v),l=cfgs(v),use=aDec(f)&&(f.did||'d0')===r.did;
+  return{r,f,t:nomDec(d),s:f.name+(d.dat?` · ajouté le ${dateFr(d.dat)}`:''),use,n:decoupages(f).length,min:e.min,g:e.g,c:prixDe(v),L:v.L,nc:new Set(l.filter(x=>x.c).flatMap(x=>conseils(x.c,ctxDe(v,x.pl,null,seule())).map(y=>y.k+y.x))).size,cfg:(l[0]||{}).c||[],p1:l.length>1&&new Set(l.map(x=>JSON.stringify(x.c))).size>1};
+}
+function openCmp(l){cmp=l.slice(0,6);cmpAll=false;drawCmp();if(!$('#cmp').open)$('#cmp').showModal();$('#cmp').scrollTop=0}
+function drawCmp(){
+  const cs=cmp.map(colonne).filter(Boolean);cmp=cs.map(c=>c.r);
+  const pris=new Set(cmp.map(r=>r.p?'p|'+r.p:`f|${r.f}|${r.did}`)),un=cs.length&&cs.every(c=>c.f===cs[0].f)?cs[0].f:null;
+  const op=(v,t)=>pris.has(v)?'':`<option value="${esc(v)}">${esc(t)}</option>`,fo=f=>decoupages(f).map(d=>op(`f|${f.id}|${d.did}`,`${f.name===d.gfile?'':f.name+' : '}${nomDec(d)}`)).join('');
+  const gr=(t,h)=>h?`<optgroup label="${esc(t)}">${h}</optgroup>`:'',add=gr('Découpages',S.files.map(fo).join(''))+gr('Profils',S.profils.map(p=>op('p|'+p.id,p.name)).join(''));
+  const dg=cs.filter(c=>c.f),min=k=>{const l=dg.map(c=>c[k]).filter(v=>v>0);return l.length>1&&new Set(l.map(v=>v.toFixed(2))).size>1?Math.min(...l):null};
+  const li=(n,k,fm,best)=>{const b=best&&min(k);return dg.length?`<tr><th class="k" scope="row">${n}</th>${cs.map(c=>`<td>${c.f?fm(c[k]):'<span class="no">—</span>'}${b&&c[k]===b?`<small>✓ ${best}</small>`:''}</td>`).join('')}</tr>`:''};
+  const all=comparer(cs.map(c=>c.cfg)),ch=all.flatMap(g=>g.l).filter(x=>x.d).length,gs=all.map(g=>({...g,l:cmpAll||cs.length<2?g.l:g.l.filter(x=>x.d)})).filter(g=>g.l.length);
+  let mot='';if(un&&dg.length>1&&dg.every(c=>c.min>0&&c.g>0)){const a=dg.reduce((x,y)=>y.min<x.min?y:x),b=dg.reduce((x,y)=>y.g<x.g?y:x),z=dg.reduce((x,y)=>y.min>x.min?y:x),w=dg.reduce((x,y)=>y.g>x.g?y:x),q=c=>`<b>${esc(c.t)}</b>`;
+    const dm=z.min-a.min,dG=w.g-b.g;mot=dm<1&&dG<.1?'Ces découpages ont la même durée et le même poids.':a===b?`${q(a)} est le plus rapide et utilise le moins de filament : ${fmt(dm)} et ${num(dG,1)} g d'écart.`:[dm>=1&&`${q(a)} est le plus rapide (${fmt(dm)} d'écart)`,dG>=.1&&`${q(b)} utilise le moins de filament (${num(dG,1)} g d'écart)`].filter(Boolean).join(', ')+'.'}
+  $('#cmpt').textContent=un?`Comparer les découpages de ${un.name}`:'Comparer';
+  const h=!cs.length?'<p class="note">Rien à comparer.</p>':`${add&&cs.length<6?`<label>Ajouter à la comparaison<select id="cmpa"><option value="">Choisir un découpage ou un profil…</option>${add}</select></label>`:''}
+    ${mot?`<p class="note">${mot}</p>`:''}
+    ${cs.length<2?`<p class="note">${add?'Ajoutez un autre découpage ou un profil avec la liste ci-dessus. ':''}Pour garder un autre découpage de ce modèle, changez un réglage dans Elegoo Slicer, découpez à nouveau et importez le nouveau G-code : PrintHub garde les deux.</p>`:''}
+    <div class="cmp" tabindex="0" role="group" aria-label="Tableau de comparaison"><table style="min-width:${190+cs.length*170}px"><thead><tr><th class="k" scope="col">Réglage</th>${cs.map((c,i)=>`<th scope="col"><b>${esc(c.t)}</b><small>${esc(c.s)}</small><span class="cb">${c.f?c.use?'<span class="tag ex">Utilisé</span>':`<button type="button" class="act sm" data-cu="${i}" aria-label="Utiliser ${esc(c.t)}">Utiliser</button>`:''}${c.f&&c.n>1?`<button type="button" class="ghost sm" data-cd="${i}" aria-label="Supprimer le découpage ${esc(c.t)}">Supprimer</button>`:''}${cs.length>1?`<button type="button" class="ghost sm" data-cx="${i}" aria-label="Retirer ${esc(c.t)} de la comparaison">Masquer</button>`:''}</span></th>`).join('')}</tr></thead><tbody>
+    ${li('Durée','min',fmt,'le plus rapide')}${li('Filament','g',v=>num(v,1)+' g','le plus léger')}${li('Coût estimé','c',eur,'le moins cher')}${li('Couches','L',v=>v?num(v):'—')}${li('Conseils de PrintHub','nc',v=>v?num(v):'aucun')}
+    ${gs.map(g=>`<tr class="g"><th scope="colgroup" colspan="${cs.length+1}">${esc(g.t)}</th></tr>${g.l.map(x=>`<tr><th class="k" scope="row">${esc(x.n)}</th>${x.v.map(v=>v===null?'<td><span class="no">—</span></td>':`<td${x.d?' class="d"':''}>${esc(v)}</td>`).join('')}</tr>`).join('')}`).join('')}</tbody></table></div>
+    ${cs.length>1?`<p class="note">${ch?`${pluri(ch,'réglage')} ${ch>1?'changent':'change'} d'une colonne à l'autre.`:'Aucun réglage connu ne change d\'une colonne à l\'autre.'}</p><label class="ck"><input type="checkbox" id="cmpc"${cmpAll?' checked':''}>Afficher aussi les réglages identiques</label>`:''}
+    <p class="note">${cs.some(c=>c.inh)?`« — » : réglage absent du fichier. Un profil n'écrit que ce qui change, le reste vient de son profil de départ (${[...new Set(cs.map(c=>c.inh).filter(Boolean))].map(x=>`<b>${esc(x)}</b>`).join(', ')}). `:'« — » : réglage non indiqué. '}${cs.some(c=>c.p1)?'Quand les plaques ont des réglages différents, ceux de la plaque 1 sont affichés. ':''}${dg.length?'Le coût est calculé avec vos bobines et votre prix de l\'électricité. ':''}PrintHub ne change aucun réglage.</p>`;
+  const el=$('#cmpb');if(el._h!==h)el.innerHTML=el._h=h;
+}
+$('#cmpx').addEventListener('click',()=>$('#cmp').close());
+$('#cmpb').addEventListener('input',e=>{const t=e.target;
+  if(t.id==='cmpc'){cmpAll=t.checked;drawCmp();$('#cmpc').focus({preventScroll:true})}
+  if(t.id==='cmpa'&&t.value){const[k,a,b]=t.value.split('|');cmp.push(k==='p'?{p:a}:{f:a,did:b});drawCmp();($('#cmpa')||$('#cmpx')).focus()}});
+$('#cmpb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=cmp[b.dataset.cu??b.dataset.cd??b.dataset.cx];if(!r)return;
+  if(b.dataset.cx){cmp=cmp.filter(x=>x!==r);drawCmp();$('#cmpx').focus();return}
+  if(!canWrite())return;const f=by('files',r.f),n=nomDec(decoupages(f).find(d=>d.did===r.did));
+  if(b.dataset.cu)withUndo(`${f.name} : « ${n} » est maintenant utilisé`,()=>{put('files',choisirDec(f,r.did))});
+  if(b.dataset.cd)withUndo(`Découpage « ${n} » supprimé`,()=>{put('files',oterDec(f,r.did))});
+  $('#cmpx').focus()});
+
+/* ---------- Profils Elegoo Slicer : lus, expliqués et comparés, jamais modifiés ---------- */
+function drawProfs(){
+  const l=[...S.profils].sort((a,b)=>a.name.localeCompare(b.name,'fr',{numeric:true}));$('#pfn').textContent=`Profils Elegoo Slicer${l.length?` (${l.length})`:''}`;
+  const h=l.map(p=>`<div class="pfr"><div><b>${esc(p.name)}</b><small>${p.kind==='filament'?'Filament':'Impression'}${resume(p.cfg)?` · ${esc(resume(p.cfg))}`:''}${p.inh?`<br>Profil de départ : ${esc(p.inh)}`:''}</small></div><div class="btns"><button type="button" class="ghost sm" data-pv="${esc(p.id)}" aria-label="Voir ${esc(p.name)}">Voir</button><button type="button" class="ghost sm" data-pc="${esc(p.id)}" aria-label="Comparer ${esc(p.name)}">Comparer</button><button type="button" class="x" data-px="${esc(p.id)}" aria-label="Supprimer ${esc(p.name)}">×</button></div></div>`).join('')+'<div class="btns" style="margin:0"><label class="act" for="up">+ Importer un profil</label></div>';
+  const el=$('#pfs');if(el._h!==h)el.innerHTML=el._h=h;
+}
+$('#pfs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=by('profils',b.dataset.pv||b.dataset.pc||b.dataset.px);if(!p)return;
+  if(b.dataset.pv)openProf(p);
+  if(b.dataset.pc)openCmp([{p:p.id},...S.profils.filter(x=>x!==p&&x.kind===p.kind).slice(0,2).map(x=>({p:x.id}))]);
+  if(b.dataset.px&&canWrite())withUndo(`Profil « ${p.name} » supprimé`,()=>{del('profils',p.id)})});
+function openProf(p){
+  $('#regt').textContent=p.name;
+  $('#regb').innerHTML=`<p class="note">${p.kind==='filament'?'Profil de filament':'Profil d\'impression'} d'Elegoo Slicer. ${p.inh?`Il part du profil <b>${esc(p.inh)}</b> et n'écrit que ce qui change : les autres réglages ne sont pas dans ce fichier. `:''}PrintHub ne change aucun réglage.</p>${listeReg(expliquer(p.cfg))}`;
+  if(!$('#reg').open)$('#reg').showModal();$('#reg').scrollTop=0;
+}
+async function addProfils(file){ // un profil .json, ou l'export .zip d'Elegoo Slicer
+  let l=[];
+  if(/\.zip$/i.test(file.name)){const z=unzip(await file.arrayBuffer());for(const n of Object.keys(z).filter(n=>/\.json$/i.test(n)&&!/(^|\/)(__MACOSX|\.)/.test(n)).slice(0,200))try{l.push(JSON.parse(await(await z[n]()).text()))}catch(e){}}
+  else l=[JSON.parse(await file.text())];
+  if(l.some(j=>j&&j.app==='PrintHub')){oops(`${file.name} est une sauvegarde PrintHub : importez-la dans Paramètres, partie Sauvegarde`);return false}
+  const ps=l.map(lireProfil).filter(Boolean);
+  if(!ps.length){oops(l.some(j=>j&&/^machine/.test(j.type||''))?`${file.name} est un profil d'imprimante : PrintHub lit seulement les profils d'impression et de filament`:`Aucun profil d'Elegoo Slicer trouvé dans ${file.name}`);return false}
+  for(const p of ps){const o=S.profils.find(x=>x.name===p.name&&x.kind===p.kind);put('profils',{...p,id:o?o.id:nid(),added:Date.now()})}
+  $('#profs').open=true;toast(ps.length>1?`${ps.length} profils importés`:`Profil « ${ps[0].name} » importé`);return true;
 }
 const closeMenus=x=>document.querySelectorAll('.menu[open]').forEach(d=>{if(d!==x)d.open=false});
 addEventListener('click',e=>closeMenus(e.target.closest('.menu')));
@@ -1157,41 +1543,70 @@ $('#files').addEventListener('click',e=>{
   if(b.dataset.ft){const k=b.dataset.ft,r=b.closest('.file').querySelector('[data-fav]').dataset.fav;bascule(flt.t,k);const s=$(`#files [data-fav="${CSS.escape(r)}"]`),n=s&&s.closest('.file').querySelector(`[data-ft="${CSS.escape(k)}"]`);if(n)n.focus({preventScroll:true});return}
   if(b.dataset.fav){if(!canWrite())return;const f=by('files',b.dataset.fav);put('files',{...f,fav:!f.fav});drawFiles();const n=$(`#files [data-fav="${CSS.escape(f.id)}"]`);if(n)n.focus();return}
   if('net'in b.dataset){openNet($('#q').value.trim());return}
+  if(b.dataset.hok&&canWrite()){const f=by('files',b.dataset.hok);withUndo('Hauteur acceptée pour ce G-code',()=>{put('files',{...f,gzok:f.gz})});return}
+  if(b.dataset.reg){closeMenus();openReg(by('files',b.dataset.reg),undefined,null)}
+  if(b.dataset.cmp){closeMenus();openCmp(decoupages(by('files',b.dataset.cmp)).map(d=>({f:b.dataset.cmp,did:d.did})))}
   if(b.dataset.view)openView(by('files',b.dataset.view));
   if(b.dataset.tags){closeMenus();editTags(by('files',b.dataset.tags))}
   if(b.dataset.hist){closeMenus();show('historique');hMax=15;$('#hr').value='';drawHistory();$('#hf').value=b.dataset.hist;drawHistory()}
   if(b.dataset.delf&&canWrite()){const f=by('files',b.dataset.delf);if(!confirmX(b,f.id,drawFiles))return;
     withUndo(`${f.name} supprimé (l'historique est conservé)`,()=>{del('files',f.id)})}
 });
-async function addFile(file){
+async function addFile(file,pl,pcs){ // pl et pcs : numéro de plaque et pièces lus dans le .gcode.3mf
   if(file.name!==file.name.normalize('NFC'))file=new File([file],file.name.normalize('NFC'),{lastModified:file.lastModified});
   const ext=file.name.split('.').pop().toLowerCase();
   try{
-    if(ext==='3mf'){const z=await read3mf(file);if(z.gcode)return addFile(z.gcode);var m3=z.obj}
+    if(ext==='json'||ext==='zip')return await addProfils(file);
+    if(ext==='3mf'){const z=await read3mf(file);if(z.plaques){const nom=file.name.replace(/(\.gcode)?\.3mf$/i,''),d=z.plaques.length===1?plaqueDe(nom):null;return addPlaques(d?d.proj:nom,z.plaques.map(x=>{const pl=d?d.n:x.pl;return{...x,pl,gfile:`${d?d.proj:nom}_plate_${pl}.gcode`}}),z)}if(z.gcode)return addFile(z.gcode,z.pl,z.pcs);var m3=z.obj,pj=z.npl>1?{npl:z.npl,pnoms:z.pnoms}:null,inf=z}
     if(['gcode','gco','g'].includes(ext)){
-      const g=parseGcode(await file.text());
+      const txt=await file.text(),mp=modelFor(file.name),d=mp&&plaqueDe(mp.name)?null:plaqueDe(file.name)||plaqueNommee(file.name)||(pl&&mp&&mp.npl>1?{proj:base(mp.name),n:pl}:null);
+      if(d)return addPlaques(d.proj,[{pl:d.n,txt,gfile:file.name}]);
+      const g=parseGcode(txt);
       if(!g.len&&!g.g){oops(`Aucun poids trouvé dans ${file.name}`);return false}
+      if(mp&&mp.npl>1){oops(`${mp.name} a ${mp.npl} plaques, et ${file.name} ne dit pas laquelle : ajoutez « _plate_1 » ou « _plate_2 » à la fin du nom du fichier. Si tout tient maintenant sur une plaque, réimportez d'abord le projet 3MF.`);return false}
       const img=g.img?await imgSmall(g.img):null;
       const mdl=modelFor(file.name);
       const same=S.files.find(f=>f.name===file.name);
-      const row=mdl?{...mdl}:same?{...same,ver:(same.ver||1)+1}:{id:nid(),name:file.name,ver:1,tags:[],added:Date.now()};
-      Object.assign(row,{len:g.len||null,g:g.g||null,min:g.min||null,L:g.L||row.L||null,gfile:file.name});
+      const avant=mdl?{...mdl}:same?{...same,ver:(same.ver||1)+1}:{id:nid(),name:file.name,ver:1,tags:[],added:Date.now()};
+      const row=ajouterDec(avant,{len:g.len||null,g:g.g||null,min:g.min||null,L:g.L||avant.L||null,gz:g.z||null,gfile:file.name,cfg:g.cfg,nf:g.nf||null,fils:g.fils,chg:g.chg}),nd=decoupages(row).length;
+      if(pcs&&pcs.length)row.pcs=pcs;
       if(!row.img&&img)row.img=img;
       put('files',row);
-      toast(mdl?`G-code associé à ${mdl.name} : poids exact`:`G-code importé : ${g.g?num(g.g,1)+' g':num(g.len/1000,2)+' m de fil'}`);
+      toast(nd>1&&nd>decoupages(avant).length?`Nouveau découpage de ${row.name} utilisé, l'ancien est gardé : voir « Comparer »`:mdl?`G-code associé à ${mdl.name} : poids exact`:`G-code importé : ${g.g?num(g.g,1)+' g':num(g.len/1000,2)+' m de fil'}`);
+      if(hauteur(row))oops(`${row.name} : ${hauteur(row).txt}`);
       return true;
     }
-    let obj=null;
+    let obj=null;var inf;
     if(T&&ext==='stl'&&T.STLLoader){obj=new T.Mesh(new T.STLLoader().parse(await file.arrayBuffer()));obj.rotation.x=-Math.PI/2}
     else if(m3)obj=m3;
     else if(T&&ext==='obj'&&T.OBJLoader)obj=new T.OBJLoader().parse(await file.text());
     const old=S.files.find(f=>f.name===file.name),orph=old?null:orphanFor(file.name);
-    const row=orph?{...orph,name:file.name}:old?{...old,ver:(old.ver||1)+1,len:null,g:null,min:null,gfile:null}:{id:nid(),name:file.name,ver:1,tags:[],added:Date.now()};
-    if(obj){fixNormals(obj);paint(obj,hueOf(file.name));row.img=snap(obj);const m=measure(obj);Object.assign(row,m,{L:orph&&orph.L||Math.max(1,Math.round(m.hgt/.2))});objs[row.id]=obj}
-    else if(!(row.tags||[]).includes('sans aperçu'))row.tags=[...(row.tags||[]),'sans aperçu'];
-    put('files',row);toast(orph?`Modèle associé au G-code ${orph.gfile||orph.name}`:old?`${file.name} : version ${row.ver} enregistrée`:'Modèle ajouté à la bibliothèque');
+    const row=orph?{...orph,name:file.name}:old?{...old,ver:(old.ver||1)+1,...prendre({}),decs:decoupages(old)}:{id:nid(),name:file.name,ver:1,tags:[],added:Date.now()};
+    if(obj){fixNormals(obj);paint(obj,hueOf(file.name));row.img=snap(obj);const m=measure(obj);const pareils=old&&old.vol>0&&['vol','hgt','dx','dz'].every(k=>Math.abs((old[k]||0)-m[k])<=.005*m[k]);if(!pareils&&old)row.decs=[]; // forme changée : les anciens découpages ne valent plus rien
+      Object.assign(row,m,{L:orph&&orph.L||Math.max(1,Math.round(m.hgt/.2))});objs[row.id]=obj}
+    row.pcs=inf&&inf.pcs.length?inf.pcs:null;row.seqs=inf&&inf.seqs.length?inf.seqs:null;
+    row.npl=pj?Math.max(pj.npl,row.plates&&row.npl||0):row.plates?row.npl:null;row.pnoms=pj?pj.pnoms:null;
+    if(!obj&&!(row.tags||[]).includes('sans aperçu'))row.tags=[...(row.tags||[]),'sans aperçu'];
+    put('files',row);toast(orph?`Modèle associé au G-code ${orph.gfile||orph.name}`:old?`${file.name} : version ${row.ver} enregistrée`:pj?`Projet de ${pj.npl} plaques ajouté : importez aussi le G-code de chaque plaque`:'Modèle ajouté à la bibliothèque');
+    if(hauteur(row))oops(`${row.name} : ${hauteur(row).txt}`);
+    for(const x of aDec(row)?[]:row.seqs||[])oops(`${row.name}${row.npl>1?`, plaque ${x.pl}`:''} : mode « Par objet ». ${x.x}`);
     return true;
   }catch(err){oops(`Impossible de lire ${file.name}`);return false}
+}
+async function addPlaques(proj,l,z){ // z : export .gcode.3mf ; il ne remplace toutes les plaques que s'il les contient toutes
+  const ps=[];for(const x of l){const g=parseGcode(x.txt);if(!g.len&&!g.g){oops(`Aucun poids trouvé pour la plaque ${x.pl} de ${proj}`);continue}
+    let img=null;try{const u=x.img?URL.createObjectURL(x.img):g.img;if(u)img=await imgSmall(u);if(x.img)URL.revokeObjectURL(u)}catch(e){}
+    ps.push({pl:x.pl,len:g.len||null,g:g.g||null,min:g.min||null,L:g.L||null,gz:g.z||null,gfile:x.gfile,nf:g.nf||1,cfg:g.cfg,...(g.fils?{fils:g.fils}:{}),...(g.chg?{chg:g.chg}:{}),...(g.col?{col:g.col}:{}),...(g.mat?{mat:g.mat}:{}),...(img?{img}:{})})}
+  if(!ps.length)return false;
+  const old=projetDe(proj)||(z&&modelFor(proj+'.gcode')),tout=!!z&&l.length>=z.npl,av=old||{id:nid(),name:proj+'.gcode',ver:1,tags:[],added:Date.now()};
+  const row=tout||!av.plates?ajouterDec(av,poser({plates:av.plates,npl:tout?0:av.npl},ps,tout)):poser(av,ps,false),garde=decoupages(av).length&&decoupages(row).length>decoupages(av).length;
+  if(z&&z.pcs.length)row.pcs=z.pcs;
+  if(z){row.npl=Math.max(row.npl,z.npl||0);if(l.length>1||!row.pnoms)row.pnoms=z.pnoms}
+  if(!row.img&&ps[0].img)row.img=ps[0].img;
+  put('files',row);const t=`${num(ps.reduce((a,p)=>a+(p.g||0),0),1)} g`;
+  toast(garde?`Nouveau découpage de ${row.name} utilisé, l'ancien est gardé : voir « Comparer »`:ps.length>1?`${ps.length} plaques importées pour ${row.name} : ${t} au total`:`Plaque ${ps[0].pl} ajoutée à ${row.name} : ${t}`);
+  if(hauteur(row))oops(`${row.name} : ${hauteur(row).txt}`);
+  return true;
 }
 const modelsFirst=(a,b)=>isG(a.name)-isG(b.name); // le modèle avant son G-code, pour les associer
 $('#up').addEventListener('change',async e=>{
@@ -1205,7 +1620,7 @@ addEventListener('dragenter',e=>{if(hasF(e)){dragN++;$('#drop').hidden=false}});
 addEventListener('dragleave',e=>{if(hasF(e)&&--dragN<=0)dropOff()});
 addEventListener('dragover',e=>{if(hasF(e))e.preventDefault()});
 addEventListener('drop',async e=>{if(!hasF(e))return;e.preventDefault();dropOff();if(!canWrite())return;
-  const l=[...e.dataTransfer.files].filter(f=>/\.(stl|obj|3mf|gcode|gco|g)$/i.test(f.name)).sort(modelsFirst);if(!l.length){oops('PrintHub lit les STL, OBJ, 3MF et G-code');return}
+  const l=[...e.dataTransfer.files].filter(f=>/\.(stl|obj|3mf|gcode|gco|g|json|zip)$/i.test(f.name)).sort(modelsFirst);if(!l.length){oops('PrintHub lit les STL, OBJ, 3MF, G-code et profils .json');return}
   document.querySelectorAll('dialog[open]').forEach(d=>d.close());show('fichiers');
   for(const f of l)if(await addFile(f))dlMark(dlKey(f.name.normalize('NFC'),f.size,f.lastModified));drawAll();drawDl()});
 
@@ -1214,7 +1629,7 @@ const dlKey=(n,s,t)=>`${n}|${s}|${Math.floor(t)}`;
 let dlDone=[],dlList=[],dlAll=false,dlHtml='',dlBusy=false;
 try{dlDone=JSON.parse(localStorage.getItem('ph-dl'))||[]}catch(e){}
 function dlMark(k){if(!RELAIS||dlDone.includes(k))return;dlDone=[...dlDone,k].slice(-1000);try{localStorage.setItem('ph-dl',JSON.stringify(dlDone))}catch(e){}}
-const dlHave=d=>S.files.find(f=>f.name===d.nom||f.gfile===d.nom);
+const dlHave=d=>S.files.find(f=>f.name===d.nom||decoupages(f).some(x=>x.gfile===d.nom||(x.plates||[]).some(p=>p.gfile===d.nom)));
 const dlNew=()=>dlList.filter(d=>{const f=dlHave(d);return !dlDone.includes(dlKey(d.nom,d.taille,d.modifie))&&!(f&&f.added>=d.arrive)});
 function drawDl(){
   const l=ready?dlNew():[],v=dlAll?l:l.slice(0,3),el=$('#dl');
@@ -1266,10 +1681,23 @@ function mesh3mf(x){
   if(t.some(n=>!Number.isFinite(n)))throw Error('3mf');
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(t,3));return g;
 }
+function empreinte(ms){ // contour au sol et hauteur d'une pièce, en mm
+  let x0=1/0,x1=-1/0,y0=1/0,y1=-1/0,z0=1/0,z1=-1/0;const N=400,bx=[],bj=[],tous=f=>{for(const m of ms){const a=m.geometry.attributes.position.array;for(let i=0;i<a.length;i+=3)f(a[i],a[i+1],a[i+2])}};
+  tous((x,y,z)=>{if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;if(z<z0)z0=z;if(z>z1)z1=z});
+  tous((x,y)=>{const i=Math.floor((x-x0)/(x1-x0||1)*N),j=Math.floor((y-y0)/(y1-y0||1)*N),p=bx[i]||(bx[i]=[[x,y],[x,y]]),q=bj[j]||(bj[j]=[[x,y],[x,y]]);if(y<p[0][1])p[0]=[x,y];if(y>p[1][1])p[1]=[x,y];if(x<q[0][0])q[0]=[x,y];if(x>q[1][0])q[1]=[x,y]});
+  return{ht:z1-z0,hull:contour([...bx.flat(),...bj.flat()])};
+}
 async function read3mf(file){
-  const z=unzip(await file.arrayBuffer()),names=Object.keys(z),gc=names.filter(n=>/^Metadata\/plate_\d+\.gcode$/i.test(n)).sort()[0];
-  if(gc)return{gcode:new File([await z[gc]()],file.name.replace(/(\.gcode)?\.3mf$/i,'.gcode'))};
-  if(!T)return{obj:null};
+  const z=unzip(await file.arrayBuffer()),names=Object.keys(z),nb=n=>+n.match(/plate_(\d+)/i)[1],gc=names.filter(n=>/^Metadata\/plate_\d+\.gcode$/i.test(n)).sort((a,b)=>nb(a)-nb(b));
+  // plaques du projet : nom donné dans le logiciel de découpe, et numéro de la dernière plaque qui contient une pièce
+  const ms=z['Metadata/model_settings.config'],tx=ms?await(await ms()).text():'',pnoms=[];let npl=0;
+  for(const[,p]of tx.matchAll(/<plate>([\s\S]*?)<\/plate>/g)){const k=c=>(p.match(new RegExp(`key="${c}" value="([^"]*)"`))||[])[1]||'',i=+k('plater_id');if(!(i>0&&i<100))continue;
+    pnoms[i-1]=new DOMParser().parseFromString(k('plater_name'),'text/html').documentElement.textContent.trim().slice(0,60);if(p.includes('<model_instance'))npl=Math.max(npl,i)}
+  const ps=z['Metadata/project_settings.config'];let cf={};try{if(ps)cf=JSON.parse(await(await ps()).text())||{}}catch(e){}
+  const P=piecesDe(tx),seqs=[],plates={npl,pnoms:Array.from(pnoms,x=>x||''),seqs,pcs:P.pcs.slice(0,99).map(p=>({n:p.n,fi:p.fi,pl:p.pl,col:String((cf.filament_colour||[])[p.fi-1]||'').slice(0,7)}))};
+  if(gc.length>1||(gc.length&&(nb(gc[0])>1||npl>1)))return{...plates,plaques:await Promise.all(gc.map(async n=>{const i=z[n.replace(/gcode$/i,'png')];return{pl:nb(n),txt:await(await z[n]()).text(),img:i?await i():null}}))};
+  if(gc.length)return{pl:nb(gc[0]),gcode:new File([await z[gc[0]]()],file.name.replace(/(\.gcode)?\.3mf$/i,'.gcode'))};
+  if(!T)return{obj:null,...plates};
   const parts={},group=new T.Group(),kids=(el,n)=>[...el.getElementsByTagNameNS('*',n)],path=el=>([...el.attributes].find(a=>a.localName==='path')||{}).value;
   const mat=s=>{const m=new T.Matrix4(),a=(s||'').trim().split(/\s+/).map(Number);if(a.length===12)m.set(a[0],a[3],a[6],a[9],a[1],a[4],a[7],a[10],a[2],a[5],a[8],a[11],0,0,0,1);return m};
   const load=async p=>{p=p.replace(/^\//,'');if(parts[p])return parts[p];if(!z[p])throw Error('3mf');
@@ -1282,16 +1710,20 @@ async function read3mf(file){
     for(const c of kids(o,'component'))await add(path(c)||p,c.getAttribute('objectid'),m.clone().multiply(mat(c.getAttribute('transform'))),deep+1)};
   const root=names.find(n=>/^3D\/3dmodel\.model$/i.test(n))||names.find(n=>/^3D\/[^/]+\.model$/i.test(n)),{doc}=await load(root||'');
   const k={micron:.001,centimeter:10,inch:25.4,foot:304.8,meter:1000}[doc.documentElement.getAttribute('unit')]||1;
-  for(const it of kids(doc,'item'))if(it.getAttribute('printable')!=='0')await add(path(it)||root,it.getAttribute('objectid'),new T.Matrix4().makeScale(k,k,k).multiply(mat(it.getAttribute('transform'))),0);
+  const seqDe=n=>/object/.test(P.seq[n]||cf.print_sequence||''),vus={},parPl={};
+  for(const it of kids(doc,'item')){const id=it.getAttribute('objectid'),i=vus[id]=(vus[id]??-1)+1,n0=group.children.length;if(it.getAttribute('printable')==='0')continue;
+    await add(path(it)||root,id,new T.Matrix4().makeScale(k,k,k).multiply(mat(it.getAttribute('transform'))),0);
+    const p=P.pcs.find(x=>x.id===id&&x.inst===i);if(p&&seqDe(p.pl)&&group.children.length>n0)(parPl[p.pl]=parPl[p.pl]||[]).push({n:p.n,...empreinte(group.children.slice(n0))})}
+  for(const[pl,l]of Object.entries(parPl)){const v=parObjet(l,{rod:+cf.extruder_clearance_height_to_rod,lid:+cf.extruder_clearance_height_to_lid,rad:+cf.extruder_clearance_radius});if(v)seqs.push({pl:+pl,x:v.x.charAt(0).toUpperCase()+v.x.slice(1)})}
   if(!group.children.length)throw Error('3mf');
-  group.rotation.x=-Math.PI/2;return{obj:group};
+  group.rotation.x=-Math.PI/2;return{obj:group,...plates};
 }
 
 /* ---------- Visionneuse ---------- */
 let V=null;
 function openView(f){
   if(!f)return;
-  const e=estimate(f,spoolFor(f),20,3),st=statsOf(f.id),obj=objs[f.id];
+  const e=est(f),st=statsOf(f.id),obj=objs[f.id];
   $('#dt').textContent=f.name;
   $('#dinfo').textContent=`v${f.ver||1} · ${fmt(e.min)} · ${num(e.g,1)} g · ${st.n?`imprimé ${st.n} fois, ${st.ok} réussie(s)`:'jamais imprimé'}${f.gfile?` · G-code : ${f.gfile}`:''}${!obj&&T?' · La vue 3D rotative est disponible juste après l\'import ; ensuite, l\'aperçu enregistré s\'affiche.':''}`;
   const has3d=!!(T&&obj);$('#view').hidden=!has3d;$('#vimg').hidden=has3d||!safeImg(f.img);if(!has3d&&safeImg(f.img))$('#vimg').src=f.img;
@@ -1310,8 +1742,52 @@ $('#dlg').addEventListener('close',()=>{if(V){V.stop();V=null}});
 $('#dx').addEventListener('click',()=>$('#dlg').close());
 
 /* ---------- Nouvelle impression ---------- */
+let pch={id:null,on:new Set(),vu:new Set(),sp:{},fl:{}}; // plaques cochées, bobine choisie pour chacune (sp) ou pour chaque filament (fl, clé « plaque-filament »)
+const chPlaque=(f,n)=>{const l=(f.plates||[]).map(p=>p.pl);pch={id:f.id,did:f.did,on:new Set(n?[+n]:l),vu:new Set(l),sp:{},fl:{}}};
+const choisis=(v,pl)=>Object.fromEntries((v.fils||[]).map(x=>[x.fi,pch.fl[`${pl||0}-${x.fi}`]]));
+const groupe=(f,s,pl)=>{const fs=S.spools.length?parFilament(f,choisis(f,pl),S.spools):null,m=fs&&fs.reduce((a,x)=>x.e.g>a.e.g?x:a);return{f,...(pl?{pl}:{}),s:m?m.s:s,...(fs?{fs}:{})}}; // s : bobine principale
+const calcul=(x,infill,walls)=>{const e=estimate(x.f,x.s,infill,walls);x.e=x.fs?{...e,g:x.fs.reduce((a,y)=>a+y.e.g,0)}:e;return x};
+const coutDe=x=>x.fs?x.fs.reduce((a,y)=>a+cost(y.e.g,0,y.s),cost(0,x.e.min,x.s)):cost(x.e.g,x.e.min,x.s);
+const partsF=fs=>fs.map(y=>({fi:y.fi,spool:y.s.id,g:y.e.g}));
+const nomBobs=x=>x.parts&&x.parts.length?[...new Set(x.parts.map(y=>(by('spools',y.spool)||{}).name||'?'))].join(' + '):(by('spools',x.spool)||{}).name||'';
+function drawCons(f,l,p){ // conseils pour la bobine et l'imprimante choisies
+  const el=$('#cons'),m=new Map();for(const x of l)if(x.f.cfg)for(const y of conseils(x.f.cfg,ctxDe(f,x.pl,x.s,p))){const k=y.k+y.x;if(!m.has(k))m.set(k,{...y,pl:[]});m.get(k).pl.push(x.pl)}
+  for(const x of l)for(const y of x.fs||[])if(y.s!==x.s)for(const z of conseils([`filament_type=${y.x.mat}`],{bob:y.s}).filter(z=>z.k==='matiere'))m.set(`${x.pl}-${y.fi}`,{...z,t:`Filament ${y.fi} : mauvaise matière`,pl:[x.pl]});
+  const a=[...m.values()],av=a.filter(y=>y.g==='avis'),id=a.length-av.length;el.hidden=!a.length;
+  const h=!a.length?'':av.map(y=>`<p class="al hz"><b>⚠ ${l.length>1&&y.pl.length<l.length?`Plaque ${y.pl.join(', ')} : `:''}${esc(y.t)}.</b> ${esc(y.x)}</p>`).join('')+`<p class="note">${id>1?`${id} ${av.length?'autres ':''}conseils facultatifs. `:id?`1 ${av.length?'autre ':''}conseil facultatif. `:''}<button type="button" class="link" id="consv">Voir le détail</button></p>`;
+  if(el._h!==h)el.innerHTML=el._h=h;
+}
+$('#cons').addEventListener('click',e=>{if(e.target.id!=='consv')return;const l=choix(),f=by('files',$('#pf').value),p=by('printers',$('#pp').value);if(f&&l.length)openReg(f,l[0].pl,{p,bob:n=>(l.find(x=>x.pl===n)||{}).s})});
+function drawPlq(f){
+  const el=$('#plq'),mu=multi(f),pf=f&&!mu&&f.fils&&f.fils.length>1&&S.spools.length;el.hidden=$('#lps').hidden=false;el.hidden=!mu&&!pf;$('#lps').hidden=!!(mu||pf);if(el.hidden)return;
+  if(pch.id!==f.id||pch.did!==f.did)chPlaque(f);el.setAttribute('aria-label',mu?'Plaques à imprimer':'Bobine de chaque filament');
+  const ob=S.spools.map(s=>`<option value="${esc(s.id)}">${esc(s.name)} (${num(s.g)} g)</option>`).join('');
+  const lignes=(v,pl)=>{const fs=S.spools.length?parFilament(v,choisis(v,pl),S.spools):null;return fs?fs.map(y=>{const k=`${pl||0}-${y.fi}`;pch.fl[k]=y.s.id;const pcs=[...new Set((f.pcs||[]).filter(p=>p.fi===y.fi&&(!pl||p.pl===pl)).map(p=>p.n).filter(Boolean))];
+    return`<div class="plr${pl?' sub':''}"><span class="fln"><i class="pt" style="background:${rgb(y.x.col)?y.x.col:'transparent'}"></i><span><b>Filament ${num(y.fi)}</b><small>${num(y.e.g,1)} g${y.x.mat?` · ${esc(y.x.mat)}`:''}${pcs.length?` · ${esc(pcs.slice(0,4).join(', '))}${pcs.length>4?'…':''}`:''}</small></span></span><select data-fs="${k}" aria-label="Bobine du filament ${num(y.fi)}${pl?` de la plaque ${pl}`:''}">${ob}</select></div>`}).join(''):''};
+  if(pf){const h=lignes(f,0)+'<p class="note">Le filament de chaque pièce se choisit dans Elegoo Slicer. Ici, indiquez seulement quelle bobine correspond.</p>';if(el._h!==h)el.innerHTML=el._h=h;for(const s of el.querySelectorAll('[data-fs]'))s.value=pch.fl[s.dataset.fs];return}
+  for(const p of f.plates){if(!pch.vu.has(p.pl)){pch.vu.add(p.pl);pch.on.add(p.pl)}if(!by('spools',pch.sp[p.pl])){const s=bobinePour(p,S.spools);pch.sp[p.pl]=s?s.id:''}}
+  const h=f.plates.map(p=>{const e=estP(f,p),nom=(f.pnoms||[])[p.pl-1];return`<div class="plr"><label><input type="checkbox" data-pl="${p.pl}"><i class="pt" style="background:${rgb(p.col)?p.col:'transparent'}"></i><span><b>Plaque ${p.pl}${nom?` « ${esc(nom)} »`:''}</b><small>${num(e.g,1)} g · ${fmt(e.min)}${p.mat?` · ${esc(p.mat)}`:''}${p.nf>1?` · ${num(p.nf)} filaments${p.fils?'':', comptés sur une seule bobine : importez à nouveau ce G-code pour choisir chaque bobine'}`:''}</small></span></label>
+    ${p.fils&&S.spools.length?'':`<select data-ps="${p.pl}" aria-label="Bobine de la plaque ${p.pl}">${ob}</select>`}</div>${lignes(vue(f,p.pl),p.pl)}`}).join('')
+    +(f.plates.length<f.npl?`<p class="note">Il manque ${f.npl-f.plates.length} plaque${f.npl-f.plates.length>1?'s':''} sur ${f.npl} : importez leur G-code dans la Bibliothèque.</p>`:'');
+  if(el._h!==h)el.innerHTML=el._h=h;
+  for(const i of el.querySelectorAll('[data-pl]'))i.checked=pch.on.has(+i.dataset.pl);
+  for(const s of el.querySelectorAll('[data-ps]')){s.value=pch.sp[s.dataset.ps];s.disabled=!pch.on.has(+s.dataset.ps)}
+  for(const s of el.querySelectorAll('[data-fs]')){s.value=pch.fl[s.dataset.fs];s.disabled=!pch.on.has(parseInt(s.dataset.fs))}
+}
+$('#plq').addEventListener('input',e=>{const t=e.target;if(t.dataset.pl){if(t.checked)pch.on.add(+t.dataset.pl);else pch.on.delete(+t.dataset.pl)}else if(t.dataset.ps)pch.sp[t.dataset.ps]=t.value;else if(t.dataset.fs)pch.fl[t.dataset.fs]=t.value;update()});
+function choix(){ // ce qui va être imprimé : un fichier, ou les plaques cochées dans l'ordre
+  const f=by('files',$('#pf').value),s=by('spools',$('#ps').value);if(!f)return[];
+  if(!multi(f))return s?[groupe(f,s)]:[];
+  return f.plates.filter(p=>pch.on.has(p.pl)).map(p=>groupe(vue(f,p.pl),by('spools',pch.sp[p.pl]),p.pl)).filter(x=>x.s);
+}
+const manque=l=>[...besoins(l)].find(([s,g])=>s.g<g); // première bobine trop courte
+function garderBobines(l){ // pour les proposer à nouveau la prochaine fois
+  const x=l[0],f=x&&by('files',x.f.id);if(!f||!x.pl&&!x.fs)return;
+  const fi=(q,c)=>c.fs&&q.fils?{...q,fils:q.fils.map(y=>{const z=c.fs.find(w=>w.fi===y.fi);return z?{...y,spool:z.s.id}:y})}:q;
+  put('files',x.pl?{...f,plates:(f.plates||[]).map(p=>{const c=l.find(y=>y.pl===p.pl);return c?{...fi(p,c),spool:c.s.id}:p})}:fi(f,x));
+}
 const busy=p=>{const j=p.job;let m=j?Math.max(0,j.min-(Date.now()-j.start)/6e4):0;
-  for(const q of S.queue.filter(x=>x.p===p.id)){const f=by('files',q.f);if(f)m+=estimate(f,by('spools',q.spool),q.infill,q.walls).min}return m};
+  for(const q of S.queue.filter(x=>x.p===p.id)){const f=vueDe(q);if(f)m+=estimate(f,by('spools',q.spool),q.infill,q.walls).min}return m};
 function opts(sel,list,label){const keep=sel.value;sel.innerHTML=list.map(x=>`<option value="${esc(x.id)}">${esc(label(x))}</option>`).join('');if(list.some(x=>x.id===keep))sel.value=keep}
 function fillForm(){
   opts($('#pf'),[...S.files].sort((a,b)=>(b.added||0)-(a.added||0)),f=>f.name);
@@ -1319,48 +1795,60 @@ function fillForm(){
   opts($('#ps'),S.spools,s=>`${s.name} (${num(s.g)} g)`);
   update();
 }
+function drawDecs(f){const l=f?decoupages(f):[];$('#lpd').hidden=l.length<2&&!(l.length&&!aDec(f));if($('#lpd').hidden)return;
+  const h=(aDec(f)?'':'<option value="">Aucun : estimation depuis le modèle</option>')+l.map(d=>{const e=est(avecDec(f,d.did)),n=nomDec(d);return`<option value="${esc(d.did)}">${fmt(e.min)} · ${num(e.g,1)} g · ${esc(n)}${d.dat&&l.filter(x=>nomDec(x)===n).length>1?` (${dateFr(d.dat)})`:''}</option>`}).join(''),s=$('#pd');if(s._h!==h)s.innerHTML=s._h=h;s.value=aDec(f)?f.did||'d0':''}
+$('#pd').addEventListener('input',e=>{const f=by('files',$('#pf').value);if(f&&e.target.value&&canWrite()){put('files',choisirDec(f,e.target.value));drawAll()}else update()});
 function update(){
-  const f=by('files',$('#pf').value),s=by('spools',$('#ps').value),p=by('printers',$('#pp').value);
-  const miss=!S.files.length?'Importez d\'abord un modèle dans la Bibliothèque.':!S.printers.length?'Ajoutez votre imprimante sur le Tableau de bord.':!S.spools.length?'Ajoutez une bobine dans l\'onglet Filament.':'';
+  const f=by('files',$('#pf').value),p=by('printers',$('#pp').value);drawDecs(f);drawPlq(f);const l=choix(),s=l.length?l[0].s:null,mu=multi(f);
+  const miss=!S.files.length?'Importez d\'abord un modèle dans la Bibliothèque.':!S.printers.length?'Ajoutez votre imprimante sur le Tableau de bord.':!S.spools.length?'Ajoutez une bobine dans l\'onglet Filament.':mu&&!l.length?'Cochez au moins une plaque.':'';
   const bz=!miss&&p&&p.job;$('#go').disabled=$('#queue').disabled=!!miss;$('#go').hidden=!!bz;$('#queue').classList.toggle('pri',!!bz);
   $('#ghint').textContent=miss?'':bz?`${p.name} est occupée : ajoutez cette impression à la file, vous la suivrez ensuite depuis le tableau de bord.`:'PrintHub suit l\'impression et le filament, il ne démarre pas l\'imprimante : lancez-la depuis Elegoo Slicer ou sur son écran.';
+  const hz=!miss&&f&&hauteur(f);$('#hchk').hidden=!hz;$('#hchk').textContent=hz?'⚠ '+hz.txt:'';
+  drawCons(f,miss||!f||!p?[]:l,p);
   if(miss||!f||!s||!p){$('#est').innerHTML='';$('#chk').className='chk warn';$('#chk').textContent=miss;return false}
-  const e=estimate(f,s,+$('#pi').value,+$('#pw').value);
+  for(const x of l)calcul(x,+$('#pi').value,+$('#pw').value);
+  const fl=!mu&&l[0].fs,e=l[0].e,tot=k=>l.reduce((a,x)=>a+k(x),0),G=tot(x=>x.e.g),M=tot(x=>x.e.min),n=l.length;
+  $('#go').textContent=mu?`Suivre la plaque ${l[0].pl}`:'Suivre cette impression';$('#queue').textContent=mu?n>1?`Ajouter les ${n} plaques à la file`:`Ajouter la plaque ${l[0].pl} à la file`:'Ajouter à la file';
+  if(mu&&n>1&&!bz)$('#ghint').textContent=`La plaque ${l[0].pl} sera suivie tout de suite, ${n>2?'les autres passeront':'l\'autre passera'} en tête de la file. `+$('#ghint').textContent;
   $('#lin').hidden=$('#lwa').hidden=!!(f.len||(f.g&&!f.vol));
   const wait=busy(p);
-  $('#est').innerHTML=[['Durée',fmt(e.min),''],['Filament',num(e.g,1)+' g',`${e.how} · ${num(e.g/gPerM(s),2)} m`],['Coût estimé',eur(cost(e.g,e.min,s)),`dont filament ${eur(e.g*(s.eur||0)/(s.net||1000))}`],
-    ['Fin vers',clock(wait+e.min),wait?`après ${fmt(wait)} d'attente`:'si lancée maintenant']]
+  $('#est').innerHTML=[['Durée',fmt(M),mu&&n>1?`${n} plaques à la suite`:''],['Filament',num(G,1)+' g',mu?n===f.npl?e.how:`${n} plaque${n>1?'s':''} sur ${f.npl}`:`${e.how} · ${fl?`${fl.length} filaments`:`${num(e.g/gPerM(s),2)} m`}`],['Coût estimé',eur(tot(coutDe)),`dont filament ${eur(tot(x=>(x.fs||[x]).reduce((a,y)=>a+y.e.g*(y.s.eur||0)/(y.s.net||1000),0)))}`],
+    ['Fin vers',clock(wait+M),wait?`après ${fmt(wait)} d'attente`:mu&&n>1?'sans pause entre les plaques':'si lancée maintenant']]
     .map(([k,v,n])=>`<div><span>${k}</span><strong>${v}</strong>${n?`<em>${n}</em>`:''}</div>`).join('');
-  const ok=s.g>=e.g;
+  const court=manque(l),ok=!court;
   $('#chk').className='chk '+(ok?'ok':'warn');
-  $('#chk').textContent=ok?`✓ Filament suffisant : il restera ${num(s.g-e.g)} g sur ${s.name}`:`⚠ Il reste ${num(s.g)} g sur ${s.name} : choisissez une autre bobine`;
+  $('#chk').textContent=mu||fl?ok?`✓ Filament suffisant${fl?' sur chaque bobine':n>1?` pour les ${n} plaques`:''}`:`⚠ ${court[0].name} : il faut ${num(court[1])} g, il reste ${num(court[0].g)} g`:ok?`✓ Filament suffisant : il restera ${num(s.g-e.g)} g sur ${s.name}`:`⚠ Il reste ${num(s.g)} g sur ${s.name} : choisissez une autre bobine`;
   return ok;
 }
 ['#pf','#ps','#pp','#pi','#pw'].forEach(id=>$(id).addEventListener('input',update));
-function launch(p,f,sid,infill,walls,qid){
+function launch(p,f,sid,infill,walls,qid,suite=[],parts=null){ // suite : plaques suivantes, mises en tête de la file ; parts : bobine de chaque filament
   if(!canWrite())return false;
-  const s=by('spools',sid);if(!s){oops('Bobine introuvable');return false}
+  const s=by('spools',sid),nfs=parts&&parts.length?parts:null;if(!s||nfs&&!nfs.every(x=>by('spools',x.spool))){oops('Bobine introuvable');return false}
   if(p.job){oops(`${p.name} est occupée : terminez d'abord l'impression en cours`);return false}
-  const e=estimate(f,s,infill,walls);
-  if(s.g<e.g){oops(`Pas assez de filament sur ${s.name} : il reste ${num(s.g)} g, il en faut ${num(e.g,1)}`);return false}
+  const fs=nfs&&parFilament(f,Object.fromEntries(nfs.map(x=>[x.fi,x.spool])),S.spools),y=calcul({f,s,...(fs?{fs}:{})},infill,walls),e=y.e,bs=besoins([y]),c=manque([y]);
+  if(c){oops(`Pas assez de filament sur ${c[0].name} : il reste ${num(c[0].g)} g, il en faut ${num(c[1],1)}`);return false}
   withUndo(`Suivi démarré sur ${p.name}`,()=>{
   if(qid)del('queue',qid);
-  put('spools',{...s,g:s.g-e.g,since:(s.since||0)-e.g});
-  put('printers',{...p,spool:s.id,job:{f:f.id,name:f.name,g:e.g,min:e.min,spool:s.id,start:Date.now()-(p===liveP()&&active(liveM())&&sameFile(f,liveM().fichier)?(liveM().ecoule||0)*1e3:0)}})});
+  if(suite.length){garderBobines(suite);[...suite.map(x=>enFile(x,p.id,infill,walls)),...qSort(S.queue)].forEach((x,i)=>put('queue',{...x,rank:i+1}))}
+  for(const[b,g]of bs)put('spools',{...b,g:b.g-g,since:(b.since||0)-g});
+  put('printers',{...p,spool:s.id,job:{f:f.id,name:f.name,...(f.pl?{pl:f.pl}:{}),...(aDec(f)?{dec:f.did||'d0'}:{}),...(fs?{parts:partsF(fs)}:{}),g:e.g,min:e.min,spool:s.id,start:Date.now()-(p===liveP()&&active(liveM())&&sameFile(f,liveM().fichier)?(liveM().ecoule||0)*1e3:0)}})});
   show('tableau');return true;
 }
+const enFile=(x,p,infill,walls,i=0)=>({id:nid(),at:Date.now()+i,f:x.f.id,name:x.f.name,...(x.pl?{pl:x.pl}:{}),...(aDec(x.f)?{dec:x.f.did||'d0'}:{}),...(x.fs?{parts:partsF(x.fs)}:{}),p,spool:x.s.id,infill,walls});
+const focusBobine=()=>{const l=choix();for(const x of l)calcul(x,+$('#pi').value,+$('#pw').value);const c=manque(l),x=c&&l.find(y=>y.s===c[0]||(y.fs||[]).some(z=>z.s===c[0])),z=x&&x.fs&&x.fs.find(z=>z.s===c[0]);(z?$(`#plq [data-fs="${x.pl||0}-${z.fi}"]`):x&&x.pl?$(`#plq [data-ps="${x.pl}"]`):l.length?$('#ps'):$('#plq input')||$('#ps')).focus()};
 $('#go').addEventListener('click',()=>{
-  if(!update()){$('#ps').focus();return}
-  launch(by('printers',$('#pp').value),by('files',$('#pf').value),$('#ps').value,+$('#pi').value,+$('#pw').value);
+  if(!update()){focusBobine();return}
+  const[x,...suite]=choix();launch(by('printers',$('#pp').value),x.f,x.s.id,+$('#pi').value,+$('#pw').value,null,suite,x.fs?partsF(x.fs):null);
 });
 $('#queue').addEventListener('click',()=>{
-  if(!canWrite())return;if(!update()){$('#ps').focus();return}
-  const f=by('files',$('#pf').value);
-  withUndo('Ajoutée à la file d\'attente',()=>{put('queue',{id:nid(),at:Date.now(),f:f.id,name:f.name,p:$('#pp').value,spool:$('#ps').value,infill:+$('#pi').value,walls:+$('#pw').value})});
+  if(!canWrite())return;if(!update()){focusBobine();return}
+  const l=choix();
+  withUndo(l.length>1?`${l.length} plaques ajoutées à la file d'attente`:'Ajoutée à la file d\'attente',()=>{garderBobines(l);const rg=S.queue.some(x=>x.rank!=null)?Math.max(0,...S.queue.map(x=>x.rank??0)):null;
+    l.forEach((x,i)=>put('queue',{...enFile(x,$('#pp').value,+$('#pi').value,+$('#pw').value,i),...(rg==null?{}:{rank:rg+i+1})}))});
 });
 function drawQueue(){
   const q=qSort(S.queue);
-  $('#qlist').innerHTML=!q.length?'<div class="empty"><b>File vide</b>Préparez vos prochaines impressions avec « Ajouter à la file ».</div>':q.map((x,i)=>`<div class="he">${pic(by('files',x.f),x.name)}<div><b>${esc(x.name)}</b><small>${esc((by('printers',x.p)||{}).name||'?')} · ${esc((by('spools',x.spool)||{}).name||'?')} · ajoutée le ${dateFr(x.at)}</small></div>
+  $('#qlist').innerHTML=!q.length?'<div class="empty"><b>File vide</b>Préparez vos prochaines impressions avec « Ajouter à la file ».</div>':q.map((x,i)=>`<div class="he">${pic(vueDe(x)||by('files',x.f),x.name)}<div><b>${esc(x.name)}</b><small>${esc((by('printers',x.p)||{}).name||'?')} · ${esc(nomBobs(x)||'?')} · ajoutée le ${dateFr(x.at)}</small>${hauteur(by('files',x.f)||{})?'<small class="hzq">⚠ Hauteur à vérifier dans la Bibliothèque</small>':''}</div>
     <div class="r">${q.length>1?`<button class="x" data-up="${esc(x.id)}" aria-label="Monter ${esc(x.name)}"${i?'':' disabled'}>↑</button><button class="x" data-down="${esc(x.id)}" aria-label="Descendre ${esc(x.name)}"${i<q.length-1?'':' disabled'}>↓</button>`:''}<button class="x" data-delq="${esc(x.id)}" aria-label="Retirer de la file">×</button></div></div>`).join('');
 }
 $('#qlist').addEventListener('click',e=>{const v=e.target.closest('[data-up],[data-down]');if(!v||!canWrite())return;
@@ -1369,9 +1857,10 @@ $('#qlist').addEventListener('click',e=>{const v=e.target.closest('[data-up],[da
 $('#qlist').addEventListener('click',e=>{const b=e.target.closest('[data-delq]');if(b&&canWrite())withUndo('Retirée de la file d\'attente',()=>{del('queue',b.dataset.delq)})});
 
 /* ---------- Historique ---------- */
+const projNom=h=>(by('files',h.f)||{}).name||h.name.replace(/ · plaque \d+\/\d+$/,''); // nom du projet, sans la plaque
 function drawHistory(){
   const keep=$('#hf').value,seen=new Map();
-  for(const h of S.history)if(!seen.has(h.f))seen.set(h.f,h.name);
+  for(const h of S.history)if(!seen.has(h.f))seen.set(h.f,projNom(h));
   $('#hf').innerHTML='<option value="">Tous les modèles</option>'+[...seen].map(([id,n])=>`<option value="${esc(id)}">${esc(n)}</option>`).join('');
   $('#hf').value=seen.has(keep)?keep:'';
   const fv=$('#hf').value,rv=$('#hr').value;
@@ -1379,9 +1868,9 @@ function drawHistory(){
   const ok=list.filter(h=>h.ok).length,g=list.reduce((a,h)=>a+h.g,0),c=list.reduce((a,h)=>a+(h.cost||0),0);
   $('#hstats').innerHTML=[['Impressions',list.length],['Taux de réussite',list.length?Math.round(ok/list.length*100)+' %':'—'],['Filament utilisé',wtH(g)],['Coût total',eur(c)]]
     .map(([k,v])=>`<div><span>${k}</span><strong>${v}</strong></div>`).join('');
-  $('#hlist').innerHTML=list.length?list.slice(0,hMax).map(h=>`<div class="he">${pic(by('files',h.f),h.name)}<div><b>${esc(h.name)}</b>
+  $('#hlist').innerHTML=list.length?list.slice(0,hMax).map(h=>`<div class="he">${pic(vueDe(h)||by('files',h.f),h.name)}<div><b>${esc(h.name)}</b>
     <small>${esc(h.pname)} · ${dateFr(h.at)} · ${fmt(h.min)} · ${num(h.g,1)} g ${esc(h.sname)} · ${eur(h.cost||0)}</small>${h.why?`<small>Raison : ${esc(h.why)}</small>`:''}</div>
-    <div class="r"><span class="st ${h.ok?'done':'fail'}">${h.ok?'Réussie':`Échouée à ${h.pct} %`}</span>${by('files',h.f)?`<button class="ghost" data-re="${esc(h.f)}" data-s="${esc(h.spool)}" data-p="${esc(h.p)}">Réimprimer</button>`:''}<button class="x" data-delh="${esc(h.id)}" aria-label="Supprimer de l'historique">×</button></div></div>`).join('')
+    <div class="r"><span class="st ${h.ok?'done':'fail'}">${h.ok?'Réussie':`Échouée à ${h.pct} %`}</span>${by('files',h.f)?`<button class="ghost" data-re="${esc(h.f)}" data-pl="${+h.pl||''}" data-h="${esc(h.id)}" data-s="${esc(h.spool)}" data-p="${esc(h.p)}">Réimprimer</button>`:''}<button class="x" data-delh="${esc(h.id)}" aria-label="Supprimer de l'historique">×</button></div></div>`).join('')
     :`<div class="empty"><b>Aucune impression ${S.history.length?'pour ce filtre':'pour l\'instant'}</b>${S.history.length?'':'Elles apparaîtront ici quand vous indiquerez « Terminée » ou « Échouée » sur le tableau de bord.'}</div>`;
   if(list.length>hMax)$('#hlist').insertAdjacentHTML('beforeend',`<button class="ghost more" id="hmore">Afficher ${Math.min(15,list.length-hMax)} de plus (${list.length-hMax} restantes)</button>`);
 }
@@ -1389,7 +1878,7 @@ function drawHistory(){
 $('#hlist').addEventListener('click',e=>{
   if(e.target.id==='hmore'){hMax+=15;drawHistory();return}
   const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.re){show('impressions');$('#pf').value=b.dataset.re;if(by('spools',b.dataset.s))$('#ps').value=b.dataset.s;if(by('printers',b.dataset.p))$('#pp').value=b.dataset.p;update()}
+  if(b.dataset.re){const h=by('history',b.dataset.h)||{};let f=by('files',b.dataset.re);const v=avecDec(f,h.dec);if(v!==f&&canWrite()){put('files',f=v);drawAll()}const n=+b.dataset.pl;chPlaque(f,multi(f)&&vue(f,n)?n:0);if(multi(f)&&n)pch.sp[n]=b.dataset.s;for(const x of h.parts||[])if(by('spools',x.spool))pch.fl[`${n||0}-${x.fi}`]=x.spool;show('impressions');$('#pf').value=b.dataset.re;if(by('spools',b.dataset.s))$('#ps').value=b.dataset.s;if(by('printers',b.dataset.p))$('#pp').value=b.dataset.p;update()}
   if(b.dataset.delh&&canWrite()){if(!confirmX(b,b.dataset.delh,drawHistory))return;const id=b.dataset.delh;withUndo('Entrée supprimée de l\'historique',()=>{del('history',id)})}
 });
 
@@ -1398,7 +1887,7 @@ let sumText='';
 function drawSummary(){
   const mo=+$('#sper').value,n0=new Date(),from=new Date(n0.getFullYear(),n0.getMonth()-mo,1);from.setDate(Math.min(n0.getDate(),new Date(n0.getFullYear(),n0.getMonth()-mo+1,0).getDate()));
   const list=S.history.filter(h=>h.at>=from.getTime()),grp={};
-  for(const h of list){const o=grp[h.f]||(grp[h.f]={f:h.f,name:h.name,n:0,ok:0,g:0,min:0,c:0,last:0});
+  for(const h of list){const o=grp[h.f]||(grp[h.f]={f:h.f,name:projNom(h),n:0,ok:0,g:0,min:0,c:0,last:0});
     o.n++;o.ok+=h.ok?1:0;o.g+=h.g;o.min+=h.min;o.c+=h.cost||0;o.last=Math.max(o.last,h.at)}
   const rows=Object.values(grp).sort((a,b)=>b.n-a.n||b.g-a.g);
   const tot=rows.reduce((t,o)=>({n:t.n+o.n,ok:t.ok+o.ok,g:t.g+o.g,min:t.min+o.min,c:t.c+o.c}),{n:0,ok:0,g:0,min:0,c:0});
@@ -1462,7 +1951,7 @@ function drawOverview(){
   const mx=Math.max(1,...months.map(m=>m.g));
   $('#cols').innerHTML=months.map(m=>`<div class="${m.g?'':'z'}" title="${m.l} : ${num(m.g)} g"><b>${m.g?(m.g>=1000?kg(m.g):num(m.g)+' g'):''}</b><i style="height:${m.g/mx*74}%"></i><span>${m.l}</span></div>`).join('');
   const r=[...S.history].sort((a,b)=>b.at-a.at).slice(0,5);
-  $('#recent').innerHTML=r.length?r.map(h=>`<div>${pic(by('files',h.f),h.name)}<div><b>${esc(h.name)}</b><small>${dateFr(h.at)} · ${num(h.g,1)} g · ${eur(h.cost||0)}</small></div><span class="st ${h.ok?'done':'fail'}">${h.ok?'Réussie':`Échouée ${h.pct} %`}</span></div>`).join('')
+  $('#recent').innerHTML=r.length?r.map(h=>`<div>${pic(vueDe(h)||by('files',h.f),h.name)}<div><b>${esc(h.name)}</b><small>${dateFr(h.at)} · ${num(h.g,1)} g · ${eur(h.cost||0)}</small></div><span class="st ${h.ok?'done':'fail'}">${h.ok?'Réussie':`Échouée ${h.pct} %`}</span></div>`).join('')
     :`<div class="empty"><b>Aucune impression pour l'instant</b>Elles apparaîtront ici à la fin de chaque impression.</div>`;
 }
 $('#tableau').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)show(b.dataset.go)});
@@ -1483,7 +1972,7 @@ $('#guide').addEventListener('click',e=>{const b=e.target.closest('[data-step]')
   if(k==='copie'){bkReset();listBk();$('#set').showModal();openBk(bkList[0].nom);return}
   if(k==='file'){show('fichiers');window.scrollTo(0,0);$('#up').click();return}
   if(k==='spool')newSpool();else newPrinter()});
-function drawAll(){teinte();drawGuide();drawOverview();drawPrinters();drawFiles();fillForm();drawQueue();drawHistory();drawSpools()}
+function drawAll(){teinte();drawGuide();drawOverview();drawPrinters();drawFiles();fillForm();drawQueue();drawHistory();drawProfs();if($('#cmp').open)drawCmp();drawSpools()}
 let view='';
 document.querySelectorAll('nav button').forEach(b=>{const s=$('#'+b.dataset.v);b.id='t-'+s.id;b.setAttribute('aria-controls',s.id);s.setAttribute('role','tabpanel');s.setAttribute('aria-labelledby',b.id)});
 function show(v){
