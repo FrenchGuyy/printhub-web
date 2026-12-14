@@ -242,9 +242,13 @@ button.ghost.sm{min-height:32px;font-size:14px;padding:0 12px;margin-inline-star
 .plq .note{margin:2px 0 0}
 .plr .fln{display:flex;align-items:center;gap:11px;min-height:44px}.plr .fln>span{display:grid;gap:2px}.plr.sub{margin-inline-start:31px}
 
-#bas{margin-bottom:16px}#bas .al{margin:0}
+#gcf{display:grid;gap:14px}#gcf:empty{display:none}#bas{margin-bottom:16px}#bas .al{margin:0}
 .flm{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.flm h3{font-size:15px;margin:0 0 8px}.flm ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .flm li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 12px;align-items:center;padding:9px 10px 9px 14px;background:var(--well);border:1px solid var(--line);border-radius:12px}.flm b{font-weight:600;font-size:15px;overflow-wrap:anywhere}.flm small{display:block;font-size:14px;color:var(--mut);line-height:1.4}.flm .btns{margin:0}
+
+/* ---- Commandes de l'imprimante ---- */
+.cmd{display:grid;gap:8px;margin-top:14px}.cmd+.note,.card>.cst+.note{margin:12px 0 0}.cst{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}.cst>span{flex:0 0 100%;font-size:14px;font-weight:600;color:var(--mut)}
+.dep{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}.dep button{padding:0 8px}.cmdl{margin-top:16px}#machine button:disabled{cursor:not-allowed}
 
 /* ---- Comparaison et profils ---- */
 #cmp{width:min(1080px,calc(96 * var(--vw,1vw)))}#cmp .in{gap:14px}#cmp .in>label{max-width:420px}#cmp .note{padding:0;line-height:1.5}#cmp .note b{color:var(--ink)}
@@ -401,6 +405,7 @@ button.tag{border:0;font-family:inherit;min-height:28px;cursor:pointer}button.ta
   <div class="brand" data-logo role="img" aria-label="PrintHub"></div>
   <nav role="tablist" aria-label="Sections" aria-orientation="vertical">
     <button role="tab" data-v="tableau" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Tableau de bord</button>
+    <button role="tab" data-v="machine"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>Commandes</button>
     <button role="tab" data-v="fichiers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 7.5v9L12 21 4 16.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>Bibliothèque</button>
     <button role="tab" data-v="impressions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M7 9V5h10v4M9 9v4l3 3 3-3V9M5 20h14"/></svg>Impressions</button>
     <button role="tab" data-v="filament"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v5.5"/></svg>Filament</button>
@@ -478,12 +483,20 @@ document.querySelectorAll('[data-logo]').forEach(el=>el.innerHTML=PrintHubLogo({
       <p class="al hz" id="hchk" role="status" hidden></p>
       <div id="cons" role="status" hidden></div>
       <div class="btns">
+        <button class="act pri" type="button" id="env" hidden>Envoyer et imprimer</button>
         <button class="act pri" type="button" id="go">Suivre cette impression</button>
         <button class="act" type="button" id="queue">Ajouter à la file</button>
       </div>
       <p class="note" id="ghint" style="margin:12px 0 0"></p>
     </div>
     <div id="qwrap"><h2 class="sub">File d'attente</h2><div class="hl" id="qlist"></div></div>
+  </section>
+
+  <section id="machine" hidden>
+    <div class="top"><div><h2>Commander l'imprimante</h2><p>Chaque bouton agit tout de suite sur votre imprimante. Restez près d'elle quand elle chauffe ou bouge.</p></div></div>
+    <p class="note" id="cmds" role="status"></p>
+    <div id="cmdp"></div>
+    <div class="cmdl" id="cmdl"></div>
   </section>
 
   <section id="historique" hidden>
@@ -692,7 +705,7 @@ function put(c,row){ // écrit le document entier
 function del(c,id){S[c]=S[c].filter(x=>x.id!==id);if(local)return store(c);if(db)db.collection(c).doc(id).delete().catch(fail)}
 (async()=>{
   await null; // laisse le script se charger en entier avant le premier affichage
-  if(typeof claude==='undefined'&&!/(^|\.)(claude\.ai|claudeusercontent\.com)$/.test(location.hostname)&&openLocal()){drawAll();return}
+  if(typeof claude==='undefined'&&!/(^|\.)(claude\.ai|claudeusercontent\.com)$/.test(location.hostname)&&openLocal()){drawAll();if(RELAIS)trierG();return}
   const timer=setTimeout(()=>{if(!ready){sync('warn','Sauvegarde injoignable');banner('La sauvegarde ne répond pas encore : les données affichées peuvent être incomplètes. Les modifications sont bloquées jusqu\'au chargement.')}},10000);
   let d=null;try{if(typeof claude!=='undefined'&&claude.use)d=await claude.use('db')}catch(e){}
   if(!d){clearTimeout(timer);ready=true;sync('warn','Non sauvegardé');banner('Sauvegarde indisponible ici (page ouverte hors de Claude ou sans connexion) : vos changements seront perdus en rechargeant.');drawAll();return}
@@ -1172,6 +1185,23 @@ const autreCouleur=(x,s)=>!!x.col&&!!s.col&&ecart(x.col,s.col)>LOIN;
 const nomF=x=>[x.marque&&!flat(x.nom||'').includes(flat(x.marque))?x.marque:'',x.nom||x.type].filter(Boolean).join(' ');
 const neuve=x=>({name:nomF(x).slice(0,60),mat:Object.keys(MATS).find(k=>flat(k)===flat(x.nom||''))||Object.keys(MATS).find(k=>flat(k)===flat(x.type||''))||famDe(x.type||x.nom)||'',col:(x.couleur||'').toLowerCase()});
 
+/* ---------- Envoyer et imprimer : préparation ---------- */
+function filsG(t){ // numéros (à partir de 1) des filaments utilisés par un G-code
+  let m=t.match(/^; filament: ([\d, ]+)\s*$/m);if(m)return[...new Set(m[1].split(',').filter(x=>x.trim()).map(Number))].sort((a,b)=>a-b);
+  m=t.match(/^; filament used \[g\] = ([\d., ]+)\s*$/m);const n=m?m[1].split(',').flatMap((x,i)=>+x>0?[i+1]:[]):[];if(n.length)return n;
+  const s=new Set();for(const x of t.matchAll(/^T(\d{1,2})\s*$/gm))s.add(+x[1]+1);return s.size?[...s].sort((a,b)=>a-b):[1];
+}
+const placeDe=(s,ch)=>{const c=ch.find(c=>c.s===s);return c?cleF(c.x):''};
+const faceDe=p=>!p||!PLATEAUX[p]?'':/texturée/.test(PLATEAUX[p][0])?'A':'B';
+const cleG=x=>[x.gfile,x.len||'',x.g||'',x.min||''].join('|');
+
+/* ---------- Commandes de l'imprimante : ce qui est possible selon son état (le programme du Mac vérifie encore une fois) ---------- */
+function permis(nom,m){if(!m)return false;const on=!!m.impression&&!m.finie&&!m.arretee,libre=m.etat===1;
+  return!!({pause:on&&!m.pause,reprendre:on&&m.pause,arreter:on,vitesse:on,temperature:libre||on||m.etat===13,lumiere:true}[nom]??libre)}
+const bornes=(quoi,m)=>quoi==='buse'?[permis('arreter',m)?170:0,350]:quoi==='plateau'?[0,110]:[0,100];
+const RESULTAT={1:'Réussie',2:'Arrêtée',3:'Arrêtée',4:'En cours',5:'En pause'};
+const poids=o=>typeof o!=='number'?'':o>=1e6?`${num(o/1e6,1)} Mo`:`${num(Math.max(1,o/1e3))} ko`;
+
 /* ---------- Mode « Par objet » : la tête peut heurter les pièces déjà finies. Règle mesurée sur 22 essais dans Elegoo Slicer 1.5.3.5 (voir tests/) ---------- */
 function contour(p){ // enveloppe convexe, vue de dessus
   const l=[...p].sort((a,b)=>a[0]-b[0]||a[1]-b[1]),x=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),demi=q=>{const h=[];for(const c of q){while(h.length>1&&x(h[h.length-2],h[h.length-1],c)<=0)h.pop();h.push(c)}h.pop();return h};
@@ -1364,13 +1394,13 @@ function drawPrinters(){
       const der=S.history.filter(h=>h.p===p.id).reduce((a,h)=>!a||h.at>a.at?h:a,null);
       if(m||der)body+=`<div class="kv ${m?'lib':'k1'}">${m?cell('Buse',deg(m.buse))+cell('Plateau',deg(m.plateau)):''}${cell('Dernière impression',der?`${esc(der.name)} <small>${der.ok?'réussie':'échouée'} le ${new Date(der.at).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}</small>`:'Aucune')}</div>`;
       if(nx)body+=`<p class="nxt"><span>Avant de lancer : <b>videz le plateau</b>${nx.parts&&nx.parts.length?` et <b>vérifiez les bobines : ${esc(nx.parts.map(x=>`filament ${x.fi}, ${(by('spools',x.spool)||{}).name||'?'}`).join(' ; '))}</b>`:ns&&!(chargees(p)?estChargee(ns,chargees(p)):ns.id===p.spool)?` et <b>montez la bobine ${esc(ns.name)}</b>`:''}.</span></p>`;
-      btn=nx?`<button class="act pri" data-next="${esc(nx.id)}">Suivre cette impression</button>`:`<button class="${S.files.length&&S.spools.length?'act pri':'ghost'}" data-start="${esc(p.id)}">Nouvelle impression</button>`;
+      btn=nx?`${envPret(p)&&nf&&nf.gfile?`<button class="act pri" data-envq="${esc(nx.id)}">Envoyer et imprimer</button>`:''}<button class="${envPret(p)&&nf&&nf.gfile?'ghost':'act pri'}" data-next="${esc(nx.id)}">${envPret(p)&&nf&&nf.gfile?'Suivre seulement':'Suivre cette impression'}</button>`:`<button class="${S.files.length&&S.spools.length?'act pri':'ghost'}" data-start="${esc(p.id)}">Nouvelle impression</button>`;
     }
     if((j||out)&&q.length)body+=`<p class="nxt"><span>Ensuite : <b>${esc(q[0].name)}</b>${q[0].spool!==(j?j.spool:p.spool)&&by('spools',q[0].spool)?` avec ${esc(nomBobs(q[0]))}`:''} · ${q.length} en attente</span><button class="link" type="button" data-go="impressions">Voir la file</button></p>`;
     const prints=S.history.filter(h=>h.p===p.id),hrs=prints.reduce((a,h)=>a+h.min,0)/60;
     const mt=p.maint?`entretien le ${new Date(p.maint).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}`:'entretien non noté';
     return `<article class="card pr"><header><div><h2>${esc(p.name)}</h2><div class="spec">${spec}</div></div><span class="st ${st[0]}">${esc(st[1])}</span></header>
-    ${alertsOf(m)}${isL&&!m&&live!==null?`<p class="lk">${esc(live?live.message:'Le programme du Mac ne répond plus : relancez « Lancer PrintHub ».')}</p>`:''}${body}${isL?drawFils(p):''}
+    ${alertsOf(m)}${isL&&!m&&live!==null?`<p class="lk">${esc(live?live.message:'Le programme du Mac ne répond plus : relancez « Lancer PrintHub ».')}</p>`:''}${isL&&envoiOn()?`<p class="lk" role="status">${envoiOn().etat==='envoi'?`Envoi de ${esc(envoiOn().fichier)} à l'imprimante : ${num(envoiOn().pct)} %`:`Lancement de ${esc(envoiOn().fichier)}…`}</p><div class="bar"><b style="width:${+envoiOn().pct||0}%"></b></div>`:''}${body}${isL&&cmdOk()&&active(m)?`<div class="btns">${btnPause(m)}</div>`:''}${isL?drawFils(p):''}
     <div class="foot"><span class="ft">${prints.length} impression${prints.length>1?'s':''} · ${num(hrs)} h · ${mt}</span><span><button class="ghost sm" data-maint="${esc(p.id)}">Entretien fait</button> <button class="ghost sm" data-edit="${esc(p.id)}">Modifier</button></span>${btn}</div></article>`}).join(''));
 }
 function endJob(p,ok,pf,why){
@@ -1395,24 +1425,139 @@ $('#printers').addEventListener('click',e=>{
     if(multi(f))chPlaque(f,plaqueSur(f,m.fichier));show('impressions');$('#pf').value=f.id;$('#pp').value=b.dataset.track;update();window.scrollTo(0,0);toast(`Choisissez la bobine, puis cliquez sur « ${$('#go').textContent} »`)}
   if(b.dataset.next){const q=by('queue',b.dataset.next),f=q&&vueDe(q),p=q&&by('printers',q.p);if(!f||!p){oops('Fichier ou imprimante introuvable');return}
     launch(p,f,q.spool,q.infill,q.walls,q.id,[],q.parts)}
+  if(b.dataset.envq){const q=by('queue',b.dataset.envq),f=q&&vueDe(q),p=q&&by('printers',q.p);if(!f||!p){oops('Fichier ou imprimante introuvable');return}
+    const s=by('spools',q.spool),fs=q.parts&&q.parts.length&&parFilament(f,Object.fromEntries(q.parts.map(x=>[x.fi,x.spool])),S.spools),c=s&&manque([calcul({f,s,...(fs?{fs}:{})},q.infill,q.walls)]);
+    if(!s||c){oops(s?`Pas assez de filament sur ${c[0].name}`:'Bobine introuvable');return}
+    envoyer(p,f,bobsDe(s,q.parts),()=>noterLancee(p.id,f,q.spool,q.infill,q.walls,q.id,[],q.parts))}
   if(b.dataset.start){show('impressions');const p=by('printers',b.dataset.start),s=p&&bobinePosee(p);$('#pp').value=b.dataset.start;if(s)$('#ps').value=s.id;update()}
   if(b.dataset.maint&&canWrite()){const p=by('printers',b.dataset.maint);withUndo('Entretien noté',()=>{put('printers',{...p,maint:Date.now()})})}
 });
 let day=new Date().toDateString();
 setInterval(()=>{if(!$('#tableau').hidden)drawPrinters();const d=new Date().toDateString();if(d!==day){day=d;drawToday();drawOverview();drawBk()}},20000);
 
-/* ---------- État réel de l'imprimante, par le relais du Mac (dossier relais/), en lecture seule ---------- */
+/* ---------- État réel de l'imprimante, par le relais du Mac (dossier relais/) ---------- */
 function drawLive(d){ // carte à part seulement si on ne sait pas quelle imprimante de PrintHub est suivie
-  const f0=JSON.stringify(liveM()&&liveM().filaments||0);live=d||false;trackLive();drawPrinters();if(ready&&JSON.stringify(liveM()&&liveM().filaments||0)!==f0)update(); // les conseils dépendent des filaments chargés
+  const vu=()=>JSON.stringify([liveM()&&[liveM().filaments,liveM().etat],!!envoiOn()]),f0=vu();live=d||false;suivreEnvoi();trackLive();drawPrinters();drawMachine();if(ready&&vu()!==f0)update(); // les conseils et les boutons en dépendent
   if(liveP()||!ready){setHtml($('#live'),'');return}
   const m=liveM(),on=active(m),pct=on?Math.min(100,Math.max(0,+m.pct||0)):0;
-  setHtml($('#live'),`<article class="card pr" style="margin-bottom:16px"><header><div><h2>En direct</h2><div class="spec">${esc(m&&live.modele||'Imprimante')} · lecture seule</div></div><span class="st ${on?'run':'idle'}">${esc(m?m.libelle:'Non connectée')}</span></header>${alertsOf(m)}
+  setHtml($('#live'),`<article class="card pr" style="margin-bottom:16px"><header><div><h2>En direct</h2><div class="spec">${esc(m&&live.modele||'Imprimante')}</div></div><span class="st ${on?'run':'idle'}">${esc(m?m.libelle:'Non connectée')}</span></header>${alertsOf(m)}
     ${m?`${on?`<p class="lk">${esc(m.fichier||'Fichier sans nom')} · ${num(pct)} %</p><div class="bar"><b style="width:${pct}%"></b></div>`:''}<div class="kv k4">${cell('Buse',deg(m.buse))}${cell('Plateau',deg(m.plateau))}</div>`:`<p class="lk">${esc(live?live.message:'Le programme du Mac ne répond plus : relancez « Lancer PrintHub ».')}</p>`}
-    ${S.printers.length?'<p class="lk">Plusieurs imprimantes : indiquez laquelle est suivie en direct avec son bouton « Modifier ».</p>':''}</article>`);
+    ${cmdOk()&&on?`<div class="btns">${btnPause(m)}</div>`:''}${S.printers.length?'<p class="lk">Plusieurs imprimantes : indiquez laquelle est suivie en direct avec son bouton « Modifier ».</p>':''}</article>`);
 }
-if(RELAIS){const tick=async()=>{let d=null;try{const x=await fetch('/api/imprimante',{signal:AbortSignal.timeout(4000)});if(x.ok)d=await x.json()}catch(e){}drawLive(d);setTimeout(tick,3000)};tick();
+async function lireImp(){let d=null;try{const x=await fetch('/api/imprimante',{signal:AbortSignal.timeout(4000)});if(x.ok)d=await x.json()}catch(e){}drawLive(d)}
+if(RELAIS){const tick=async()=>{await lireImp();setTimeout(tick,3000)};tick();
   let busy=false;const look=async()=>{if(busy||document.hidden)return;busy=true;try{const x=await fetch('/api/telechargements');if(x.ok){dlList=(await x.json()).fichiers;if(!dlBusy)drawDl()}}catch(e){}busy=false};
   look();setInterval(look,5000);document.addEventListener('visibilitychange',look)}
+
+/* ---------- Envoyer et imprimer, par le programme du Mac ---------- */
+/* Les G-code importés sont gardés dans ce navigateur, pour pouvoir les envoyer ; jamais dans les sauvegardes */
+async function gcodes(mode,f){const db=await new Promise((ok,ko)=>{const r=indexedDB.open('printhub-gcodes',1);r.onupgradeneeded=()=>r.result.createObjectStore('g');r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)});
+  try{return await new Promise((ok,ko)=>{const t=db.transaction('g',mode),r=f(t.objectStore('g'));t.oncomplete=()=>ok(r&&r.result);t.onerror=t.onabort=()=>ko(t.error)})}finally{db.close()}}
+function garderG(x,txt){if(RELAIS)gcodes('readwrite',s=>s.put(new Blob([txt]),cleG(x))).catch(()=>{})} // en cas d'échec, le fichier sera demandé au lancement
+async function trierG(){if(!S.files.length)return;const ok=new Set(S.files.flatMap(f=>[f,...decoupages(f)]).flatMap(d=>[d,...(d.plates||[])]).map(cleG));
+  try{const l=await gcodes('readonly',s=>s.getAllKeys()),v=l.filter(k=>!ok.has(k));if(v.length)await gcodes('readwrite',s=>{v.forEach(k=>s.delete(k))})}catch(e){}}
+let monEnvoi=null; // envoi demandé depuis cette page : {id, fait}
+const envoiOn=()=>{const v=live&&live.envoi;return v&&(v.etat==='envoi'||v.etat==='lancement')?v:null};
+const peutEnv=p=>!!p&&RELAIS&&p===liveP()&&!!liveM()&&'envoi'in live; // l'ancien programme ne sait pas envoyer
+const envPret=p=>peutEnv(p)&&!p.job&&liveM().etat===1&&!envoiOn()&&!monEnvoi;
+async function envoyer(p,f,bob,fait){ // bob(n) : bobine choisie pour le filament n ; fait : à noter dans PrintHub une fois l'impression lancée
+  if(!canWrite())return;if(!envPret(p)){oops('L\'imprimante n\'est pas libre ou pas connectée');return}
+  let g=null,nums=[];try{g=await gcodes('readonly',s=>s.get(cleG(f)))||null}catch(e){}
+  const l=filsDe(p),champs=t=>{nums=filsG(t);const ch=chargees(p)||[];
+      return l.length?nums.map(n=>{const s=bob(n),v=placeDe(s,ch);return`<label class="w">${nums.length>1?`Filament ${n}`:'Filament'}${s?` : ${esc(s.name)}`:''}<select name="f${n}" required><option value="">Choisir l'emplacement…</option>${l.map(x=>`<option value="${esc(cleF(x))}"${cleF(x)===v?' selected':''}>${esc(placeF(x,p))} : ${esc(nomF(x))}</option>`).join('')}</select></label>`}).join('')
+        :`<p class="note">L'imprimante n'a pas donné la liste de ses filaments : vérifiez vous-même que ${esc((bob(nums[0])||{}).name||'la bonne bobine')} est en place.</p>`};
+  const t0=g?await g.text():'',face=faceDe(p.plat);if(!envPret(p))return;
+  edit({title:'Envoyer et imprimer',ok:'Lancer l\'impression',html:`<p class="note"><b>${esc(f.name)}</b> · ${fmt(f.min||0)} · ${num(f.g||0,1)} g, sur ${esc(p.name)}</p>
+    ${g?'':`<label class="w">Fichier G-code (${esc(f.gfile)})<input type="file" name="gc" accept=".gcode" required></label><p class="note" id="gcn">PrintHub ne l'a pas gardé : choisissez-le une fois.</p>`}
+    <div class="w" id="gcf">${g?champs(t0):''}</div>
+    <label class="w">Face du plateau vers le haut<select name="face" required><option value="">Choisir…</option><option value="A"${face==='A'?' selected':''}>Face A, texturée</option><option value="B"${face==='B'?' selected':''}>Face B, lisse</option></select></label>
+    <label class="ck"><input type="checkbox" name="niv" checked>Niveler le plateau avant d'imprimer</label>
+    <label class="ck"><input type="checkbox" name="vide" required>Le plateau est vide, propre et bien posé</label>
+    <p class="note">L'imprimante va chauffer et bouger toute seule. Pour l'arrêter : « Arrêter l'impression », ou son écran.</p>`,
+    save:d=>{if(!g)return['gc','Choisissez le bon fichier G-code'];if(!envPret(p)){oops('L\'imprimante n\'est plus libre');return}
+      const places={};if(l.length)for(const n of nums){const x=filsDe(p).find(x=>cleF(x)===d.get('f'+n));if(!x)return['f'+n,'Choisissez l\'emplacement'];places[n]=x.ids}
+      const moi=monEnvoi={id:null,fait};drawPrinters();
+      fetch('/api/impression',{method:'POST',headers:{'Content-Type':'application/octet-stream','X-PrintHub':encodeURIComponent(JSON.stringify({nom:f.gfile,plateau:d.get('face'),niveler:!!d.get('niv'),places}))},body:g})
+        .then(async x=>{const o=await x.json().catch(()=>({}));if(!x.ok)throw Error(o.erreur||'L\'envoi a échoué. Rien n\'a été lancé.');moi.id=o.id;toast('Envoi à l\'imprimante')})
+        .catch(e=>{monEnvoi=null;oops(e instanceof TypeError?'Le programme du Mac ne répond pas. Regardez l\'écran de l\'imprimante avant de recommencer.':e.message);drawAll()})}});
+  const i=$('#edb [name=gc]');if(i)i.addEventListener('change',async()=>{g=null;const x=i.files[0];if(!x)return;const t=await x.text(),r=parseGcode(t);
+    if(cleG({...r,gfile:''})!==cleG({...f,gfile:''})){$('#gcf').innerHTML='';$('#gcn').textContent='Ce fichier ne correspond pas : la durée ou le poids sont différents. Réimportez-le dans la Bibliothèque s\'il a changé.';return}
+    g=x;$('#gcn').textContent='C\'est le bon fichier.';$('#gcf').innerHTML=champs(t);garderG(f,t)});
+}
+function suivreEnvoi(){ // appelé à chaque nouvelle de l'imprimante
+  const v=live&&live.envoi,m=monEnvoi;if(!m||!m.id||!live||envoiOn())return;monEnvoi=null;
+  if(!v||v.id!==m.id)oops('Le programme du Mac a été relancé pendant l\'envoi. Regardez l\'écran de l\'imprimante avant de recommencer.');
+  else if(v.etat==='lance')m.fait();else oops(v.message);
+}
+function noterLancee(id,...a){const p=by('printers',id);if(!p||!launch(p,...a))return;const q=by('printers',id),m=liveM();
+  if(q&&q.job&&active(m)){put('printers',{...q,job:{...q.job,live:true,task:m.tache||'',pct:+m.pct||0}});drawPrinters()}}
+const bobsDe=(s,parts)=>n=>{const x=(parts||[]).find(x=>x.fi===n);return x?by('spools',x.spool):s};
+
+/* ---------- Commandes : un clic, un ordre, jamais renvoyé tout seul ---------- */
+const cmdOk=()=>!!liveM()&&'ventilos'in liveM(); // l'ancien programme ne sait pas commander
+const enCmd=new Set(),VITESSES=['Silencieuse','Équilibrée','Sport','Maximale'],VENTS={modele:'Ventilateur de la pièce',auxiliaire:'Ventilateur auxiliaire',caisson:'Ventilateur du caisson'};
+let pasMm=10,listeI=null; // distance d'un déplacement ; liste lue dans l'imprimante
+const bloque=nom=>!permis(nom,liveM())||enCmd.has(nom)||(enCmd.size&&nom!=='arreter'&&nom!=='pause')?' disabled':'';
+async function commander(c,dit){ // rend la réponse, ou null si la commande n'a pas été faite
+  if(enCmd.has(c.nom))return null;enCmd.add(c.nom);drawMachine();drawPrinters();
+  try{const x=await fetch('/api/commande',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(c)}),o=await x.json().catch(()=>({}));
+    if(!x.ok)throw Error(o.erreur||'La commande n\'a pas été faite.');if(dit)toast(dit);setTimeout(lireImp,1600);return o}
+  catch(e){oops(e instanceof TypeError?'Le programme du Mac ne répond pas. Regardez l\'écran de l\'imprimante.':e.message);return null}
+  finally{enCmd.delete(c.nom);drawMachine();drawPrinters()}
+}
+const btnPause=m=>`${m.pause?`<button type="button" class="act pri" data-c="reprendre"${bloque('reprendre')}>Reprendre</button>`:`<button type="button" class="act" data-c="pause"${bloque('pause')}>Mettre en pause</button>`}<button type="button" class="ghost" data-c="arreter"${bloque('arreter')}>Arrêter l'impression…</button>`;
+function drawMachine(){
+  if(!RELAIS||$('#machine').hidden)return;const m=liveM(),el=$('#cmdp'),p=liveP();
+  setHtml($('#cmds'),enCmd.size?'Commande envoyée, réponse de l\'imprimante en attente…':'');
+  if(!cmdOk()){setHtml(el,`<div class="empty"><b>${m?'Programme du Mac à relancer':'Imprimante non connectée'}</b>${esc(m?'Quittez PrintHub (Cmd + Q), puis ouvrez-le de nouveau pour avoir les commandes.':live?live.message:'Le programme du Mac ne répond pas. Ouvrez PrintHub depuis le bureau.')}</div>`);setHtml($('#cmdl'),'');return}
+  const on=active(m),ligne=(t,v,b)=>`<div class="pfr"><span><b>${t}</b><small>${v}</small></span><span class="btns">${b}</span></div>`,regl=(q,t)=>`<button type="button" class="ghost sm" data-regl="${q}"${bloque('temperature')} aria-label="Régler : ${t}">Régler…</button>`;
+  const chaud=(q,t,a)=>ligne(t,a&&a[0]!=null?`${num(a[0])} °C · ${a[1]?`réglage ${num(a[1])} °C`:'chauffe arrêtée'}`:'Température inconnue',regl(q,t)+(a&&a[1]&&!on?`<button type="button" class="ghost sm" data-off="${q}"${bloque('temperature')} aria-label="Éteindre : ${t}">Éteindre</button>`:''));
+  const absents=[!('auxiliaire'in m.ventilos)&&'ventilateur auxiliaire',!('caisson'in m.ventilos)&&'ventilateur du caisson',m.lumiere==null&&'éclairage'].filter(Boolean);
+  const l=Array.isArray(m.filaments)?m.filaments.filter(x=>!x.vide):[],pose=l.some(x=>x.actif),pret=!permis('deplacer',m);
+  const dep=(a,s,t)=>`<button type="button" class="ghost" data-dep="${a}" data-sens="${s}"${bloque('deplacer')||(m.origine.includes(a)?'':' disabled')}>${t}</button>`;
+  const non=on?'Pas possible pendant une impression.':`Possible seulement quand l'imprimante est libre (${esc(m.libelle)}).`;
+  setHtml(el,`<div class="grid">
+    <article class="card"><header class="undr" style="margin:0"><h2>${esc(p?p.name:live.modele||'Imprimante')}</h2><span class="st ${on?m.pause?'idle':'run':m.etat===14?'fail':'idle'}">${esc(m.libelle)}</span></header>${alertsOf(m)}
+      ${on?`<p class="lk">${esc(m.fichier||'Fichier sans nom')} · ${num(m.pct||0)} %${m.reste!=null?` · reste ${fmt(m.reste/60)}`:''}</p><div class="bar"><b style="width:${Math.min(100,Math.max(0,+m.pct||0))}%"></b></div><div class="btns">${btnPause(m)}</div>`:'<p class="lk">Aucune impression en cours. Pause et arrêt apparaîtront ici.</p>'}
+      <div class="cst"><span id="vits">Vitesse d'impression</span><div class="cst" style="margin:0" role="group" aria-labelledby="vits">${VITESSES.map((v,i)=>`<button type="button" class="chip" data-vit="${i}" aria-pressed="${on&&m.vitesse===i}"${bloque('vitesse')}>${v}</button>`).join('')}</div></div>${on?'':'<p class="note">La vitesse se règle pendant une impression.</p>'}</article>
+    <article class="card"><h2>Températures et ventilation</h2><div class="cmd">${chaud('buse','Buse',m.buse)}${chaud('plateau','Plateau',m.plateau)}
+      ${Object.entries(m.ventilos).map(([k,v])=>ligne(VENTS[k],v==null?'Vitesse inconnue':v?`${num(v)} %`:'Arrêté',regl(k,VENTS[k]))).join('')}
+      ${m.lumiere==null?'':ligne('Éclairage',m.lumiere?'Allumé':'Éteint',`<button type="button" class="ghost sm" data-lum="${m.lumiere?0:1}"${bloque('lumiere')}>${m.lumiere?'Éteindre':'Allumer'}</button>`)}</div>
+      ${absents.length?`<p class="note">Pas sur votre imprimante : ${absents.join(', ')}.</p>`:''}</article>
+    <article class="card"><h2>Déplacements</h2>
+      <div class="cst"><span id="pasl">Distance</span><div class="cst" style="margin:0" role="group" aria-labelledby="pasl">${[.1,1,10,30].map(d=>`<button type="button" class="chip" data-pas="${d}" aria-pressed="${d===pasMm}">${String(d).replace('.',',')} mm</button>`).join('')}</div></div>
+      <div class="dep">${dep('x',-1,'← Gauche')}${dep('x',1,'Droite →')}${dep('y',1,'↑ Fond')}${dep('y',-1,'↓ Avant')}</div>
+      <div class="dep" style="margin-top:8px;grid-template-columns:repeat(2,minmax(0,1fr))">${dep('z',-1,'Rapprocher le plateau')}${dep('z',1,'Éloigner le plateau')}</div>
+      <div class="btns"><button type="button" class="act" data-c="origine"${bloque('origine')}>Retour à l'origine…</button></div>
+      <p class="note">${pret?non:m.origine.length<3?'Faites d\'abord le retour à l\'origine : l\'imprimante doit connaître sa position.':m.position?`Position : X ${num(m.position[0],1)} · Y ${num(m.position[1],1)} · Z ${num(m.position[2],1)} mm`:'Position inconnue.'}</p></article>
+    <article class="card"><h2>Filament</h2>${l.length?`<div class="cmd">${l.map(x=>{const t=`${l.some(y=>y.boite!==l[0].boite)?`Boîtier ${num(x.boite)}, emplacement`:'Emplacement'} ${num(x.place)}`,k=esc(x.ids.join('-')),b=(n,v)=>`<button type="button" class="ghost sm" data-fil="${n}" data-ids="${k}"${bloque(n)} aria-label="${v}, ${t}">${v}…</button>`;
+        return ligne(`${t} : ${esc(nomF(x))}`,x.actif?'En place dans la buse':'Dans le boîtier',(x.actif?'':b('charger','Charger'))+(x.actif||!pose?b('decharger','Décharger'):''))}).join('')}</div>`:'<p class="lk">L\'imprimante n\'annonce aucun filament.</p>'}${pret?`<p class="note">${non}</p>`:''}</article></div>`);
+  const L=listeI,vide=t=>`<div class="empty"><b>${t}</b></div>`,d=x=>x?dateFr(x*1e3):'';
+  setHtml($('#cmdl'),`<article class="card"><header class="undr" style="margin:0"><h2>Dans l'imprimante</h2><div class="btns" style="margin:0"><button type="button" class="ghost" data-liste="fichiers"${enCmd.size?' disabled':''}>${L&&L.fichiers?'Actualiser les fichiers':'Voir les fichiers'}</button><button type="button" class="ghost" data-liste="historique"${enCmd.size?' disabled':''}>${L&&L.impressions?'Actualiser l\'historique':'Voir l\'historique'}</button></div></header>
+    ${!L?'<p class="lk">Les fichiers et l\'historique gardés par l\'imprimante elle-même, à part de ceux de PrintHub.</p>':L.fichiers?L.fichiers.length?`<div class="cmd">${L.fichiers.map(x=>ligne(esc(x.nom),[x.duree?fmt(x.duree/60):'',x.g?`${num(x.g,1)} g`:'',x.couches?`${num(x.couches)} couches`:'',poids(x.taille),d(x.date)].filter(Boolean).join(' · ')||'Aucun détail','')).join('')}</div>${L.total>L.fichiers.length?`<p class="note">${num(L.fichiers.length)} fichiers affichés sur ${num(L.total)}.</p>`:''}`:vide('Aucun fichier dans l\'imprimante')
+      :L.impressions.length?`<div class="cmd">${L.impressions.map(x=>ligne(esc(x.nom),[d(x.debut),x.fin>x.debut?fmt((x.fin-x.debut)/60):''].filter(Boolean).join(' · ')||'Date inconnue',`<span class="st ${x.statut===1?'done':x.statut===2||x.statut===3?'fail':'idle'}">${RESULTAT[x.statut]||'Résultat inconnu'}</span>`)).join('')}</div>`:vide('Aucune impression dans l\'historique')}</article>`);
+}
+function demArret(){const m=liveM();if(!permis('arreter',m))return;
+  edit({title:'Arrêter l\'impression',ok:'Arrêter l\'impression',html:`<p class="w al" style="margin:0">${esc(m.fichier||'L\'impression')} en est à ${num(m.pct||0)} %. Une fois arrêtée, elle ne peut pas reprendre.</p><p class="note">Pour la continuer plus tard, choisissez plutôt « Mettre en pause ».</p>`,save:()=>{commander({nom:'arreter'},'Arrêt demandé à l\'imprimante')}})}
+function regler(q){const m=liveM();if(!m)return;const ch=q==='buse'||q==='plateau',[a,b]=bornes(q,m),v=ch?(m[q]||[])[1]:m.ventilos[q],u=ch?'°C':'%',t=ch?q==='buse'?'Température de la buse':'Température du plateau':VENTS[q];
+  edit({title:t,ok:'Régler',html:`<label class="w">De ${a} à ${b} ${u}<input type="number" name="v" required min="${a}" max="${b}" step="1" inputmode="numeric" value="${v||(a||'')}"></label>
+    <p class="note">${ch?permis('arreter',m)?'Ce réglage change l\'impression en cours. Le G-code peut le modifier ensuite.':`${q==='buse'?'La buse':'Le plateau'} reste chaud${q==='buse'?'e':''} tant que vous ne l'éteignez pas.`:'0 % arrête le ventilateur. Pendant une impression, le G-code peut le modifier ensuite.'}</p>`,
+    save:d=>{const n=+d.get('v');if(d.get('v')===''||!Number.isInteger(n)||n<a||n>b)return['v',`De ${a} à ${b} ${u}`];commander(ch?{nom:'temperature',cible:q,valeur:n}:{nom:'ventilateur',lequel:q,valeur:n},`${t} : ${n} ${u}`)}})}
+function clicCmd(e){const b=e.target.closest('button');if(!b||b.disabled)return;const x=b.dataset;
+  if(x.c==='pause')commander({nom:'pause'},'Pause demandée à l\'imprimante');
+  if(x.c==='reprendre')commander({nom:'reprendre'},'Reprise demandée à l\'imprimante');
+  if(x.c==='arreter')demArret();
+  if(x.c==='origine')edit({title:'Retour à l\'origine',ok:'Lancer le retour',html:'<p class="note">La tête et le plateau vont bouger jusqu\'à leur point de départ. Une pièce restée sur le plateau serait heurtée.</p><label class="ck"><input type="checkbox" name="vide" required>Le plateau est vide et rien ne gêne la tête</label>',save:()=>{commander({nom:'origine',axes:'xyz'},'Retour à l\'origine fait')}});
+  if(x.vit)commander({nom:'vitesse',mode:+x.vit},`Vitesse : ${VITESSES[+x.vit]}`);
+  if(x.regl)regler(x.regl);
+  if(x.off)commander({nom:'temperature',cible:x.off,valeur:0},x.off==='buse'?'Buse éteinte':'Plateau éteint');
+  if(x.lum)commander({nom:'lumiere',allumee:x.lum==='1'},x.lum==='1'?'Éclairage allumé':'Éclairage éteint');
+  if(x.pas){pasMm=+x.pas;drawMachine()}
+  if(x.dep)commander({nom:'deplacer',axe:x.dep,distance:+x.sens*pasMm});
+  if(x.fil){const ch=x.fil==='charger',ids=x.ids.split('-').map(Number);edit({title:ch?'Charger ce filament':'Décharger ce filament',ok:ch?'Charger':'Décharger',html:`<p class="note">L'imprimante va chauffer la buse et bouger toute seule. Cela peut durer quelques minutes : restez à côté.</p><label class="ck"><input type="checkbox" name="vide" required>Le plateau est vide et rien ne gêne la tête</label>`,save:()=>{commander({nom:x.fil,ids},ch?'Filament chargé':'Filament déchargé')}})}
+  if(x.liste)commander({nom:x.liste}).then(r=>{if(r){listeI=r;drawMachine()}});
+}
+for(const id of['#machine','#printers','#live'])$(id).addEventListener('click',clicCmd);
 
 /* ---------- Bibliothèque ---------- */
 const statsOf=id=>{const h=S.history.filter(x=>x.f===id).sort((a,b)=>b.at-a.at);return{n:h.length,ok:h.filter(x=>x.ok).length,last:h[0]}};
@@ -1618,7 +1763,7 @@ async function addFile(file,pl,pcs){ // pl et pcs : numéro de plaque et pièces
       const row=ajouterDec(avant,{len:g.len||null,g:g.g||null,min:g.min||null,L:g.L||avant.L||null,gz:g.z||null,gfile:file.name,cfg:g.cfg,nf:g.nf||null,fils:g.fils,chg:g.chg}),nd=decoupages(row).length;
       if(pcs&&pcs.length)row.pcs=pcs;
       if(!row.img&&img)row.img=img;
-      put('files',row);
+      put('files',row);garderG({gfile:file.name,len:g.len,g:g.g,min:g.min},txt);
       toast(nd>1&&nd>decoupages(avant).length?`Nouveau découpage de ${row.name} utilisé, l'ancien est gardé : voir « Comparer »`:mdl?`G-code associé à ${mdl.name} : poids exact`:`G-code importé : ${g.g?num(g.g,1)+' g':num(g.len/1000,2)+' m de fil'}`);
       if(hauteur(row))oops(`${row.name} : ${hauteur(row).txt}`);
       return true;
@@ -1643,7 +1788,7 @@ async function addFile(file,pl,pcs){ // pl et pcs : numéro de plaque et pièces
 async function addPlaques(proj,l,z){ // z : export .gcode.3mf ; il ne remplace toutes les plaques que s'il les contient toutes
   const ps=[];for(const x of l){const g=parseGcode(x.txt);if(!g.len&&!g.g){oops(`Aucun poids trouvé pour la plaque ${x.pl} de ${proj}`);continue}
     let img=null;try{const u=x.img?URL.createObjectURL(x.img):g.img;if(u)img=await imgSmall(u);if(x.img)URL.revokeObjectURL(u)}catch(e){}
-    ps.push({pl:x.pl,len:g.len||null,g:g.g||null,min:g.min||null,L:g.L||null,gz:g.z||null,gfile:x.gfile,nf:g.nf||1,cfg:g.cfg,...(g.fils?{fils:g.fils}:{}),...(g.chg?{chg:g.chg}:{}),...(g.col?{col:g.col}:{}),...(g.mat?{mat:g.mat}:{}),...(img?{img}:{})})}
+    ps.push({pl:x.pl,len:g.len||null,g:g.g||null,min:g.min||null,L:g.L||null,gz:g.z||null,gfile:x.gfile,nf:g.nf||1,cfg:g.cfg,...(g.fils?{fils:g.fils}:{}),...(g.chg?{chg:g.chg}:{}),...(g.col?{col:g.col}:{}),...(g.mat?{mat:g.mat}:{}),...(img?{img}:{})});garderG(ps[ps.length-1],x.txt)}
   if(!ps.length)return false;
   const old=projetDe(proj)||(z&&modelFor(proj+'.gcode')),tout=!!z&&l.length>=z.npl,av=old||{id:nid(),name:proj+'.gcode',ver:1,tags:[],added:Date.now()};
   const row=tout||!av.plates?ajouterDec(av,poser({plates:av.plates,npl:tout?0:av.npl},ps,tout)):poser(av,ps,false),garde=decoupages(av).length&&decoupages(row).length>decoupages(av).length;
@@ -1852,13 +1997,14 @@ function update(){
   const f=by('files',$('#pf').value),p=by('printers',$('#pp').value);drawDecs(f);drawPlq(f);const l=choix(),s=l.length?l[0].s:null,mu=multi(f);
   const miss=!S.files.length?'Importez d\'abord un modèle dans la Bibliothèque.':!S.printers.length?'Ajoutez votre imprimante sur le Tableau de bord.':!S.spools.length?'Ajoutez une bobine dans l\'onglet Filament.':mu&&!l.length?'Cochez au moins une plaque.':'';
   const bz=!miss&&p&&p.job;$('#go').disabled=$('#queue').disabled=!!miss;$('#go').hidden=!!bz;$('#queue').classList.toggle('pri',!!bz);
-  $('#ghint').textContent=miss?'':bz?`${p.name} est occupée : ajoutez cette impression à la file, vous la suivrez ensuite depuis le tableau de bord.`:'PrintHub suit l\'impression et le filament, il ne démarre pas l\'imprimante : lancez-la depuis Elegoo Slicer ou sur son écran.';
+  const ev=!miss&&!bz&&peutEnv(p)&&l.length&&!!l[0].f.gfile;$('#env').hidden=!ev;$('#go').classList.toggle('pri',!ev);$('#env').disabled=!ev||!envPret(p);
+  $('#ghint').textContent=miss?'':bz?`${p.name} est occupée : ajoutez cette impression à la file, vous la suivrez ensuite depuis le tableau de bord.`:ev?`« Envoyer et imprimer » démarre vraiment l'imprimante, après votre confirmation${envPret(p)?'':' : elle n\'est pas libre pour l\'instant'}. « Suivre » note seulement une impression lancée ailleurs.`:'PrintHub suit l\'impression et le filament, il ne démarre pas l\'imprimante : lancez-la depuis Elegoo Slicer ou sur son écran.';
   const hz=!miss&&f&&hauteur(f);$('#hchk').hidden=!hz;$('#hchk').textContent=hz?'⚠ '+hz.txt:'';
   if(!miss)for(const x of l)calcul(x,+$('#pi').value,+$('#pw').value);
   drawCons(f,miss||!f||!p?[]:l,p);
   if(miss||!f||!s||!p){$('#est').innerHTML='';$('#chk').className='chk warn';$('#chk').textContent=miss;return false}
   const fl=!mu&&l[0].fs,e=l[0].e,tot=k=>l.reduce((a,x)=>a+k(x),0),G=tot(x=>x.e.g),M=tot(x=>x.e.min),n=l.length;
-  $('#go').textContent=mu?`Suivre la plaque ${l[0].pl}`:'Suivre cette impression';$('#queue').textContent=mu?n>1?`Ajouter les ${n} plaques à la file`:`Ajouter la plaque ${l[0].pl} à la file`:'Ajouter à la file';
+  $('#env').textContent=mu?`Envoyer et imprimer la plaque ${l[0].pl}`:'Envoyer et imprimer';$('#go').textContent=mu?`Suivre la plaque ${l[0].pl}`:'Suivre cette impression';$('#queue').textContent=mu?n>1?`Ajouter les ${n} plaques à la file`:`Ajouter la plaque ${l[0].pl} à la file`:'Ajouter à la file';
   if(mu&&n>1&&!bz)$('#ghint').textContent=`La plaque ${l[0].pl} sera suivie tout de suite, ${n>2?'les autres passeront':'l\'autre passera'} en tête de la file. `+$('#ghint').textContent;
   $('#lin').hidden=$('#lwa').hidden=!!(f.len||(f.g&&!f.vol));
   const wait=busy(p);
@@ -1889,6 +2035,11 @@ const focusBobine=()=>{const l=choix();for(const x of l)calcul(x,+$('#pi').value
 $('#go').addEventListener('click',()=>{
   if(!update()){focusBobine();return}
   const[x,...suite]=choix();launch(by('printers',$('#pp').value),x.f,x.s.id,+$('#pi').value,+$('#pw').value,null,suite,x.fs?partsF(x.fs):null);
+});
+$('#env').addEventListener('click',()=>{
+  if(!update()){focusBobine();return}
+  const[x,...suite]=choix(),p=by('printers',$('#pp').value),parts=x.fs?partsF(x.fs):null,a=[x.f,x.s.id,+$('#pi').value,+$('#pw').value,null,suite,parts];
+  envoyer(p,x.f,bobsDe(x.s,parts),()=>noterLancee(p.id,...a));
 });
 $('#queue').addEventListener('click',()=>{
   if(!canWrite())return;if(!update()){focusBobine();return}
@@ -2026,13 +2177,14 @@ $('#guide').addEventListener('click',e=>{const b=e.target.closest('[data-step]')
   if(k==='spool')newSpool();else newPrinter()});
 function drawAll(){teinte();drawGuide();drawOverview();drawPrinters();drawFiles();fillForm();drawQueue();drawHistory();drawProfs();if($('#cmp').open)drawCmp();drawSpools()}
 let view='';
+if(!RELAIS)$('nav [data-v=machine]').remove(); // sur le site, rien ne peut atteindre l'imprimante
 document.querySelectorAll('nav button').forEach(b=>{const s=$('#'+b.dataset.v);b.id='t-'+s.id;b.setAttribute('aria-controls',s.id);s.setAttribute('role','tabpanel');s.setAttribute('aria-labelledby',b.id)});
 function show(v){
   document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==v);
   document.querySelectorAll('nav button').forEach(b=>{const on=b.dataset.v===v;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
   if(v!==view){view=v;window.scrollTo(0,0)}
   $('#vt').textContent=document.querySelector(`nav button[data-v="${v}"]`).textContent.trim();
-  if(v==='tableau')drawPrinters();
+  if(v==='tableau')drawPrinters();if(v==='machine')drawMachine();
   try{localStorage.setItem('ph-view',v)}catch(e){}
 }
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});
