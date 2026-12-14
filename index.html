@@ -249,6 +249,7 @@ button.ghost.sm{min-height:32px;font-size:14px;padding:0 12px;margin-inline-star
 /* ---- Commandes de l'imprimante ---- */
 .cmd{display:grid;gap:8px;margin-top:14px}.cmd+.note,.card>.cst+.note{margin:12px 0 0}.cst{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}.cst>span{flex:0 0 100%;font-size:14px;font-weight:600;color:var(--mut)}
 .dep{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}.dep button{padding:0 8px}.cmdl{margin-top:16px}#machine button:disabled{cursor:not-allowed}
+#cam{margin-bottom:16px}#cam .undr{margin:0}#cam .btns{margin:0;align-items:center}#camq{width:auto;min-width:250px;max-width:420px}#camn:empty{display:none}#camn{margin:12px 0 0}#camv{margin-top:14px;border-radius:12px;overflow:hidden;background:#000}#camv>*{display:block;width:100%;max-height:calc(64*var(--vh,1vh));object-fit:contain}#camv:fullscreen>*{height:100%;max-height:none}
 
 /* ---- Comparaison et profils ---- */
 #cmp{width:min(1080px,calc(96 * var(--vw,1vw)))}#cmp .in{gap:14px}#cmp .in>label{max-width:420px}#cmp .note{padding:0;line-height:1.5}#cmp .note b{color:var(--ink)}
@@ -494,6 +495,7 @@ document.querySelectorAll('[data-logo]').forEach(el=>el.innerHTML=PrintHubLogo({
 
   <section id="machine" hidden>
     <div class="top"><div><h2>Commander l'imprimante</h2><p>Chaque bouton agit tout de suite sur votre imprimante. Restez près d'elle quand elle chauffe ou bouge.</p></div></div>
+    <article class="card" id="cam"><header class="undr"><h2>Caméra</h2><div class="btns"><select id="camq" aria-label="Choisir la caméra"></select><button type="button" class="ghost" id="cama" hidden>Adresse…</button><button type="button" class="act" id="camb">Afficher</button><button type="button" class="ghost" id="camf" hidden>Plein écran</button></div></header><p class="note" id="camn" role="status"></p><div id="camv" hidden></div></article>
     <p class="note" id="cmds" role="status"></p>
     <div id="cmdp"></div>
     <div class="cmdl" id="cmdl"></div>
@@ -1197,8 +1199,10 @@ const cleG=x=>[x.gfile,x.len||'',x.g||'',x.min||''].join('|');
 
 /* ---------- Commandes de l'imprimante : ce qui est possible selon son état (le programme du Mac vérifie encore une fois) ---------- */
 function permis(nom,m){if(!m)return false;const on=!!m.impression&&!m.finie&&!m.arretee,libre=m.etat===1;
-  return!!({pause:on&&!m.pause,reprendre:on&&m.pause,arreter:on,vitesse:on,temperature:libre||on||m.etat===13,lumiere:true}[nom]??libre)}
+  return!!({pause:on&&!m.pause,reprendre:on&&m.pause,arreter:on,vitesse:on,temperature:libre||on||m.etat===13,lumiere:true,supprimer:true}[nom]??libre)}
 const bornes=(quoi,m)=>quoi==='buse'?[permis('arreter',m)?170:0,350]:quoi==='plateau'?[0,110]:[0,100];
+const memeFil=(x,l)=>{const c=l.filter(y=>x.couleur&&y.couleur===x.couleur&&y.type.toLowerCase()===x.type.toLowerCase());return c.length===1?c[0]:null}; // seul emplacement de même matière et même couleur
+const urlCam=v=>{v=v.trim();if(!/^[a-z]+:\/\//i.test(v))v='http://'+v;return/^https?:\/\/[^\s\/@?#:]+(:\d+)?([\/?]\S*)?$/i.test(v)?v:null}; // jamais d'identifiant ni de mot de passe dans l'adresse
 const RESULTAT={1:'Réussie',2:'Arrêtée',3:'Arrêtée',4:'En cours',5:'En pause'};
 const poids=o=>typeof o!=='number'?'':o>=1e6?`${num(o/1e6,1)} Mo`:`${num(Math.max(1,o/1e3))} ko`;
 
@@ -1506,8 +1510,9 @@ async function commander(c,dit){ // rend la réponse, ou null si la commande n'a
   finally{enCmd.delete(c.nom);drawMachine();drawPrinters()}
 }
 const btnPause=m=>`${m.pause?`<button type="button" class="act pri" data-c="reprendre"${bloque('reprendre')}>Reprendre</button>`:`<button type="button" class="act" data-c="pause"${bloque('pause')}>Mettre en pause</button>`}<button type="button" class="ghost" data-c="arreter"${bloque('arreter')}>Arrêter l'impression…</button>`;
+const placeI=(x,l)=>`${l.some(y=>y.boite!==l[0].boite)?`Boîtier ${num(x.boite)}, emplacement`:'Emplacement'} ${num(x.place)}`;
 function drawMachine(){
-  if(!RELAIS||$('#machine').hidden)return;const m=liveM(),el=$('#cmdp'),p=liveP();
+  if(!RELAIS||$('#machine').hidden)return;drawCam();const m=liveM(),el=$('#cmdp'),p=liveP();
   setHtml($('#cmds'),enCmd.size?'Commande envoyée, réponse de l\'imprimante en attente…':'');
   if(!cmdOk()){setHtml(el,`<div class="empty"><b>${m?'Programme du Mac à relancer':'Imprimante non connectée'}</b>${esc(m?'Quittez PrintHub (Cmd + Q), puis ouvrez-le de nouveau pour avoir les commandes.':live?live.message:'Le programme du Mac ne répond pas. Ouvrez PrintHub depuis le bureau.')}</div>`);setHtml($('#cmdl'),'');return}
   const on=active(m),ligne=(t,v,b)=>`<div class="pfr"><span><b>${t}</b><small>${v}</small></span><span class="btns">${b}</span></div>`,regl=(q,t)=>`<button type="button" class="ghost sm" data-regl="${q}"${bloque('temperature')} aria-label="Régler : ${t}">Régler…</button>`;
@@ -1530,11 +1535,11 @@ function drawMachine(){
       <div class="dep" style="margin-top:8px;grid-template-columns:repeat(2,minmax(0,1fr))">${dep('z',-1,'Rapprocher le plateau')}${dep('z',1,'Éloigner le plateau')}</div>
       <div class="btns"><button type="button" class="act" data-c="origine"${bloque('origine')}>Retour à l'origine…</button></div>
       <p class="note">${pret?non:m.origine.length<3?'Faites d\'abord le retour à l\'origine : l\'imprimante doit connaître sa position.':m.position?`Position : X ${num(m.position[0],1)} · Y ${num(m.position[1],1)} · Z ${num(m.position[2],1)} mm`:'Position inconnue.'}</p></article>
-    <article class="card"><h2>Filament</h2>${l.length?`<div class="cmd">${l.map(x=>{const t=`${l.some(y=>y.boite!==l[0].boite)?`Boîtier ${num(x.boite)}, emplacement`:'Emplacement'} ${num(x.place)}`,k=esc(x.ids.join('-')),b=(n,v)=>`<button type="button" class="ghost sm" data-fil="${n}" data-ids="${k}"${bloque(n)} aria-label="${v}, ${t}">${v}…</button>`;
+    <article class="card"><h2>Filament</h2>${l.length?`<div class="cmd">${l.map(x=>{const t=placeI(x,l),k=esc(x.ids.join('-')),b=(n,v)=>`<button type="button" class="ghost sm" data-fil="${n}" data-ids="${k}"${bloque(n)} aria-label="${v}, ${t}">${v}…</button>`;
         return ligne(`${t} : ${esc(nomF(x))}`,x.actif?'En place dans la buse':'Dans le boîtier',(x.actif?'':b('charger','Charger'))+(x.actif||!pose?b('decharger','Décharger'):''))}).join('')}</div>`:'<p class="lk">L\'imprimante n\'annonce aucun filament.</p>'}${pret?`<p class="note">${non}</p>`:''}</article></div>`);
   const L=listeI,vide=t=>`<div class="empty"><b>${t}</b></div>`,d=x=>x?dateFr(x*1e3):'';
   setHtml($('#cmdl'),`<article class="card"><header class="undr" style="margin:0"><h2>Dans l'imprimante</h2><div class="btns" style="margin:0"><button type="button" class="ghost" data-liste="fichiers"${enCmd.size?' disabled':''}>${L&&L.fichiers?'Actualiser les fichiers':'Voir les fichiers'}</button><button type="button" class="ghost" data-liste="historique"${enCmd.size?' disabled':''}>${L&&L.impressions?'Actualiser l\'historique':'Voir l\'historique'}</button></div></header>
-    ${!L?'<p class="lk">Les fichiers et l\'historique gardés par l\'imprimante elle-même, à part de ceux de PrintHub.</p>':L.fichiers?L.fichiers.length?`<div class="cmd">${L.fichiers.map(x=>ligne(esc(x.nom),[x.duree?fmt(x.duree/60):'',x.g?`${num(x.g,1)} g`:'',x.couches?`${num(x.couches)} couches`:'',poids(x.taille),d(x.date)].filter(Boolean).join(' · ')||'Aucun détail','')).join('')}</div>${L.total>L.fichiers.length?`<p class="note">${num(L.fichiers.length)} fichiers affichés sur ${num(L.total)}.</p>`:''}`:vide('Aucun fichier dans l\'imprimante')
+    ${!L?'<p class="lk">Les fichiers et l\'historique gardés par l\'imprimante elle-même, à part de ceux de PrintHub.</p>':L.fichiers?L.fichiers.length?`<div class="cmd">${L.fichiers.map(x=>ligne(esc(x.nom),[x.duree?fmt(x.duree/60):'',x.g?`${num(x.g,1)} g`:'',x.couches?`${num(x.couches)} couches`:'',poids(x.taille),d(x.date)].filter(Boolean).join(' · ')||'Aucun détail',!('camera'in m)?'':`<button type="button" class="ghost sm" data-rel="${esc(x.nom)}"${bloque('relancer')} aria-label="Imprimer ${esc(x.nom)}">Imprimer…</button><button type="button" class="ghost sm" data-sup="${esc(x.nom)}"${on&&m.fichier===x.nom?' disabled':bloque('supprimer')} aria-label="Supprimer ${esc(x.nom)}">Supprimer…</button>`)).join('')}</div>${pret?'<p class="note">Un fichier se relance quand l\'imprimante est libre.</p>':''}${L.total>L.fichiers.length?`<p class="note">${num(L.fichiers.length)} fichiers affichés sur ${num(L.total)}.</p>`:''}`:vide('Aucun fichier dans l\'imprimante')
       :L.impressions.length?`<div class="cmd">${L.impressions.map(x=>ligne(esc(x.nom),[d(x.debut),x.fin>x.debut?fmt((x.fin-x.debut)/60):''].filter(Boolean).join(' · ')||'Date inconnue',`<span class="st ${x.statut===1?'done':x.statut===2||x.statut===3?'fail':'idle'}">${RESULTAT[x.statut]||'Résultat inconnu'}</span>`)).join('')}</div>`:vide('Aucune impression dans l\'historique')}</article>`);
 }
 function demArret(){const m=liveM();if(!permis('arreter',m))return;
@@ -1543,6 +1548,53 @@ function regler(q){const m=liveM();if(!m)return;const ch=q==='buse'||q==='platea
   edit({title:t,ok:'Régler',html:`<label class="w">De ${a} à ${b} ${u}<input type="number" name="v" required min="${a}" max="${b}" step="1" inputmode="numeric" value="${v||(a||'')}"></label>
     <p class="note">${ch?permis('arreter',m)?'Ce réglage change l\'impression en cours. Le G-code peut le modifier ensuite.':`${q==='buse'?'La buse':'Le plateau'} reste chaud${q==='buse'?'e':''} tant que vous ne l'éteignez pas.`:'0 % arrête le ventilateur. Pendant une impression, le G-code peut le modifier ensuite.'}</p>`,
     save:d=>{const n=+d.get('v');if(d.get('v')===''||!Number.isInteger(n)||n<a||n>b)return['v',`De ${a} à ${b} ${u}`];commander(ch?{nom:'temperature',cible:q,valeur:n}:{nom:'ventilateur',lequel:q,valeur:n},`${t} : ${n} ${u}`)}})}
+async function relancer(nom){const x=await commander({nom:'detail',fichier:nom}),m=liveM(),p=liveP();if(!x||!permis('relancer',m))return;
+  if(!x.filaments.length){oops('L\'imprimante ne dit pas quels filaments ce fichier utilise. Lancez-le depuis son écran.');return}
+  const l=Array.isArray(m.filaments)?m.filaments.filter(y=>!y.vide):[],cle=y=>y.ids.join('-'),face=faceDe(p&&p.plat),lib=S.files.find(f=>sameFile(f,nom));
+  edit({title:'Imprimer ce fichier',ok:'Lancer l\'impression',html:`<p class="note"><b>${esc(nom)}</b>${x.duree?` · ${fmt(x.duree/60)}`:''}${x.g?` · ${num(x.g,1)} g`:''}. Il est déjà dans l'imprimante.</p>
+    ${l.length?x.filaments.map(f=>{const v=memeFil(f,l);return`<label class="w"><span>${x.filaments.length>1?`Filament ${num(f.n)}`:'Filament'}${f.type?` : ${esc(f.type)}`:''}${f.couleur?` <i class="pt" style="background:${f.couleur};vertical-align:-2px;margin-inline-start:4px"></i>`:''}</span><select name="f${f.n}" required><option value="">Choisir l'emplacement…</option>${l.map(y=>`<option value="${esc(cle(y))}"${y===v?' selected':''}>${esc(placeI(y,l))} : ${esc(nomF(y))}</option>`).join('')}</select></label>`}).join(''):'<p class="note">L\'imprimante n\'a pas donné la liste de ses filaments : vérifiez vous-même que le bon est en place.</p>'}
+    <label class="w">Face du plateau vers le haut<select name="face" required><option value="">Choisir…</option><option value="A"${face==='A'?' selected':''}>Face A, texturée</option><option value="B"${face==='B'?' selected':''}>Face B, lisse</option></select></label>
+    <label class="ck"><input type="checkbox" name="niv" checked>Niveler le plateau avant d'imprimer</label>
+    <label class="ck"><input type="checkbox" name="vide" required>Le plateau est vide, propre et bien posé</label>
+    <p class="note">L'imprimante va chauffer et bouger toute seule. ${lib?'Ensuite, cliquez sur « Suivre dans PrintHub » au tableau de bord pour compter le filament.':'Ce fichier n\'est pas dans votre bibliothèque : son filament ne sera pas déduit du stock.'}</p>`,
+    save:d=>{const places={};if(l.length)for(const f of x.filaments){const y=l.find(y=>cle(y)===d.get('f'+f.n));if(!y)return['f'+f.n,'Choisissez l\'emplacement'];places[f.n]=y.ids}
+      commander({nom:'relancer',fichier:nom,plateau:d.get('face'),niveler:!!d.get('niv'),places},'Impression lancée')}});
+}
+const effacer=nom=>edit({title:'Supprimer ce fichier',ok:'Supprimer',html:`<p class="w al" style="margin:0">${esc(nom)} sera effacé de la mémoire de l'imprimante. C'est définitif.</p><p class="note">Votre bibliothèque PrintHub n'est pas touchée.</p>`,
+  save:()=>{commander({nom:'supprimer',fichier:nom},'Fichier supprimé de l\'imprimante').then(r=>{if(r&&listeI&&listeI.fichiers){listeI={...listeI,fichiers:listeI.fichiers.filter(x=>x.nom!==nom),total:Math.max(0,(listeI.total||1)-1)};drawMachine()}})}});
+
+/* Caméra : celle de l'imprimante (par le programme du Mac), celles que voit le Mac, ou une caméra réseau. Rien n'est enregistré ni envoyé */
+let cam={q:'imp',url:''},camN=0,camFlux=null,camMac=[];try{cam={...cam,...JSON.parse(localStorage.getItem('ph-cam'))}}catch(e){}
+const camOn=()=>!$('#camv').hidden,camDire=t=>{$('#camn').textContent=t};
+const garderCam=o=>{cam={...cam,...o};try{localStorage.setItem('ph-cam',JSON.stringify(cam))}catch(e){}};
+const etatCam=()=>{const m=liveM();return!m?'non connectée':!('camera'in m)?'programme du Mac à relancer':m.camera==='absente'?'non détectée':m.camera==='a_activer'?'à activer sur son écran':''};
+function drawCam(){const e=etatCam(),l=[['imp',`Caméra de l'imprimante${e?` (${e})`:''}`],...(camMac.length?camMac.map(c=>['mac:'+c.deviceId,c.label||'Caméra du Mac']):[['mac','Caméra du Mac, USB ou iPhone']]),['net','Caméra réseau']];
+  if(!l.some(x=>x[0]===cam.q))l.splice(1,0,cam.q.startsWith('mac')?[cam.q,'Caméra choisie la dernière fois']:['','']);
+  setHtml($('#camq'),l.map(([k,t])=>`<option value="${esc(k)}"${k===cam.q?' selected':''}>${esc(t)}</option>`).join(''));
+  $('#cama').hidden=cam.q!=='net';$('#camb').textContent=camOn()?'Couper':'Afficher';$('#camf').hidden=!camOn()||!$('#camv').requestFullscreen;
+  if(camOn()&&cam.q==='imp'&&!liveM())camOff('Liaison perdue avec l\'imprimante.');
+}
+function camOff(t=''){camN++;if(camFlux)camFlux.getTracks().forEach(x=>x.stop());camFlux=null;const v=$('#camv');for(const x of v.children)if(x.src)x.removeAttribute('src');v.replaceChildren();v.hidden=true;camDire(t);drawCam()}
+function camMontrer(el){$('#camv').replaceChildren(el);$('#camv').hidden=false;camDire('');drawCam()}
+function camImage(src,ko){const i=new Image(),n=camN;i.alt='Image de la caméra en direct';i.referrerPolicy='no-referrer';i.onerror=()=>{if(n===camN)camOff(ko)};i.src=src;camMontrer(i)}
+async function camAller(){camOff();const n=camN,la=()=>n===camN&&!$('#machine').hidden;
+  if(cam.q==='net'){if(!cam.url)return camAdresse();return camImage(cam.url,'Cette caméra ne répond pas, ou son format n\'est pas lisible ici. Il faut une adresse MJPEG, qui commence par http.')}
+  if(cam.q==='imp'){const e=etatCam();if(liveM()&&!('camera'in liveM()))return camDire('Quittez PrintHub (Cmd + Q), puis ouvrez-le de nouveau pour avoir cette caméra.');if(!liveM()||liveM().camera==='absente')return camDire(`Caméra de l'imprimante ${e}. Vous pouvez en choisir une autre dans la liste.`);
+    camDire('Connexion à la caméra…');const r=await commander({nom:'camera'});if(!la())return;return r?camImage('/api/camera?t='+Date.now(),'La caméra de l\'imprimante ne répond pas.'):camDire('')}
+  if(!navigator.mediaDevices)return camDire('Ce navigateur ne donne pas accès aux caméras.');
+  camDire('Autorisez la caméra si le navigateur ou le Mac le demande…');
+  try{const id=cam.q.slice(4),f=await navigator.mediaDevices.getUserMedia({audio:false,video:id?{deviceId:{exact:id}}:true});
+    if(!la()){f.getTracks().forEach(x=>x.stop());return}
+    camFlux=f;const t=f.getVideoTracks()[0],v=document.createElement('video');t.onended=()=>{if(n===camN)camOff('La caméra a été débranchée ou coupée.')};v.autoplay=v.muted=v.playsInline=true;v.srcObject=f;v.setAttribute('aria-label','Image de la caméra en direct');
+    camMac=(await navigator.mediaDevices.enumerateDevices().catch(()=>[])).filter(x=>x.kind==='videoinput'&&x.deviceId);if(!la())return;
+    const vrai=(t.getSettings&&t.getSettings().deviceId)||id;if(camMac.some(x=>x.deviceId===vrai))garderCam({q:'mac:'+vrai});camMontrer(v);v.play().catch(()=>{});
+  }catch(e){if(!la())return;camDire({NotAllowedError:'Accès refusé. Autorisez la caméra pour votre navigateur : Réglages Système > Confidentialité et sécurité > Caméra.',NotFoundError:'Aucune caméra trouvée sur ce Mac.',OverconstrainedError:'Cette caméra n\'est plus branchée. Choisissez-en une autre.',NotReadableError:'Cette caméra est déjà utilisée par une autre application.'}[e.name]||'La caméra ne s\'ouvre pas.');if(e.name==='OverconstrainedError'){camMac=[];garderCam({q:'mac'});drawCam()}}
+}
+function camAdresse(){edit({title:'Caméra réseau',ok:'Afficher',html:`<label class="w">Adresse de l'image en direct<input name="u" required maxlength="300" value="${esc(cam.url)}" placeholder="http://192.168.1.20:8080/video" autocomplete="off" spellcheck="false"></label><p class="note">Pour une caméra Wi-Fi ou un ancien téléphone avec une application de caméra IP. Il faut une adresse MJPEG (http) ; les adresses rtsp ne s'affichent pas dans un navigateur. N'y mettez pas de mot de passe.</p>`,
+  save:d=>{const u=urlCam(d.get('u'));if(!u)return['u','Adresse http sans mot de passe attendue'];garderCam({q:'net',url:u});camAller()}})}
+$('#camq').addEventListener('change',e=>{camOff();garderCam({q:e.target.value});$('#camq')._h=null;drawCam()});
+$('#camb').addEventListener('click',()=>{camOn()?camOff():camAller()});$('#cama').addEventListener('click',camAdresse);
+$('#camf').addEventListener('click',()=>{$('#camv').requestFullscreen().catch(()=>{})});
 function clicCmd(e){const b=e.target.closest('button');if(!b||b.disabled)return;const x=b.dataset;
   if(x.c==='pause')commander({nom:'pause'},'Pause demandée à l\'imprimante');
   if(x.c==='reprendre')commander({nom:'reprendre'},'Reprise demandée à l\'imprimante');
@@ -1555,6 +1607,7 @@ function clicCmd(e){const b=e.target.closest('button');if(!b||b.disabled)return;
   if(x.pas){pasMm=+x.pas;drawMachine()}
   if(x.dep)commander({nom:'deplacer',axe:x.dep,distance:+x.sens*pasMm});
   if(x.fil){const ch=x.fil==='charger',ids=x.ids.split('-').map(Number);edit({title:ch?'Charger ce filament':'Décharger ce filament',ok:ch?'Charger':'Décharger',html:`<p class="note">L'imprimante va chauffer la buse et bouger toute seule. Cela peut durer quelques minutes : restez à côté.</p><label class="ck"><input type="checkbox" name="vide" required>Le plateau est vide et rien ne gêne la tête</label>`,save:()=>{commander({nom:x.fil,ids},ch?'Filament chargé':'Filament déchargé')}})}
+  if(x.rel)relancer(x.rel);if(x.sup)effacer(x.sup);
   if(x.liste)commander({nom:x.liste}).then(r=>{if(r){listeI=r;drawMachine()}});
 }
 for(const id of['#machine','#printers','#live'])$(id).addEventListener('click',clicCmd);
@@ -2184,7 +2237,7 @@ function show(v){
   document.querySelectorAll('nav button').forEach(b=>{const on=b.dataset.v===v;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
   if(v!==view){view=v;window.scrollTo(0,0)}
   $('#vt').textContent=document.querySelector(`nav button[data-v="${v}"]`).textContent.trim();
-  if(v==='tableau')drawPrinters();if(v==='machine')drawMachine();
+  if(v==='tableau')drawPrinters();if(v==='machine')drawMachine();else if(camOn()||camFlux)camOff();
   try{localStorage.setItem('ph-view',v)}catch(e){}
 }
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});
