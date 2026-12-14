@@ -57,4 +57,6 @@ PrintHub contient une copie de ces projets libres, dans le dossier `lib/`, avec 
 
 ## Licence
 
-PrintHub est distribué sous [licence MIT](LICENSE) : vous pouvez l'utiliser, le modifier et le partager librement, en gardant la mention de l'auteur. Il est fourni sans garantie. Les composants du dossier `lib/` gardent leur propre licence.
+PrintHub est distribué sous licence [PolyForm Noncommercial 1.0.0](LICENSE) : vous pouvez l'utiliser, le modifier et le partager gratuitement pour un usage non commercial, en joignant cette licence et la mention de l'auteur. **Le vendre ou l'utiliser pour une activité commerciale n'est pas autorisé** sans l'accord de l'auteur. Il est fourni sans garantie. Seul le texte de la licence fait foi.
+
+Les composants du dossier `lib/` gardent leur propre licence. Les versions publiées avant ce changement de licence, le 14 décembre 2026, restent sous licence MIT.
