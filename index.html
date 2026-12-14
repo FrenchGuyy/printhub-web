@@ -242,6 +242,10 @@ button.ghost.sm{min-height:32px;font-size:14px;padding:0 12px;margin-inline-star
 .plq .note{margin:2px 0 0}
 .plr .fln{display:flex;align-items:center;gap:11px;min-height:44px}.plr .fln>span{display:grid;gap:2px}.plr.sub{margin-inline-start:31px}
 
+#bas{margin-bottom:16px}#bas .al{margin:0}
+.flm{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.flm h3{font-size:15px;margin:0 0 8px}.flm ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.flm li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 12px;align-items:center;padding:9px 10px 9px 14px;background:var(--well);border:1px solid var(--line);border-radius:12px}.flm b{font-weight:600;font-size:15px;overflow-wrap:anywhere}.flm small{display:block;font-size:14px;color:var(--mut);line-height:1.4}.flm .btns{margin:0}
+
 /* ---- Comparaison et profils ---- */
 #cmp{width:min(1080px,calc(96 * var(--vw,1vw)))}#cmp .in{gap:14px}#cmp .in>label{max-width:420px}#cmp .note{padding:0;line-height:1.5}#cmp .note b{color:var(--ink)}
 .cmp{overflow-x:auto;border:1px solid var(--line);border-radius:12px}.cmp table{table-layout:fixed}.cmp :is(th,td){padding:10px 12px;text-align:start;vertical-align:top;border:0;border-top:1px solid var(--line);font-size:14px;line-height:1.4;overflow-wrap:anywhere;letter-spacing:0;text-transform:none;white-space:normal;color:var(--ink)}
@@ -371,7 +375,7 @@ tfoot td{font-weight:700;border-bottom:0;color:var(--cy)}
 [data-theme=term] :is(.bar b,.mb i){background:repeating-linear-gradient(90deg,var(--cy) 0 6px,transparent 6px 8px)}[data-theme=term] .bar.lo b{background:repeating-linear-gradient(90deg,var(--warn) 0 6px,transparent 6px 8px)}
 [data-theme=term] .cols div:not(.z) i{background:repeating-linear-gradient(0deg,var(--cy) 0 6px,transparent 6px 8px)}
 /* angles droits ; les ronds utiles (bobines, pastilles) restent ronds */
-:root:is([data-theme=plan],[data-theme=term]) :is(nav button,.sidef,.card,.kpi,.kpi i,.empty,.banner,.now,.now img,.now svg,.kv div,.nxt,.st,.bar,.bar b,.cols i,.rec>div,.rec img,.rec svg,button.act,label.act,button.ghost,button.x,.link,input,select,.file,.thumb,.tag,.est div,.stats div,.he,.he img,.he svg,dialog,.mb i,.toast,.menu summary,.menu>div,.menu>div button,.sites a,.chip,.star,.plr,.pfr,.cmp,.cos li,.guide li,.ths button,.ths i,.bub,.al,#drop,td img,td svg){border-radius:0}
+:root:is([data-theme=plan],[data-theme=term]) :is(nav button,.sidef,.card,.kpi,.kpi i,.empty,.banner,.now,.now img,.now svg,.kv div,.nxt,.st,.bar,.bar b,.cols i,.rec>div,.rec img,.rec svg,button.act,label.act,button.ghost,button.x,.link,input,select,.file,.thumb,.tag,.est div,.stats div,.he,.he img,.he svg,dialog,.mb i,.toast,.menu summary,.menu>div,.menu>div button,.sites a,.chip,.star,.plr,.pfr,.flm li,.cmp,.cos li,.guide li,.ths button,.ths i,.bub,.al,#drop,td img,td svg){border-radius:0}
 /* Ma bobine : teinte calculée d'après le filament utilisé (voir teinte()) */
 :root[data-theme=bobine]{--th:190;--err:#F78A93;--ts:10%;--bg:hsl(var(--th) var(--ts) 5%);--pan:hsl(var(--th) var(--ts) 10%);--pan2:hsl(var(--th) var(--ts) 16%);--well:hsl(var(--th) var(--ts) 7.5%);--line:hsl(var(--th) var(--ts) 24%);--ink:#F3F4F5;--mut:hsl(var(--th) 8% 68%);--trk:hsl(var(--th) var(--ts) 19%);--n1:hsl(var(--th) var(--ts) 16%);--n2:hsl(var(--th) var(--ts) 13%);--n3:hsl(var(--th) var(--ts) 12%);--n4:hsl(var(--th) var(--ts) 8%);--n5:hsl(var(--th) 8% 48%);--n6:hsl(var(--th) var(--ts) 18%);--n7:hsl(var(--th) var(--ts) 16%);--n8:hsl(var(--th) var(--ts) 36%);--n9:hsl(var(--th) var(--ts) 21%);--n10:hsl(var(--th) var(--ts) 14%);--n11:hsl(var(--th) 8% 44%);--n12:hsl(var(--th) var(--ts) 28%);--n13:hsl(var(--th) var(--ts) 14%);--cw:14,15,17;--cy:#D3DAE1;--cy2:#9AA5B0;--cy3:#EEF2F5;--oncy:#0B0D10;--ca:211,218,225;--cb:211,218,225;--cc:154,165,176;--cd:154,165,176}
 [data-theme=bobine] .pr::before{width:420px;height:420px;right:-150px;top:-230px;background:repeating-radial-gradient(circle,transparent 0 5px,rgba(var(--ca),.15) 5px 6.5px);-webkit-mask:radial-gradient(closest-side,transparent 30%,#000 31% 99%,transparent);mask:radial-gradient(closest-side,transparent 30%,#000 31% 99%,transparent)}
@@ -422,6 +426,7 @@ document.querySelectorAll('[data-logo]').forEach(el=>el.innerHTML=PrintHubLogo({
 
   <section id="tableau">
     <div class="card guide" id="guide" hidden></div>
+    <div id="bas" role="status" hidden></div>
     <div class="dash">
       <div><div id="live" aria-live="off"></div><div class="plist" id="printers"></div><div class="undr"><p class="note" id="nolive">Sans suivi en direct, l'avancement est calculé avec l'heure de lancement et la durée estimée.</p><button class="link" type="button" id="prnew">+ Ajouter une imprimante</button></div></div>
       <div class="card" id="stock"></div>
@@ -553,6 +558,9 @@ document.querySelectorAll('[data-logo]').forEach(el=>el.innerHTML=PrintHubLogo({
       </div>
       <div class="two"><label>Prix du kWh (€)<input id="ckwh" type="number" inputmode="decimal" step="any" min="0" max="5"></label><label>Consommation moyenne (W)<input id="cwatt" type="number" inputmode="numeric" step="any" min="0" max="3000"></label></div>
       <p id="cex"></p></section>
+    <section><h4>Alerte de stock</h4>
+      <label>Prévenir quand il reste moins de (g)<input id="cbas" type="number" inputmode="numeric" step="any" min="0" max="5000"></label>
+      <p>PrintHub affiche alors une alerte sur le Tableau de bord, et avant de lancer une impression qui viderait presque la bobine. Mettez 0 pour ne pas être prévenu.</p></section>
     <section><h4>Sauvegarde <button class="inf" type="button" aria-label="Aide : Sauvegarde" aria-expanded="false" aria-controls="i-bk">i</button></h4>
       <div class="bub" id="i-bk" hidden>
         <p><b>Exporter</b> crée un fichier avec vos imprimantes, modèles, bobines, historique, file d'attente, profils et coût de l'électricité. Rangez-le dans un endroit sûr. Les fichiers STL et G-code eux-mêmes n'y sont pas.</p>
@@ -665,7 +673,7 @@ function readLocal(c){
 }
 function openLocal(){
   try{localStorage.setItem(LK+'test','1');localStorage.removeItem(LK+'test');for(const c of C)S[c]=readLocal(c)}catch(e){return false}
-  local=ready=true;try{const c=JSON.parse(localStorage.getItem('ph-couts'));if(c)setCosts(c.kwh,c.watt)}catch(e){}
+  local=ready=true;try{const c=JSON.parse(localStorage.getItem('ph-couts'));if(c){setCosts(c.kwh,c.watt);setSeuil(c.bas)}}catch(e){}
   sync('ok','Sauvegardé ici');banner('');
   $('#where').textContent='Données enregistrées dans ce navigateur, sur cet appareil. Pensez à exporter une sauvegarde.';
   autoBackup();
@@ -689,7 +697,7 @@ function del(c,id){S[c]=S[c].filter(x=>x.id!==id);if(local)return store(c);if(db
   let d=null;try{if(typeof claude!=='undefined'&&claude.use)d=await claude.use('db')}catch(e){}
   if(!d){clearTimeout(timer);ready=true;sync('warn','Non sauvegardé');banner('Sauvegarde indisponible ici (page ouverte hors de Claude ou sans connexion) : vos changements seront perdus en rechargeant.');drawAll();return}
   db=d;
-  db.collection('prefs').onSnapshot(s=>{const g=k=>{const x=s.docs.find(x=>x.id===k);return x&&x.data()},t=g('theme'),c=g('couts'),p=g('police');if(t)setTheme(t.t);if(p)setFont(p.f);if(c&&setCosts(c.kwh,c.watt))drawAll()},()=>{});
+  db.collection('prefs').onSnapshot(s=>{const g=k=>{const x=s.docs.find(x=>x.id===k);return x&&x.data()},t=g('theme'),c=g('couts'),p=g('police');if(t)setTheme(t.t);if(p)setFont(p.f);if(c&&(setSeuil(c.bas)|setCosts(c.kwh,c.watt)))drawAll()},()=>{});
   for(const c of C)db.collection(c).onSnapshot(snap=>{
     S[c]=snap.docs.map(x=>({...x.data(),id:x.id}));
     if(!snap.metadata.fromCache&&!loaded.has(c)){loaded.add(c);if(loaded.size===C.length){ready=true;clearTimeout(timer);banner('');sync('ok','Sauvegardé')}}
@@ -748,12 +756,15 @@ $('#pol').innerHTML=FONTS.map(([t,n,d,ff])=>`<button type="button" role="radio" 
 pick($('#pol'),setFont);setFont(document.documentElement.dataset.font||'');
 
 /* ---------- Paramètres ---------- */
+let SEUIL=150; // grammes restants à partir desquels PrintHub prévient
+const garderPrefs=()=>{const o={kwh:KWH,watt:Math.round(WATT*1e4)/10,bas:SEUIL};if(db)db.collection('prefs').doc('couts').set(o).catch(fail);else if(local)try{localStorage.setItem('ph-couts',JSON.stringify(o));autoBackup()}catch(e){fail(e)}};
+function setSeuil(g,save){if(!seuilOk(g))return false;SEUIL=g;if(document.activeElement!==$('#cbas'))$('#cbas').value=g;if(save)garderPrefs();return true}
 function setCosts(kwh,watt,save){ // kwh en €, watt en W ; renvoie false si une valeur est absurde
   if(!(typeof kwh==='number'&&kwh>=0&&kwh<=5&&typeof watt==='number'&&watt>=0&&watt<=3000))return false;
   KWH=kwh;WATT=watt/1000;
   for(const[i,v]of[['#ckwh',kwh],['#cwatt',watt]])if(document.activeElement!==$(i))$(i).value=v;
   $('#cex').textContent=`Pour 4 h d'impression : ${num(4*WATT,2)} kWh, soit ${eur(4*WATT*KWH)} d'électricité. Les impressions déjà dans l'historique gardent leur coût.`;
-  if(save){if(db)db.collection('prefs').doc('couts').set({kwh,watt}).catch(fail);else if(local)try{localStorage.setItem('ph-couts',JSON.stringify({kwh,watt}));autoBackup()}catch(e){fail(e)}}
+  if(save)garderPrefs();
   return true;
 }
 for(const i of['#ckwh','#cwatt'])$(i).addEventListener('change',()=>{
@@ -763,14 +774,16 @@ for(const i of['#ckwh','#cwatt'])$(i).addEventListener('change',()=>{
   if(!setCosts(+a,+b,true))return;
   drawAll();toast('Coût de l\'électricité enregistré');
 });
-setCosts(KWH,WATT*1000);
-$('#cog').addEventListener('click',()=>{for(const[i,v]of[['#ckwh',KWH],['#cwatt',Math.round(WATT*1e4)/10]]){$(i).value=v;$(i).removeAttribute('aria-invalid')}bkReset();listBk();$('#set').showModal()});
+setCosts(KWH,WATT*1000);setSeuil(SEUIL);
+$('#cbas').addEventListener('change',()=>{const v=$('#cbas').value;if(!canWrite())return;if(v===''||!seuilOk(+v)){fieldErr($('#cbas'),'Entre 0 et 5000 g');return}
+  setSeuil(+v,true);drawAll();toast(+v?`Vous serez prévenu sous ${num(+v)} g`:'Alerte de stock désactivée')});
+$('#cog').addEventListener('click',()=>{for(const[i,v]of[['#ckwh',KWH],['#cwatt',Math.round(WATT*1e4)/10],['#cbas',SEUIL]]){$(i).value=v;$(i).removeAttribute('aria-invalid')}bkReset();listBk();$('#set').showModal()});
 $('#setx').addEventListener('click',()=>$('#set').close());
 $('#set').addEventListener('click',e=>{const b=e.target.closest('.inf');if(!b)return;const on=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',on);$('#'+b.getAttribute('aria-controls')).hidden=!on});
 
 /* ---------- Export et import ---------- */
 const NUMK=new Set(['g','min','len','L','ver','vol','area','hgt','added','at','pct','cost','eur','net','tare','dia','since','weighed','noz','maint','infill','walls','start','rank','dur','dx','dz','gz','gzok','pl','npl','nf','dat','fi','ht','la','pr','chg']);
-const LISTES=new Set(['plates','decs','fils','pcs','seqs','parts']); // listes d'objets : plaques, découpages, filaments, pièces, alertes « Par objet », parts de bobine
+const LISTES=new Set(['plates','decs','fils','pcs','seqs','parts','liens']); // listes d'objets : plaques, découpages, filaments, pièces, alertes « Par objet », parts de bobine, filaments de l'imprimante
 function clean(o){ // ne garde que des valeurs simples, nombres forcés là où la page en attend
   const out={};
   for(const[k,v]of Object.entries(o)){
@@ -789,7 +802,7 @@ function parseBackup(txt){
   const d={};for(const c of C)d[c]=(Array.isArray(j.data[c])?j.data[c]:[]).filter(x=>x&&typeof x==='object'&&/^[\w-]{1,64}$/.test(x.id)).map(clean);
   return{at:Number(j.at)||null,d,couts:j.couts&&typeof j.couts==='object'?j.couts:null};
 }
-const bkText=()=>JSON.stringify({app:'PrintHub',v:1,at:Date.now(),couts:{kwh:KWH,watt:Math.round(WATT*1e4)/10},data:S});
+const bkText=()=>JSON.stringify({app:'PrintHub',v:1,at:Date.now(),couts:{kwh:KWH,watt:Math.round(WATT*1e4)/10,bas:SEUIL},data:S});
 /* Version Mac : une copie par jour est écrite par le relais dans le dossier Sauvegardes */
 let bkT,bkLast='',bkAt=0,bkBad=false,bkList=[];
 function autoBackup(){if(!RELAIS)return;clearTimeout(bkT);bkT=setTimeout(async()=>{
@@ -841,7 +854,7 @@ $('#bok').addEventListener('click',async()=>{
       if(db){const{id,...body}=row;await db.collection(c).doc(id).set(body)}
       else put(c,row);
     }
-    if(pend.couts)setCosts(pend.couts.kwh,pend.couts.watt,true);
+    if(pend.couts){setSeuil(pend.couts.bas);setCosts(pend.couts.kwh,pend.couts.watt,true)}
     drawAll();$('#set').close();bkReset();toast('Données importées');
   }catch(e){fail(e);oops('Import interrompu : relancez-le pour terminer')}
   finally{btn.disabled=false}
@@ -1138,6 +1151,27 @@ function piecesDe(tx){ // Metadata/model_settings.config : nom, plaque et numér
   return{pcs,seq};
 }
 
+/* ---------- Bobines presque vides : seuil choisi dans les Paramètres, 0 pour ne pas être prévenu ---------- */
+function seuilOk(g){return typeof g==='number'&&g>=0&&g<=5000}
+const basses=(l,seuil)=>l.filter(s=>s.g<seuil).sort((a,b)=>a.g-b.g);
+const finBasse=(l,seuil)=>[...besoins(l)].map(([s,g])=>({s,r:s.g-g})).filter(x=>x.r>=0&&x.r<seuil); // ce qui restera après ces impressions
+
+/* ---------- Filaments saisis sur l'écran de l'imprimante, lus par le relais : {boite, place, marque, type, nom, couleur, vide, actif} ---------- */
+const LOIN=110; // écart de couleur à partir duquel deux teintes sont différentes
+const cleF=x=>`${x.boite}-${x.place}`,sigF=x=>[x.type,x.nom,x.marque,x.couleur].join('|');
+const lienDe=(x,id)=>({c:cleF(x),sig:sigF(x),spool:id}); // choix de l'utilisateur, valable tant que ce filament reste à cette place
+const vaPour=(s,x)=>famDe(s.mat)===famDe(x.type||x.nom)&&ecart(s.col,x.couleur)<=LOIN;
+function bobineDe(x,l,liens){ // bobine du stock qui correspond ; null s'il n'y en a pas, ou s'il faut demander
+  const m=(liens||[]).find(y=>y.c===cleF(x)&&y.sig===sigF(x)),s=m&&l.find(b=>b.id===m.spool);if(s)return{s,sur:true};
+  if(!famDe(x.type||x.nom)||!x.couleur)return{s:null,sur:false};
+  const c=l.filter(b=>vaPour(b,x)).sort((a,b)=>ecart(a.col,x.couleur)-ecart(b.col,x.couleur));
+  return{s:c.length===1||c.length>1&&ecart(c[1].col,x.couleur)-ecart(c[0].col,x.couleur)>30?c[0]:null,sur:false};
+}
+const estChargee=(s,ch)=>ch.some(c=>c.s===s||!c.sur&&vaPour(s,c.x));
+const autreCouleur=(x,s)=>!!x.col&&!!s.col&&ecart(x.col,s.col)>LOIN;
+const nomF=x=>[x.marque&&!flat(x.nom||'').includes(flat(x.marque))?x.marque:'',x.nom||x.type].filter(Boolean).join(' ');
+const neuve=x=>({name:nomF(x).slice(0,60),mat:Object.keys(MATS).find(k=>flat(k)===flat(x.nom||''))||Object.keys(MATS).find(k=>flat(k)===flat(x.type||''))||famDe(x.type||x.nom)||'',col:(x.couleur||'').toLowerCase()});
+
 /* ---------- Mode « Par objet » : la tête peut heurter les pièces déjà finies. Règle mesurée sur 22 essais dans Elegoo Slicer 1.5.3.5 (voir tests/) ---------- */
 function contour(p){ // enveloppe convexe, vue de dessus
   const l=[...p].sort((a,b)=>a[0]-b[0]||a[1]-b[1]),x=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),demi=q=>{const h=[];for(const c of q){while(h.length>1&&x(h[h.length-2],h[h.length-1],c)<=0)h.pop();h.push(c)}h.pop();return h};
@@ -1180,6 +1214,7 @@ function editPrinter(p){
   edit({title:`Modifier ${p.name}`,html:`<label>Nom<input name="name" required maxlength="60" value="${esc(p.name)}"></label><label>Buse (mm)<select name="noz">${nozs(p.noz)}</select></label><label class="w">Plateau posé<select name="plat">${platOpts(p.plat)}</select></label>
     ${!p.job&&S.spools.length?`<label class="w">Bobine montée<select name="spool"><option value="">Aucune</option>${S.spools.map(s=>`<option value="${esc(s.id)}"${s.id===p.spool?' selected':''}>${esc(s.name)} (${num(s.g)} g)</option>`).join('')}</select></label>`:''}
     ${RELAIS&&S.printers.length>1?`<label class="ck"><input type="checkbox" name="live"${p.live?' checked':''}>C'est l'imprimante suivie en direct par ce Mac</label>`:''}
+    ${p===liveP()&&liveM()&&liveM().filaments===false?'<p class="note">L\'imprimante n\'a pas donné la liste de ses filaments.</p>':''}${p===liveP()&&liveM()&&Array.isArray(liveM().filaments)&&!filsDe(p).length?'<p class="note">L\'imprimante n\'annonce aucun filament chargé.</p>':''}
     <p class="note">Supprimer l'imprimante garde son historique.${q.length?` Ses ${q.length} impression${q.length>1?'s':''} en attente ${q.length>1?'seront retirées':'sera retirée'}.`:''}</p>`,
     save:d=>{const name=d.get('name').trim();if(!name)return['name','À remplir'];
       if(d.get('live'))for(const o of S.printers)if(o.live&&o.id!==p.id)put('printers',{...o,live:false});
@@ -1187,15 +1222,15 @@ function editPrinter(p){
     del:()=>{if((by('printers',p.id)||{}).job){oops('Arrêtez d\'abord le suivi de l\'impression en cours');return false}withUndo(`${p.name} supprimée`,()=>{q.forEach(x=>del('queue',x.id));del('printers',p.id)})}});
 }
 const matInfo=m=>{const x=MATS[m]||MATS.PLA;return `${num(x.d,2)} g/cm³ · buse ${x.t[0]} °C · plateau ${x.t[1]} °C`};
-function newSpool(){
-  edit({title:'Ajouter une bobine',ok:'Ajouter',html:`<label>Nom<input name="name" required maxlength="60" placeholder="PLA noir Elegoo"></label><label>Couleur<input name="col" type="color" style="padding:4px" value="#2e8b57"></label>
-    <label>Matière<select name="mat">${matOpts()}</select></label><label>Prix de la bobine (€)<input name="eur" type="number" inputmode="decimal" step="0.01" min="0" max="10000" required value="20"></label>
+function newSpool(x=null,fini=null){ // x : valeurs déjà connues
+  edit({title:'Ajouter une bobine',ok:'Ajouter',html:`<label>Nom<input name="name" required maxlength="60" placeholder="PLA noir Elegoo" value="${esc(x?x.name:'')}"></label><label>Couleur<input name="col" type="color" style="padding:4px" value="${x&&rgb(x.col)?x.col:'#2e8b57'}"></label>
+    <label>Matière<select name="mat">${matOpts(x&&x.mat||undefined)}</select></label><label>Prix de la bobine (€)<input name="eur" type="number" inputmode="decimal" step="0.01" min="0" max="10000" required value="20"></label>
     <label>Filament neuf (g)<input name="net" type="number" inputmode="numeric" step="1" min="1" max="20000" required value="1000"></label><label>Bobine vide (g)<input name="tare" type="number" inputmode="numeric" step="1" min="0" max="5000" required value="200"></label>
     <p class="note">Bobine déjà entamée ? Ajoutez-la, puis cliquez sur « Peser ».</p>`,
     save:d=>{const name=d.get('name').trim();if(!name)return['name','À remplir'];const net=+d.get('net');
-      put('spools',{id:nid(),name,mat:d.get('mat'),col:d.get('col'),dia:1.75,net,tare:+d.get('tare'),eur:+d.get('eur'),g:net,weighed:null,since:0});toast('Bobine ajoutée')}});
+      const id=nid();put('spools',{id,name,mat:d.get('mat'),col:d.get('col'),dia:1.75,net,tare:+d.get('tare'),eur:+d.get('eur'),g:net,weighed:null,since:0});if(fini)fini(id);toast('Bobine ajoutée')}});
 }
-$('#spnew').addEventListener('click',newSpool);
+$('#spnew').addEventListener('click',()=>newSpool());
 function weigh(s){
   edit({title:`Peser ${s.name}`,ok:'Enregistrer le poids',html:`<label>Poids sur la balance (g)<input name="gross" type="number" inputmode="decimal" step="0.1" min="0" max="30000" placeholder="${num(s.g+s.tare)}" required></label><label>Bobine vide (g)<input name="tare" type="number" inputmode="decimal" step="0.1" min="0" max="5000" required value="${+s.tare||0}"></label>
     <p class="note">Posez la bobine entière sur la balance. Selon PrintHub, elle devrait peser environ ${num(s.g+s.tare)} g.</p>`,
@@ -1278,18 +1313,30 @@ const deg=a=>Array.isArray(a)&&a[0]!=null?`${num(a[0])} °C${a[1]?` / ${num(a[1]
 // dessin de l'imprimante quand elle est libre : cadre, rail, tête, plateau
 const MACH='<svg class="mach" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="6" width="48" height="52" rx="6"/><path d="M8 49h48"/><path class="d" d="M15 13v29M49 13v29"/><path d="M15 20h34"/><rect x="26" y="15" width="12" height="10" rx="2" fill="var(--pan2)"/><path class="a" d="M29 25h6l-1.6 4.5h-2.8z"/><path class="a" d="M19 42h26" stroke-width="3"/><rect class="f" x="14" y="52" width="9" height="3" rx="1.5"/><path class="d" d="M44 53.5h6"/></svg>';
 const cell=(k,v)=>`<div><span>${k}</span><strong>${v}</strong></div>`;
+const filsDe=p=>{const m=p&&p===liveP()?liveM():null;return m&&Array.isArray(m.filaments)?m.filaments.filter(x=>!x.vide):[]};
+function chargees(p){const l=filsDe(p);return l.length?l.map(x=>({x,...bobineDe(x,S.spools,p.liens)})):null} // null : l'imprimante ne dit rien
+const bobinePosee=p=>{const ch=chargees(p),c=ch&&(ch.find(c=>c.x.actif)||(ch.length===1?ch[0]:null));return c&&c.s||by('spools',p.spool)}; // celle annoncée par l'imprimante, sinon celle que l'utilisateur a indiquée
+const placeF=(x,p)=>{const l=filsDe(p);return(new Set(l.map(y=>y.boite)).size>1?`Boîtier ${num(x.boite)}, emplacement`:'Emplacement')+' '+num(x.place)};
+function lierBobine(p,c,id){const q=by('printers',p);if(q)put('printers',{...q,liens:[...(q.liens||[]).filter(y=>y.c!==cleF(c)),lienDe(c,id)]})}
+function drawFils(p){const ch=chargees(p);if(!ch)return'';
+  return`<div class="flm"><h3>Filaments dans l'imprimante</h3><ul>${ch.map(({x,s})=>{const k=esc(cleF(x)),t=esc(placeF(x,p));return`<li><i class="pt" style="background:${rgb(x.couleur)?x.couleur:'transparent'}"></i><span><b>${esc(nomF(x))}</b><small>${t}${x.type&&x.type!==x.nom?` · ${esc(x.type)}`:''}${x.actif?' · en place':''}</small><small>${s?`Votre bobine : ${esc(s.name)}, reste ${num(s.g)} g`:'Aucune bobine reliée dans votre stock'}</small></span><span class="btns">${s?'':`<button type="button" class="ghost sm" data-fneuf="${k}" aria-label="Ajouter au stock, ${t}">Ajouter au stock</button>`}${S.spools.length?`<button type="button" class="ghost sm" data-flier="${k}" aria-label="${s?'Changer':'Choisir'} la bobine, ${t}">${s?'Changer':'Choisir'}</button>`:''}</span></li>`}).join('')}</ul></div>`;
+}
+$('#printers').addEventListener('click',e=>{const b=e.target.closest('[data-fneuf],[data-flier]');if(!b||!canWrite())return;const p=liveP(),x=filsDe(p).find(y=>cleF(y)===(b.dataset.fneuf||b.dataset.flier));if(!x)return;
+  if(b.dataset.fneuf)newSpool(neuve(x),id=>lierBobine(p.id,x,id));
+  else{const c=bobineDe(x,S.spools,p.liens).s;edit({title:placeF(x,p),html:`<label class="w">Quelle bobine de votre stock est ici ?<select name="s" required><option value="">Choisir…</option>${S.spools.map(s=>`<option value="${esc(s.id)}"${s===c?' selected':''}>${esc(s.name)} (${num(s.g)} g)</option>`).join('')}</select></label><p class="note">L'imprimante annonce : ${esc(nomF(x))}${x.type?`, ${esc(x.type)}`:''}. PrintHub garde ce choix tant que ce filament reste à cette place.</p>`,
+    save:d=>{if(!d.get('s'))return['s','Choisissez une bobine'];lierBobine(p.id,x,d.get('s'));toast('Bobine reliée')}})}});
 function drawPrinters(){
   $('#nolive').hidden=!!liveM()||!S.printers.length;$('#prnew').hidden=!S.printers.length;
   if(!S.printers.length){setHtml($('#printers'),`<div class="empty"><b>Aucune imprimante</b>Ajoutez-la pour suivre vos impressions.<div class="btns"><button class="act" data-newp>Ajouter une imprimante</button></div></div>`);return}
   const lp=liveP();
   setHtml($('#printers'),S.printers.map(p=>{
-    const j=p.job,sp=by('spools',j?j.spool:p.spool),f=j&&(vueDe(j)||by('files',j.f)),q=qSort(S.queue.filter(x=>x.p===p.id));
+    const j=p.job,sp=j?by('spools',j.spool):bobinePosee(p),f=j&&(vueDe(j)||by('files',j.f)),q=qSort(S.queue.filter(x=>x.p===p.id));
     const isL=p===lp,m=isL?liveM():null,l=liveJob(p),dir=l&&l.k==='direct',over=l&&l.k==='over';
     const pct=jobPct(p),done=j&&(over||(!dir&&pct>=100)),out=!j&&active(m);
     const end={terminee:'Terminée',arretee:'Arrêtée',inconnue:'À vérifier'};
     const st=m&&m.etat===14?['fail',m.libelle]:over?[l.fin==='arretee'?'fail':'done',end[l.fin]]:dir||out?[m.pause?'idle':'run',m.libelle]:!j?['idle',m&&m.etat!==1&&!m.impression?m.libelle:'Libre']:done?['done','Durée écoulée']:['run',l&&l.k==='wait'?'En attente':'En impression'];
     const [tn,tb]=j&&!done&&sp?(MATS[sp.mat]||MATS.PLA).t:['—','—'];
-    const spec=`Buse ${num(p.noz,1)} mm · ${j&&j.parts&&j.parts.length?esc(nomBobs(j)):sp?`${esc(sp.name)} (${num(sp.g)} g)`:'aucune bobine'} · ${m?'<b class="on">connectée</b>':'non connectée'}`;
+    const spec=`Buse ${num(p.noz,1)} mm · ${j&&j.parts&&j.parts.length?esc(nomBobs(j)):sp?`${esc(sp.name)} (${num(sp.g)} g)`:'aucune bobine indiquée'} · ${m?'<b class="on">connectée</b>':'non connectée'}`;
     let body,btn='';
     if(j){
       const el=dir&&m.ecoule!=null?m.ecoule/60:over?l.dur:j.min*pct/100,left=dir?m.reste!=null?m.reste/60:null:j.min-el;
@@ -1316,14 +1363,14 @@ function drawPrinters(){
         <small>${nx?esc(nomBobs(nx)):'File d\'attente vide'}${q.length>1?` · ${q.length} en attente`:''}</small></div></div>`;
       const der=S.history.filter(h=>h.p===p.id).reduce((a,h)=>!a||h.at>a.at?h:a,null);
       if(m||der)body+=`<div class="kv ${m?'lib':'k1'}">${m?cell('Buse',deg(m.buse))+cell('Plateau',deg(m.plateau)):''}${cell('Dernière impression',der?`${esc(der.name)} <small>${der.ok?'réussie':'échouée'} le ${new Date(der.at).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}</small>`:'Aucune')}</div>`;
-      if(nx)body+=`<p class="nxt"><span>Avant de lancer : <b>videz le plateau</b>${nx.parts&&nx.parts.length?` et <b>vérifiez les bobines : ${esc(nx.parts.map(x=>`filament ${x.fi}, ${(by('spools',x.spool)||{}).name||'?'}`).join(' ; '))}</b>`:ns&&ns.id!==p.spool?` et <b>montez la bobine ${esc(ns.name)}</b>`:''}.</span></p>`;
+      if(nx)body+=`<p class="nxt"><span>Avant de lancer : <b>videz le plateau</b>${nx.parts&&nx.parts.length?` et <b>vérifiez les bobines : ${esc(nx.parts.map(x=>`filament ${x.fi}, ${(by('spools',x.spool)||{}).name||'?'}`).join(' ; '))}</b>`:ns&&!(chargees(p)?estChargee(ns,chargees(p)):ns.id===p.spool)?` et <b>montez la bobine ${esc(ns.name)}</b>`:''}.</span></p>`;
       btn=nx?`<button class="act pri" data-next="${esc(nx.id)}">Suivre cette impression</button>`:`<button class="${S.files.length&&S.spools.length?'act pri':'ghost'}" data-start="${esc(p.id)}">Nouvelle impression</button>`;
     }
     if((j||out)&&q.length)body+=`<p class="nxt"><span>Ensuite : <b>${esc(q[0].name)}</b>${q[0].spool!==(j?j.spool:p.spool)&&by('spools',q[0].spool)?` avec ${esc(nomBobs(q[0]))}`:''} · ${q.length} en attente</span><button class="link" type="button" data-go="impressions">Voir la file</button></p>`;
     const prints=S.history.filter(h=>h.p===p.id),hrs=prints.reduce((a,h)=>a+h.min,0)/60;
     const mt=p.maint?`entretien le ${new Date(p.maint).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}`:'entretien non noté';
     return `<article class="card pr"><header><div><h2>${esc(p.name)}</h2><div class="spec">${spec}</div></div><span class="st ${st[0]}">${esc(st[1])}</span></header>
-    ${alertsOf(m)}${isL&&!m&&live!==null?`<p class="lk">${esc(live?live.message:'Le programme du Mac ne répond plus : relancez « Lancer PrintHub ».')}</p>`:''}${body}
+    ${alertsOf(m)}${isL&&!m&&live!==null?`<p class="lk">${esc(live?live.message:'Le programme du Mac ne répond plus : relancez « Lancer PrintHub ».')}</p>`:''}${body}${isL?drawFils(p):''}
     <div class="foot"><span class="ft">${prints.length} impression${prints.length>1?'s':''} · ${num(hrs)} h · ${mt}</span><span><button class="ghost sm" data-maint="${esc(p.id)}">Entretien fait</button> <button class="ghost sm" data-edit="${esc(p.id)}">Modifier</button></span>${btn}</div></article>`}).join(''));
 }
 function endJob(p,ok,pf,why){
@@ -1348,7 +1395,7 @@ $('#printers').addEventListener('click',e=>{
     if(multi(f))chPlaque(f,plaqueSur(f,m.fichier));show('impressions');$('#pf').value=f.id;$('#pp').value=b.dataset.track;update();window.scrollTo(0,0);toast(`Choisissez la bobine, puis cliquez sur « ${$('#go').textContent} »`)}
   if(b.dataset.next){const q=by('queue',b.dataset.next),f=q&&vueDe(q),p=q&&by('printers',q.p);if(!f||!p){oops('Fichier ou imprimante introuvable');return}
     launch(p,f,q.spool,q.infill,q.walls,q.id,[],q.parts)}
-  if(b.dataset.start){show('impressions');$('#pp').value=b.dataset.start;update()}
+  if(b.dataset.start){show('impressions');const p=by('printers',b.dataset.start),s=p&&bobinePosee(p);$('#pp').value=b.dataset.start;if(s)$('#ps').value=s.id;update()}
   if(b.dataset.maint&&canWrite()){const p=by('printers',b.dataset.maint);withUndo('Entretien noté',()=>{put('printers',{...p,maint:Date.now()})})}
 });
 let day=new Date().toDateString();
@@ -1356,7 +1403,7 @@ setInterval(()=>{if(!$('#tableau').hidden)drawPrinters();const d=new Date().toDa
 
 /* ---------- État réel de l'imprimante, par le relais du Mac (dossier relais/), en lecture seule ---------- */
 function drawLive(d){ // carte à part seulement si on ne sait pas quelle imprimante de PrintHub est suivie
-  live=d||false;trackLive();drawPrinters();
+  const f0=JSON.stringify(liveM()&&liveM().filaments||0);live=d||false;trackLive();drawPrinters();if(ready&&JSON.stringify(liveM()&&liveM().filaments||0)!==f0)update(); // les conseils dépendent des filaments chargés
   if(liveP()||!ready){setHtml($('#live'),'');return}
   const m=liveM(),on=active(m),pct=on?Math.min(100,Math.max(0,+m.pct||0)):0;
   setHtml($('#live'),`<article class="card pr" style="margin-bottom:16px"><header><div><h2>En direct</h2><div class="spec">${esc(m&&live.modele||'Imprimante')} · lecture seule</div></div><span class="st ${on?'run':'idle'}">${esc(m?m.libelle:'Non connectée')}</span></header>${alertsOf(m)}
@@ -1753,6 +1800,9 @@ const nomBobs=x=>x.parts&&x.parts.length?[...new Set(x.parts.map(y=>(by('spools'
 function drawCons(f,l,p){ // conseils pour la bobine et l'imprimante choisies
   const el=$('#cons'),m=new Map();for(const x of l)if(x.f.cfg)for(const y of conseils(x.f.cfg,ctxDe(f,x.pl,x.s,p))){const k=y.k+y.x;if(!m.has(k))m.set(k,{...y,pl:[]});m.get(k).pl.push(x.pl)}
   for(const x of l)for(const y of x.fs||[])if(y.s!==x.s)for(const z of conseils([`filament_type=${y.x.mat}`],{bob:y.s}).filter(z=>z.k==='matiere'))m.set(`${x.pl}-${y.fi}`,{...z,t:`Filament ${y.fi} : mauvaise matière`,pl:[x.pl]});
+  for(const x of l)for(const y of x.fs?x.fs.map(y=>({s:y.s,col:y.x.col,n:`Filament ${y.fi} : `})):x.pl?[{s:x.s,col:x.f.col,n:''}]:[])if(autreCouleur(y,y.s))m.set(`c${x.pl}-${y.n}`,{g:'avis',t:`${y.n}${y.n?'a':'A'}utre couleur`,x:`La bobine ${y.s.name} n'a pas la couleur choisie dans le G-code. Vérifiez la bobine, sauf si c'est voulu.`,pl:[x.pl]});
+  for(const{s,r}of l.length&&l.every(x=>x.e)?finBasse(l,SEUIL):[])m.set('b'+s.id,{g:'avis',t:'Bobine presque vide après l\'impression',x:`Il restera environ ${num(r)} g sur ${s.name}. Prévoyez une autre bobine.`,pl:l.map(x=>x.pl)});
+  const ch=p&&!p.job&&l.length?chargees(p):null;if(ch)for(const s of new Set(l.flatMap(x=>(x.fs||[x]).map(y=>y.s))))if(!estChargee(s,ch))m.set('i'+s.id,{g:'avis',t:`${s.name} n'est pas dans l'imprimante`,x:`Elle annonce : ${ch.map(c=>c.s?c.s.name:nomF(c.x)).join(', ')}. Chargez la bonne bobine avant de lancer, ou choisissez-en une autre.`,pl:l.map(x=>x.pl)});
   const a=[...m.values()],av=a.filter(y=>y.g==='avis'),id=a.length-av.length;el.hidden=!a.length;
   const h=!a.length?'':av.map(y=>`<p class="al hz"><b>⚠ ${l.length>1&&y.pl.length<l.length?`Plaque ${y.pl.join(', ')} : `:''}${esc(y.t)}.</b> ${esc(y.x)}</p>`).join('')+`<p class="note">${id>1?`${id} ${av.length?'autres ':''}conseils facultatifs. `:id?`1 ${av.length?'autre ':''}conseil facultatif. `:''}<button type="button" class="link" id="consv">Voir le détail</button></p>`;
   if(el._h!==h)el.innerHTML=el._h=h;
@@ -1804,9 +1854,9 @@ function update(){
   const bz=!miss&&p&&p.job;$('#go').disabled=$('#queue').disabled=!!miss;$('#go').hidden=!!bz;$('#queue').classList.toggle('pri',!!bz);
   $('#ghint').textContent=miss?'':bz?`${p.name} est occupée : ajoutez cette impression à la file, vous la suivrez ensuite depuis le tableau de bord.`:'PrintHub suit l\'impression et le filament, il ne démarre pas l\'imprimante : lancez-la depuis Elegoo Slicer ou sur son écran.';
   const hz=!miss&&f&&hauteur(f);$('#hchk').hidden=!hz;$('#hchk').textContent=hz?'⚠ '+hz.txt:'';
+  if(!miss)for(const x of l)calcul(x,+$('#pi').value,+$('#pw').value);
   drawCons(f,miss||!f||!p?[]:l,p);
   if(miss||!f||!s||!p){$('#est').innerHTML='';$('#chk').className='chk warn';$('#chk').textContent=miss;return false}
-  for(const x of l)calcul(x,+$('#pi').value,+$('#pw').value);
   const fl=!mu&&l[0].fs,e=l[0].e,tot=k=>l.reduce((a,x)=>a+k(x),0),G=tot(x=>x.e.g),M=tot(x=>x.e.min),n=l.length;
   $('#go').textContent=mu?`Suivre la plaque ${l[0].pl}`:'Suivre cette impression';$('#queue').textContent=mu?n>1?`Ajouter les ${n} plaques à la file`:`Ajouter la plaque ${l[0].pl} à la file`:'Ajouter à la file';
   if(mu&&n>1&&!bz)$('#ghint').textContent=`La plaque ${l[0].pl} sera suivie tout de suite, ${n>2?'les autres passeront':'l\'autre passera'} en tête de la file. `+$('#ghint').textContent;
@@ -1913,7 +1963,7 @@ $('#sx').addEventListener('click',()=>$('#sum').close());
 $('#scopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(sumText);toast('Résumé copié')}catch(e){oops('Copie refusée par le navigateur')}});
 
 /* ---------- Filament ---------- */
-const lowOf=s=>s.g<150,stockBar=s=>`<div class="bar ${lowOf(s)?'lo':''}"><b style="width:${Math.min(100,s.g/(s.net||1000)*100)}%"></b></div>`; // même code couleur partout : orange = stock bas
+const lowOf=s=>s.g<SEUIL,stockBar=s=>`<div class="bar ${lowOf(s)?'lo':''}"><b style="width:${Math.min(100,s.g/(s.net||1000)*100)}%"></b></div>`; // même code couleur partout : orange = stock bas
 function drawSpools(){
   if(!S.spools.length){$('#spools').innerHTML=`<div class="empty"><b>Aucune bobine</b>Ajoutez vos bobines, puis pesez-les pour connaître le poids exact restant.</div>`;return}
   $('#spools').innerHTML=S.spools.map(s=>{const low=lowOf(s),col=/^#[0-9a-f]{6}$/i.test(s.col)?s.col:'#888888';
@@ -1941,6 +1991,8 @@ function drawOverview(){
     ['c','Coût ce mois',eur(sum(cur,'cost')),`${eur(sum(prev,'cost'))} en ${pm}`,'Filament et électricité'],
     ['t','Temps machine ce mois',hrs(sum(cur,'min')),`${hrs(sum(prev,'min'))} en ${pm}`]]
     .map(([i,k,v,n,t])=>`<div class="kpi"${t?` title="${t}"`:''}><span><i><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[i]}</svg></i>${k}</span><strong>${v}</strong><small>${n}</small></div>`).join('');
+  const bl=basses(S.spools,SEUIL);$('#bas').hidden=!bl.length;
+  setHtml($('#bas'),bl.length?`<p class="al hz"><b>⚠ ${bl.length>1?`${num(bl.length)} bobines bientôt vides`:'Bobine bientôt vide'}.</b> ${bl.map(s=>`${esc(s.name)} : il reste ${num(Math.max(0,s.g))} g`).join(' · ')}. <button class="link" type="button" data-go="filament">Voir mes bobines</button></p>`:'');
   const tot=S.spools.reduce((a,s)=>a+(s.g||0),0),cap=S.spools.reduce((a,s)=>a+(s.net||0),0),n=S.spools.length;
   $('#stock').innerHTML=`<div class="ch"><h2>Stock de filament</h2><button class="link" type="button" data-go="filament">Gérer</button></div>`+(n?`<div class="gauge">${ring(cap?Math.min(100,tot/cap*100):0,'restant')}<div><strong>${num(tot)} g<em>${kg(tot)} sur ${n} bobine${n>1?'s':''}</em></strong></div></div>
     <div class="mini">${S.spools.map(s=>{const low=lowOf(s),col=/^#[0-9a-f]{6}$/i.test(s.col)?s.col:'#888888';

@@ -13,7 +13,7 @@
 | **Tableau de bord** | Avancement estimé, heure de fin, filament, coût et temps machine du mois |
 | **Bibliothèque** | Import STL, OBJ, 3MF et G-code, avec poids et durée lus dans le G-code, par glisser-déposer ou par bouton. Recherche par mots et par tags combinés, filtres (favoris, moins d'une heure, moins de 20 g, assez de filament…) et tags suggérés. Alerte si la hauteur du G-code ne correspond pas à celle du modèle. Réglages de découpe expliqués en français simple, avec des conseils selon la bobine, la buse et le plateau. Recherche en ligne sur Printables, MakerWorld, Thingiverse, Cults3D et Yeggi. Plusieurs découpages d'un même modèle gardés et comparés (durée, poids, coût, réglages). Contrôle du mode « Par objet » des projets 3MF. Lecture et comparaison des profils d'Elegoo Slicer (`.json` ou `.zip`) |
 | **Impressions** | Estimation du filament et du coût, électricité comprise, file d'attente à réordonner. Projets à plusieurs plaques, avec une bobine par plaque et un rappel pour vider le plateau. Une bobine par filament quand une plaque en utilise plusieurs |
-| **Filament** | 25 matières et variantes (PETG rapide, PLA soie, TPU rapide…), stock par bobine, pesée sur balance, alerte quand il reste peu de fil |
+| **Filament** | 25 matières et variantes (PETG rapide, PLA soie, TPU rapide…), stock par bobine, pesée sur balance, alerte au seuil de votre choix quand il reste peu de fil |
 | **Historique** | Réussites et échecs avec leur raison, résumé par période |
 
 ## Huit ambiances
