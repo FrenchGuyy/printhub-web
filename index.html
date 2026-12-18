@@ -446,7 +446,7 @@ document.querySelectorAll('[data-logo]').forEach(el=>el.innerHTML=PrintHubLogo({
 
   <section id="fichiers" hidden>
     <div class="top">
-      <div><h2>Vos modèles</h2><p>Importez un STL, un OBJ ou un 3MF pour l'aperçu 3D, puis le G-code exporté d'Elegoo Slicer pour le poids exact : il est associé au modèle du même nom. Vous pouvez aussi glisser les fichiers sur la page.</p></div>
+      <div><h2>Vos modèles</h2><p id="bibt">Importez un STL, un OBJ ou un 3MF pour l'aperçu 3D, puis le G-code exporté d'Elegoo Slicer pour le poids exact : il est associé au modèle du même nom. Vous pouvez aussi glisser les fichiers sur la page.</p></div>
       <div class="btns" style="margin:0"><label class="act pri">+ Ajouter un fichier<input type="file" id="up" accept=".stl,.obj,.3mf,.gcode,.gco,.g,.json,.zip" multiple hidden></label></div>
     </div>
     <details class="card net" id="net"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c-4.6 5-4.6 12 0 17M12 3.5c4.6 5 4.6 12 0 17"/></svg>Chercher un modèle en ligne</summary>
@@ -1197,6 +1197,17 @@ const placeDe=(s,ch)=>{const c=ch.find(c=>c.s===s);return c?cleF(c.x):''};
 const faceDe=p=>!p||!PLATEAUX[p]?'':/texturée/.test(PLATEAUX[p][0])?'A':'B';
 const cleG=x=>[x.gfile,x.len||'',x.g||'',x.min||''].join('|');
 
+/* ---------- Découpe par ElegooSlicer : noms des profils officiels, en français ---------- */
+const decoupable=f=>/\.(stl|obj)$/i.test(f.name)&&!(f.npl>1);
+const PROFMAT={'PLA+ rapide':'Rapid PLA+','PLA mat':'PLA Matte','PLA soie':'PLA Silk','PLA pailleté':'PLA Sparkle','PLA marbre':'PLA Marble','PLA translucide':'PLA Translucent','PLA phosphorescent':'PLA Glow','PLA bois':'PLA Wood','PETG rapide':'Rapid PETG','PETG translucide':'PETG Translucent',TPU:'TPU 95A','TPU rapide':'Rapid TPU 95A'};
+const courtMat=id=>id.replace(/^Elegoo /,'').replace(/ @.*$/,'');
+const profilMat=(mat,l)=>(l.find(x=>courtMat(x.id)===(PROFMAT[mat]||mat))||{}).id||'';
+const nomMat=id=>{const c=courtMat(id);return Object.keys(PROFMAT).find(k=>PROFMAT[k]===c)||c};
+const QUAL={'Extra Fine':'Extra fine',Fine:'Très fine',Optimal:'Fine',Standard:'Normale',Strength:'Solide',Draft:'Rapide','Extra Draft':'Très rapide'};
+const motQual=id=>(id.match(/mm (.+?) @/)||['',''])[1];
+const nomQual=q=>`${QUAL[motQual(q.id)]||motQual(q.id)||q.id} · ${num(q.couche,2)} mm`;
+const nomDecoupe=(n,mat,couche)=>`${n.replace(/\.[^.]+$/,'')}_${courtMat(mat)}_${couche}.gcode`;
+
 /* ---------- Commandes de l'imprimante : ce qui est possible selon son état (le programme du Mac vérifie encore une fois) ---------- */
 function permis(nom,m){if(!m)return false;const on=!!m.impression&&!m.finie&&!m.arretee,libre=m.etat===1;
   return!!({pause:on&&!m.pause,reprendre:on&&m.pause,arreter:on,vitesse:on,temperature:libre||on||m.etat===13,lumiere:true,supprimer:true}[nom]??libre)}
@@ -1454,11 +1465,12 @@ if(RELAIS){const tick=async()=>{await lireImp();setTimeout(tick,3000)};tick();
   look();setInterval(look,5000);document.addEventListener('visibilitychange',look)}
 
 /* ---------- Envoyer et imprimer, par le programme du Mac ---------- */
-/* Les G-code importés sont gardés dans ce navigateur, pour pouvoir les envoyer ; jamais dans les sauvegardes */
+/* Les G-code importés (et les STL et OBJ, pour les découper) sont gardés dans ce navigateur ; jamais dans les sauvegardes */
 async function gcodes(mode,f){const db=await new Promise((ok,ko)=>{const r=indexedDB.open('printhub-gcodes',1);r.onupgradeneeded=()=>r.result.createObjectStore('g');r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)});
   try{return await new Promise((ok,ko)=>{const t=db.transaction('g',mode),r=f(t.objectStore('g'));t.oncomplete=()=>ok(r&&r.result);t.onerror=t.onabort=()=>ko(t.error)})}finally{db.close()}}
 function garderG(x,txt){if(RELAIS)gcodes('readwrite',s=>s.put(new Blob([txt]),cleG(x))).catch(()=>{})} // en cas d'échec, le fichier sera demandé au lancement
-async function trierG(){if(!S.files.length)return;const ok=new Set(S.files.flatMap(f=>[f,...decoupages(f)]).flatMap(d=>[d,...(d.plates||[])]).map(cleG));
+function garderM(id,f){if(RELAIS&&f.size<=2e8)gcodes('readwrite',s=>s.put(new Blob([f]),'m:'+id)).catch(()=>{})} // sinon, le modèle sera demandé à la découpe
+async function trierG(){if(!S.files.length)return;const ok=new Set(S.files.flatMap(f=>[f,...decoupages(f)]).flatMap(d=>[d,...(d.plates||[])]).map(cleG).concat(S.files.map(f=>'m:'+f.id)));
   try{const l=await gcodes('readonly',s=>s.getAllKeys()),v=l.filter(k=>!ok.has(k));if(v.length)await gcodes('readwrite',s=>{v.forEach(k=>s.delete(k))})}catch(e){}}
 let monEnvoi=null; // envoi demandé depuis cette page : {id, fait}
 const envoiOn=()=>{const v=live&&live.envoi;return v&&(v.etat==='envoi'||v.etat==='lancement')?v:null};
@@ -1496,6 +1508,52 @@ function suivreEnvoi(){ // appelé à chaque nouvelle de l'imprimante
 function noterLancee(id,...a){const p=by('printers',id);if(!p||!launch(p,...a))return;const q=by('printers',id),m=liveM();
   if(q&&q.job&&active(m)){put('printers',{...q,job:{...q.job,live:true,task:m.tache||'',pct:+m.pct||0}});drawPrinters()}}
 const bobsDe=(s,parts)=>n=>{const x=(parts||[]).find(x=>x.fi===n);return x?by('spools',x.spool):s};
+
+/* ---------- Découper un modèle, par ElegooSlicer, sans ouvrir sa fenêtre ---------- */
+let decOn=null; // découpe en cours : {id, stop}
+if(RELAIS)$('#bibt').textContent='Importez un STL ou un OBJ, puis « Découper… » : ElegooSlicer prépare le G-code sans s\'ouvrir. Pour un 3MF, importez aussi le G-code exporté d\'Elegoo Slicer : il est associé au modèle du même nom. Vous pouvez aussi glisser les fichiers sur la page.';
+async function openDec(f){
+  if(!canWrite())return;if(decOn){oops('Une découpe est déjà en cours');return}
+  let c=null,m=null;
+  try{const x=await fetch('/api/decoupe');c=x.ok?await x.json():{erreur:'Quittez PrintHub (Cmd + Q), puis ouvrez-le de nouveau pour pouvoir découper.'}}catch(e){c={erreur:'Le programme du Mac ne répond pas. Ouvrez PrintHub depuis le bureau.'}}
+  if(c.erreur){oops(c.erreur);return}
+  try{m=await gcodes('readonly',s=>s.get('m:'+f.id))||null}catch(e){}
+  if($('#ed').open||!by('files',f.id))return;
+  const p=liveP()||seule(),bs=Object.keys(c.buses),b0=bs.includes(String(p&&p.noz))?String(p.noz):bs.includes('0.4')?'0.4':bs[0],fl=filsDe(p),face=p?faceDe(p.plat):'';
+  const bob=p&&bobinePosee(p)||(S.spools.length?spoolFor(f):null),act=fl.find(x=>x.actif)||fl[0],mat=profilMat(bob?bob.mat:act?neuve(act).mat:'',c.matieres);
+  const types=[...new Set(c.matieres.map(x=>x.type))];
+  const quals=b=>c.buses[b].map(q=>`<option value="${esc(q.id)}"${motQual(q.id)==='Standard'?' selected':''}>${esc(nomQual(q))}</option>`).join('');
+  edit({title:'Découper ce modèle',ok:'Découper',html:`<p class="note"><b>${esc(f.name)}</b> · ElegooSlicer prépare le G-code sans s'ouvrir, avec les profils officiels de la Centauri 2. Rien n'est envoyé à l'imprimante.</p>
+    ${m?'':`<label class="w">Fichier du modèle<input type="file" name="mod" accept=".stl,.obj" required></label><p class="note" id="mon">PrintHub ne l'a pas gardé : choisissez-le une fois.</p>`}
+    <label class="w">Filament<select name="mat" required><option value="">Choisir…</option>${types.map(t=>`<optgroup label="${esc(t)}">${c.matieres.filter(x=>x.type===t).map(x=>`<option value="${esc(x.id)}"${x.id===mat?' selected':''}>${esc(nomMat(x.id))} · buse ${num(x.buse)} °C, plateau ${num(x.plateau)} °C</option>`).join('')}</optgroup>`).join('')}</select></label>
+    <label>Buse (mm)<select name="buse">${bs.map(b=>`<option value="${esc(b)}"${b===b0?' selected':''}>${num(+b,1)}</option>`).join('')}</select></label>
+    <label>Qualité<select name="qual">${quals(b0)}</select></label>
+    <label>Remplissage (%)<input type="number" name="taux" min="0" max="100" step="1" inputmode="numeric"></label>
+    <label>Face du plateau vers le haut<select name="face" required><option value="">Choisir…</option><option value="A"${face==='A'?' selected':''}>Face A, texturée</option><option value="B"${face==='B'?' selected':''}>Face B, lisse</option></select></label>
+    <p class="note">Remplissage : 0 % donne une pièce creuse, 100 % une pièce pleine. Plus il est élevé, plus la pièce est solide, lourde et longue à imprimer.</p>
+    <label class="ck"><input type="checkbox" name="sup">Ajouter des supports, si la pièce a des parties dans le vide</label>
+    <label class="ck"><input type="checkbox" name="bord" checked>Ajouter une bordure au sol si ElegooSlicer la juge utile</label>
+    <label class="ck"><input type="checkbox" name="tour">Tourner la pièce pour mieux la poser</label>`,
+    save:d=>{if(!m)return['mod','Choisissez le fichier du modèle'];if(decOn){oops('Une découpe est déjà en cours');return false}
+      const q=c.buses[d.get('buse')].find(x=>x.id===d.get('qual'));
+      lancerDec(f,m,q,{type:f.name.split('.').pop().toLowerCase(),buse:d.get('buse'),qualite:q.id,matiere:d.get('mat'),plateau:d.get('face'),supports:!!d.get('sup'),bordure:!!d.get('bord'),remplissage:d.get('taux')===''?null:+d.get('taux'),tourner:!!d.get('tour')})}});
+  const e=k=>$(`#edb [name=${k}]`),conseil=()=>(c.buses[e('buse').value].find(x=>x.id===e('qual').value)||{}).remplissage??'';
+  let vu=conseil();e('taux').value=vu; // valeur conseillée ; elle suit la qualité tant qu'elle n'a pas été changée
+  const taux=()=>{const t=e('taux');if(t.value===''||t.value===String(vu))t.value=conseil();vu=conseil();t.placeholder=vu};
+  taux();e('qual').addEventListener('input',taux);e('buse').addEventListener('input',()=>{e('qual').innerHTML=quals(e('buse').value);taux()});
+  if(e('mod'))e('mod').addEventListener('change',async()=>{m=null;const x=e('mod').files[0],n=$('#mon');if(!x)return;let o=null;try{o=await maille(x)}catch(z){}
+    const v=o&&measure(o);if(!v||!(v.vol>0)||x.name.split('.').pop().toLowerCase()!==f.name.split('.').pop().toLowerCase()||['vol','hgt'].some(k=>f[k]>0&&Math.abs(v[k]-f[k])>.005*f[k])){n.textContent='Ce fichier ne correspond pas à ce modèle. S\'il a changé, ajoutez-le de nouveau dans la Bibliothèque.';return}
+    m=x;n.textContent='C\'est le bon fichier.';garderM(f.id,x)});
+}
+async function lancerDec(f,m,q,o){
+  const c=decOn={id:f.id,stop:new AbortController()};
+  try{const x=await fetch('/api/decoupe',{method:'POST',headers:{'Content-Type':'application/octet-stream','X-PrintHub':encodeURIComponent(JSON.stringify(o))},body:m,signal:c.stop.signal});
+    if(!x.ok)throw Error((await x.json().catch(()=>({}))).erreur||'La découpe a échoué.');
+    const g=await x.blob();if(!by('files',f.id))return;
+    if(await addFile(new File([g],nomDecoupe(f.name,o.matiere,q.couche)),0,null,{mdl:f.id,tourne:o.tourner})){const y=by('files',f.id);toast(`${f.name} est découpé : ${fmt(y.min||0)}, ${num(y.g||0,1)} g. « Imprimer » pour la suite.`)}
+  }catch(e){if(e.name==='AbortError')toast('Découpe annulée');else oops(e instanceof TypeError?'Le programme du Mac ne répond pas.':e.message)}
+  finally{decOn=null;drawAll()}
+}
 
 /* ---------- Commandes : un clic, un ordre, jamais renvoyé tout seul ---------- */
 const cmdOk=()=>!!liveM()&&'ventilos'in liveM(); // l'ancien programme ne sait pas commander
@@ -1673,8 +1731,8 @@ function drawFiles(){
     <div><h3>${esc(f.name)}</h3><p>v${f.ver||1} · ${fmt(e.min)} · ${num(e.g,1)} g (${e.how})${f.npl>1?f.plates&&f.plates.length<f.npl?` · ${f.plates.length} plaque${f.plates.length>1?'s':''} sur ${f.npl} seulement`:` · ${f.npl} plaques`:f.L?` · ${f.L} couches`:''}</p>
     <div>${f.len||f.g?'<span class="tag ex">G-code</span>':''}${(f.tags||[]).map(t=>`<button type="button" class="tag" data-ft="${esc(norm(t))}" aria-pressed="${flt.t.has(norm(t))}" title="Filtrer avec ce tag">${esc(t)}</button>`).join('')}</div>
     ${f.npl>1?`<ul class="pls">${Array.from({length:f.npl},(_,i)=>{const p=(f.plates||[]).find(x=>x.pl===i+1),nom=(f.pnoms||[])[i],k=p&&plOk(f,p.pl),x=p&&estP(f,p);return`<li>${p?`<i class="pt" style="background:${rgb(p.col)?p.col:'transparent'}"></i>`:'<i class="pt"></i>'}<span><b>Plaque ${i+1}</b>${nom?` « ${esc(nom)} »`:''} · ${p?`${num(x.g,1)} g · ${fmt(x.min)}${p.mat?` · ${esc(p.mat)}`:''}${p.nf>1?` · ${num(p.nf)} filaments`:''}${k?` · réussie ${k} fois`:''}`:'G-code à importer'}</span></li>`}).join('')}</ul>`:''}
-    ${ligneFils(f)}${ligneReg(f)}${ligneDecs(f)}${(aDec(f)?[]:f.seqs||[]).map(x=>`<p class="al hz"><b>⚠ Mode « Par objet »${f.npl>1?`, plaque ${num(x.pl)}`:''}.</b> ${esc(x.x)}</p>`).join('')}<div class="hist">${st.n&&mu?`Projet complet imprimé <b>${Math.min(...Array.from({length:f.npl},(_,i)=>plOk(f,i+1)))} fois</b> · ${st.n} impression${st.n>1?'s':''} · dernière le ${dateFr(st.last.at)}`:st.n?`Imprimé <b>${st.n} fois</b> · <b>${st.ok}</b> réussie${st.ok>1?'s':''} · dernière le ${dateFr(st.last.at)}`:'Jamais imprimé'}</div>${hauteur(f)?`<p class="al hz"><b>⚠ Hauteur à vérifier.</b> ${esc(hauteur(f).txt)} <button type="button" class="link" data-hok="${esc(f.id)}">C'est normal</button></p>`:''}</div>
-    <div class="btns"><button type="button" class="star" data-fav="${esc(f.id)}" aria-pressed="${!!f.fav}" aria-label="Favori : ${esc(f.name)}" title="${f.fav?'Retirer des favoris':'Ajouter aux favoris'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg></button><button class="act pri" data-plan="${esc(f.id)}">Imprimer</button><details class="menu"><summary aria-label="Autres actions pour ${esc(f.name)}" title="Autres actions">⋯</summary><div>${st.n?`<button type="button" data-hist="${esc(f.id)}">Voir l'historique</button>`:''}${cfgs(f).length?`<button type="button" data-reg="${esc(f.id)}">Réglages de découpe</button>`:''}${decoupages(f).length?`<button type="button" data-cmp="${esc(f.id)}">${decoupages(f).length>1?'Comparer les découpages':'Comparer…'}</button>`:''}<button type="button" data-tags="${esc(f.id)}">Modifier les tags</button><button type="button" class="dng" data-delf="${esc(f.id)}">Supprimer</button></div></details></div></div>`}).join(''):`<div class="empty"><b>Aucun modèle ne correspond</b>${q.length?`Rien dans votre bibliothèque pour « ${esc($('#q').value.trim())} »${flt.q.size+flt.t.size?' avec ces filtres':''}.`:'Retirez un filtre ou un tag.'}<div class="btns">${flt.q.size+flt.t.size?'<button class="act" type="button" data-raz>Tout effacer</button>':''}${q.length?'<button class="act" type="button" data-net>Chercher en ligne</button>':''}</div></div>`;
+    ${decOn&&decOn.id===f.id?'<p class="rl" role="status">Découpe en cours… <button type="button" class="link" data-decx>Annuler</button></p>':''}${ligneFils(f)}${ligneReg(f)}${ligneDecs(f)}${(aDec(f)?[]:f.seqs||[]).map(x=>`<p class="al hz"><b>⚠ Mode « Par objet »${f.npl>1?`, plaque ${num(x.pl)}`:''}.</b> ${esc(x.x)}</p>`).join('')}<div class="hist">${st.n&&mu?`Projet complet imprimé <b>${Math.min(...Array.from({length:f.npl},(_,i)=>plOk(f,i+1)))} fois</b> · ${st.n} impression${st.n>1?'s':''} · dernière le ${dateFr(st.last.at)}`:st.n?`Imprimé <b>${st.n} fois</b> · <b>${st.ok}</b> réussie${st.ok>1?'s':''} · dernière le ${dateFr(st.last.at)}`:'Jamais imprimé'}</div>${hauteur(f)?`<p class="al hz"><b>⚠ Hauteur à vérifier.</b> ${esc(hauteur(f).txt)} <button type="button" class="link" data-hok="${esc(f.id)}">C'est normal</button></p>`:''}</div>
+    <div class="btns"><button type="button" class="star" data-fav="${esc(f.id)}" aria-pressed="${!!f.fav}" aria-label="Favori : ${esc(f.name)}" title="${f.fav?'Retirer des favoris':'Ajouter aux favoris'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg></button>${RELAIS&&decoupable(f)&&!aDec(f)?`<button type="button" class="act" data-dec="${esc(f.id)}"${decOn?' disabled':''}>Découper…</button>`:''}<button class="act pri" data-plan="${esc(f.id)}">Imprimer</button><details class="menu"><summary aria-label="Autres actions pour ${esc(f.name)}" title="Autres actions">⋯</summary><div>${st.n?`<button type="button" data-hist="${esc(f.id)}">Voir l'historique</button>`:''}${RELAIS&&decoupable(f)&&aDec(f)?`<button type="button" data-dec="${esc(f.id)}"${decOn?' disabled':''}>Découper à nouveau…</button>`:''}${cfgs(f).length?`<button type="button" data-reg="${esc(f.id)}">Réglages de découpe</button>`:''}${decoupages(f).length?`<button type="button" data-cmp="${esc(f.id)}">${decoupages(f).length>1?'Comparer les découpages':'Comparer…'}</button>`:''}<button type="button" data-tags="${esc(f.id)}">Modifier les tags</button><button type="button" class="dng" data-delf="${esc(f.id)}">Supprimer</button></div></details></div></div>`}).join(''):`<div class="empty"><b>Aucun modèle ne correspond</b>${q.length?`Rien dans votre bibliothèque pour « ${esc($('#q').value.trim())} »${flt.q.size+flt.t.size?' avec ces filtres':''}.`:'Retirez un filtre ou un tag.'}<div class="btns">${flt.q.size+flt.t.size?'<button class="act" type="button" data-raz>Tout effacer</button>':''}${q.length?'<button class="act" type="button" data-net>Chercher en ligne</button>':''}</div></div>`;
 }
 /* Réglages de découpe : une ligne dans la bibliothèque, le détail dans une fenêtre */
 const cfgs=f=>f.plates?f.plates.map(p=>({pl:p.pl,c:p.cfg})):f.len||f.g?[{c:f.cfg}]:[];
@@ -1791,40 +1849,45 @@ $('#files').addEventListener('click',e=>{
   if(b.dataset.hok&&canWrite()){const f=by('files',b.dataset.hok);withUndo('Hauteur acceptée pour ce G-code',()=>{put('files',{...f,gzok:f.gz})});return}
   if(b.dataset.reg){closeMenus();openReg(by('files',b.dataset.reg),undefined,null)}
   if(b.dataset.cmp){closeMenus();openCmp(decoupages(by('files',b.dataset.cmp)).map(d=>({f:b.dataset.cmp,did:d.did})))}
+  if(b.dataset.dec){closeMenus();openDec(by('files',b.dataset.dec));return}
+  if('decx'in b.dataset){if(decOn)decOn.stop.abort();return}
   if(b.dataset.view)openView(by('files',b.dataset.view));
   if(b.dataset.tags){closeMenus();editTags(by('files',b.dataset.tags))}
   if(b.dataset.hist){closeMenus();show('historique');hMax=15;$('#hr').value='';drawHistory();$('#hf').value=b.dataset.hist;drawHistory()}
   if(b.dataset.delf&&canWrite()){const f=by('files',b.dataset.delf);if(!confirmX(b,f.id,drawFiles))return;
     withUndo(`${f.name} supprimé (l'historique est conservé)`,()=>{del('files',f.id)})}
 });
-async function addFile(file,pl,pcs){ // pl et pcs : numéro de plaque et pièces lus dans le .gcode.3mf
+async function maille(file){ // forme 3D d'un STL ou d'un OBJ, ou null
+  const ext=file.name.split('.').pop().toLowerCase();let o=null;
+  if(T&&ext==='stl'&&T.STLLoader){o=new T.Mesh(new T.STLLoader().parse(await file.arrayBuffer()));o.rotation.x=-Math.PI/2}
+  else if(T&&ext==='obj'&&T.OBJLoader)o=new T.OBJLoader().parse(await file.text());
+  return o}
+async function addFile(file,pl,pcs,dec){ // pl et pcs : numéro de plaque et pièces lus dans le .gcode.3mf ; dec : découpe faite ici, {mdl, tourne}
   if(file.name!==file.name.normalize('NFC'))file=new File([file],file.name.normalize('NFC'),{lastModified:file.lastModified});
   const ext=file.name.split('.').pop().toLowerCase();
   try{
     if(ext==='json'||ext==='zip')return await addProfils(file);
     if(ext==='3mf'){const z=await read3mf(file);if(z.plaques){const nom=file.name.replace(/(\.gcode)?\.3mf$/i,''),d=z.plaques.length===1?plaqueDe(nom):null;return addPlaques(d?d.proj:nom,z.plaques.map(x=>{const pl=d?d.n:x.pl;return{...x,pl,gfile:`${d?d.proj:nom}_plate_${pl}.gcode`}}),z)}if(z.gcode)return addFile(z.gcode,z.pl,z.pcs);var m3=z.obj,pj=z.npl>1?{npl:z.npl,pnoms:z.pnoms}:null,inf=z}
     if(['gcode','gco','g'].includes(ext)){
-      const txt=await file.text(),mp=modelFor(file.name),d=mp&&plaqueDe(mp.name)?null:plaqueDe(file.name)||plaqueNommee(file.name)||(pl&&mp&&mp.npl>1?{proj:base(mp.name),n:pl}:null);
+      const txt=await file.text(),mp=dec?by('files',dec.mdl):modelFor(file.name),d=dec||mp&&plaqueDe(mp.name)?null:plaqueDe(file.name)||plaqueNommee(file.name)||(pl&&mp&&mp.npl>1?{proj:base(mp.name),n:pl}:null);
       if(d)return addPlaques(d.proj,[{pl:d.n,txt,gfile:file.name}]);
       const g=parseGcode(txt);
       if(!g.len&&!g.g){oops(`Aucun poids trouvé dans ${file.name}`);return false}
       if(mp&&mp.npl>1){oops(`${mp.name} a ${mp.npl} plaques, et ${file.name} ne dit pas laquelle : ajoutez « _plate_1 » ou « _plate_2 » à la fin du nom du fichier. Si tout tient maintenant sur une plaque, réimportez d'abord le projet 3MF.`);return false}
       const img=g.img?await imgSmall(g.img):null;
-      const mdl=modelFor(file.name);
+      const mdl=mp;
       const same=S.files.find(f=>f.name===file.name);
       const avant=mdl?{...mdl}:same?{...same,ver:(same.ver||1)+1}:{id:nid(),name:file.name,ver:1,tags:[],added:Date.now()};
       const row=ajouterDec(avant,{len:g.len||null,g:g.g||null,min:g.min||null,L:g.L||avant.L||null,gz:g.z||null,gfile:file.name,cfg:g.cfg,nf:g.nf||null,fils:g.fils,chg:g.chg}),nd=decoupages(row).length;
       if(pcs&&pcs.length)row.pcs=pcs;
+      if(dec&&dec.tourne)row.gzok=row.gz; // hauteur différente, mais voulue
       if(!row.img&&img)row.img=img;
       put('files',row);garderG({gfile:file.name,len:g.len,g:g.g,min:g.min},txt);
       toast(nd>1&&nd>decoupages(avant).length?`Nouveau découpage de ${row.name} utilisé, l'ancien est gardé : voir « Comparer »`:mdl?`G-code associé à ${mdl.name} : poids exact`:`G-code importé : ${g.g?num(g.g,1)+' g':num(g.len/1000,2)+' m de fil'}`);
       if(hauteur(row))oops(`${row.name} : ${hauteur(row).txt}`);
       return true;
     }
-    let obj=null;var inf;
-    if(T&&ext==='stl'&&T.STLLoader){obj=new T.Mesh(new T.STLLoader().parse(await file.arrayBuffer()));obj.rotation.x=-Math.PI/2}
-    else if(m3)obj=m3;
-    else if(T&&ext==='obj'&&T.OBJLoader)obj=new T.OBJLoader().parse(await file.text());
+    var inf;const obj=m3||await maille(file);
     const old=S.files.find(f=>f.name===file.name),orph=old?null:orphanFor(file.name);
     const row=orph?{...orph,name:file.name}:old?{...old,ver:(old.ver||1)+1,...prendre({}),decs:decoupages(old)}:{id:nid(),name:file.name,ver:1,tags:[],added:Date.now()};
     if(obj){fixNormals(obj);paint(obj,hueOf(file.name));row.img=snap(obj);const m=measure(obj);const pareils=old&&old.vol>0&&['vol','hgt','dx','dz'].every(k=>Math.abs((old[k]||0)-m[k])<=.005*m[k]);if(!pareils&&old)row.decs=[]; // forme changée : les anciens découpages ne valent plus rien
@@ -1832,7 +1895,7 @@ async function addFile(file,pl,pcs){ // pl et pcs : numéro de plaque et pièces
     row.pcs=inf&&inf.pcs.length?inf.pcs:null;row.seqs=inf&&inf.seqs.length?inf.seqs:null;
     row.npl=pj?Math.max(pj.npl,row.plates&&row.npl||0):row.plates?row.npl:null;row.pnoms=pj?pj.pnoms:null;
     if(!obj&&!(row.tags||[]).includes('sans aperçu'))row.tags=[...(row.tags||[]),'sans aperçu'];
-    put('files',row);toast(orph?`Modèle associé au G-code ${orph.gfile||orph.name}`:old?`${file.name} : version ${row.ver} enregistrée`:pj?`Projet de ${pj.npl} plaques ajouté : importez aussi le G-code de chaque plaque`:'Modèle ajouté à la bibliothèque');
+    put('files',row);if(decoupable(row))garderM(row.id,file);toast(orph?`Modèle associé au G-code ${orph.gfile||orph.name}`:old?`${file.name} : version ${row.ver} enregistrée`:pj?`Projet de ${pj.npl} plaques ajouté : importez aussi le G-code de chaque plaque`:'Modèle ajouté à la bibliothèque');
     if(hauteur(row))oops(`${row.name} : ${hauteur(row).txt}`);
     for(const x of aDec(row)?[]:row.seqs||[])oops(`${row.name}${row.npl>1?`, plaque ${x.pl}`:''} : mode « Par objet ». ${x.x}`);
     return true;
